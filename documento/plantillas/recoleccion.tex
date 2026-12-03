@@ -178,8 +178,9 @@ de la norma ISO~7726 (instrumentos para medir el ambiente térmico).
 T_r=\left[(T_g+273.15)^4+\frac{0.25\times10^{8}}{\varepsilon}\left(\frac{|T_g-T_a|}{D}\right)^{1/4}(T_g-T_a)\right]^{1/4}-273.15
 \]
 con $D=0.04$~m (globo de 40~mm) y $\varepsilon=0.95$ (emisividad del globo).
-\textbf{Supuesto:} $D$ y $\varepsilon$ no figuran en los archivos; se
-dedujeron porque son los únicos valores que reproducen la columna exactamente.
+\textbf{Origen de los valores:} $D=40$~mm es el diámetro del globo del
+TM-288 (sección~\ref{sec:instrumento}). $\varepsilon=0.95$ es un supuesto, y es
+el valor que reproduce la columna exactamente.
 
 \paso{Ejemplo: primera fila de E1 (@@eFecha@@, @@eHora@@, P1)}
 Datos: $T_a=@@eTa@@$~°C y $T_g=@@eTg@@$~°C.
@@ -207,6 +208,106 @@ diferencia máxima con las fórmulas es $@@errTr@@$~°C para $T_r$ y
 La \textbf{respuesta} $y$ es la temperatura operativa interior $T_{op}$:
 representa la sensación térmica y capta la radiación del piso, que la
 temperatura del aire sola no capta.
+\end{idea}
+
+\section{El instrumento y cómo se obtuvieron los datos}
+\label{sec:instrumento}
+El aire, el globo y la humedad, interiores y exteriores, se midieron con el
+\textbf{medidor de estrés térmico Tenmars TM-288}, de clase~2 según la norma
+JIS~B~7922. Falta aclarar si fueron uno o dos equipos (sección~\ref{sec:ojo}). El equipo trae un globo negro de plástico de 40~mm de diámetro.
+
+\begin{idea}[Lo que mide el equipo y lo que no]
+El TM-288 mide cuatro cosas: la temperatura del aire ($T_a$), la del globo negro
+($T_g$), la humedad relativa y el índice WBGT, que no se registró. \textbf{No mide
+radiación, irradiancia ni velocidad del aire.} Toda la información sobre
+radiación sale de un cálculo hecho con $T_g$ y $T_a$
+(sección~\ref{sec:formulas}).
+\end{idea}
+
+\begin{table}[H]
+\centering\small
+\caption{Especificaciones del TM-288 (manual del fabricante) frente a los datos.}
+\label{tab:instrumento}
+\begin{tabular}{>{\raggedright}p{2.4cm} c c >{\raggedright\arraybackslash}p{6.2cm}}
+\toprule
+Magnitud & Rango & Tolerancia (15--40~°C) & En los datos\\
+\midrule
+Aire ($T_a$) & 0--50~°C & $\pm0.8$~°C & Interior: solo el @@iIntTol@@\,\% de las lecturas está entre 15 y 40~°C. Exterior: el @@iExtNeg@@\,\% está bajo 0~°C (mínimo @@iExtMin@@~°C)\\
+Globo ($T_g$) & 0--80~°C & $\pm0.6$~°C & Interior: el @@iGloTol@@\,\% está entre 15 y 40~°C. Exterior: el @@iGexNeg@@\,\% está bajo 0~°C (mínimo @@iGexMin@@~°C)\\
+Humedad relativa & 20--80\,\% ($\pm5$\,\%); fuera, $\pm7$\,\% & -- & Exterior: el @@iHRfuera@@\,\% está fuera de 20--80\,\% (@@iHRmin@@ a @@iHRmax@@\,\%)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paso{Cómo se obtuvo la radiación}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item El equipo registra $T_a$ y $T_g$.
+\item Con la fórmula de la ISO~7726 se calcula la \textbf{temperatura radiante
+      media} $T_r$, con $D=0.04$~m y $\varepsilon=0.95$. El diámetro coincide con
+      el globo del TM-288; la emisividad no figura en el manual y es un valor
+      supuesto, típico de un globo negro mate.
+\item Con $T_a$ y $T_r$ se calcula la \textbf{temperatura operativa} $T_{op}$.
+\end{enumerate}
+Se comprobó en las @@nLectOrig@@ filas que los archivos usan exactamente estas
+fórmulas.
+
+\paso{Supuesto 1: aire quieto (convección natural)}
+La velocidad del aire no se midió. Los archivos usan la fórmula de convección
+natural, que según la ISO~7726 vale si el aire se mueve a menos de unos
+@@iVlim@@~m/s. En una habitación cerrada es razonable, pero es un supuesto, y
+$T_r$ depende de él:
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+Velocidad del aire supuesta & $T_r$ media (°C) & $T_{op}$ media (°C)\\
+\midrule
+Aire quieto (lo que usan los archivos) & @@iTrNat@@ & @@iToNat@@\\
+0.10~m/s & @@iTr10@@ & @@iTo10@@\\
+0.20~m/s & @@iTr20@@ & @@iTo20@@\\
+\bottomrule
+\end{tabular}
+\end{center}
+El supuesto mueve todas las etapas en la misma dirección, así que afecta poco a
+la \emph{diferencia} entre etapas.
+
+\paso{Supuesto 2: la incertidumbre se amplifica}
+En el punto típico ($T_a=@@iTam@@$~°C y $T_g=@@iTgm@@$~°C), cada grado de error
+en el globo cambia $T_r$ en unos @@iDg@@~°C, y cada grado en el aire, en
+@@iDa@@~°C. Con las tolerancias del manual, $T_r$ tiene una incertidumbre de unos
+$\pm@@iUtr@@$~°C, y $T_{op}$ de unos $\pm@@iUto@@$~°C. Como en las tres etapas
+se usó el mismo equipo, ese error es casi el mismo en todas y se cancela al
+compararlas.
+
+\paso{Sobre la ``irradiancia''}
+Con $T_r$ se puede calcular la irradiancia radiante media, $\sigma\,T_r^4$, que
+da unos @@iEbas@@~W/m$^2$ sin el sistema y @@iEact@@~W/m$^2$ con el sistema.
+\textbf{Es la misma información que $T_r$ en otras unidades}, y \textbf{no es
+radiación solar}. La radiación solar no se puede obtener del globo exterior,
+porque falta la velocidad del viento. Por eso no se calculó $T_r$ exterior.
+Además, en la tarde el globo exterior marca apenas @@iGexTar@@~°C más que el
+aire: el equipo exterior probablemente estaba a la sombra o con viento.
+
+\paso{Variables que no mide el TM-288}
+Las temperaturas del piso (A, AB y B, con mínimos de hasta @@iPisoBmin@@~°C), del
+caldero y de las tuberías se tomaron con otros sensores, que hay que identificar:
+marca, modelo y tipo (contacto o infrarrojo).
+
+\begin{cuidado}[Lecturas fuera de especificación]
+Las tolerancias del manual valen entre 15 y 40~°C, y casi todas las
+temperaturas medidas están por debajo. Las lecturas exteriores bajo 0~°C están
+fuera del rango del equipo. Los resultados se presentan como
+\textbf{comparativos} (diferencias entre etapas con el mismo equipo), que es
+donde el error sistemático se cancela.
+\end{cuidado}
+
+\begin{idea}[Cómo explicarlo en la sustentación]
+``La temperatura de globo y la del aire se midieron con el TM-288. La
+temperatura radiante media no se midió: se calculó con la ecuación de la
+ISO~7726, con el diámetro del globo del equipo (40~mm), una emisividad de 0.95
+y el supuesto de aire quieto. Con ellas se obtuvo la temperatura operativa,
+que es nuestra variable respuesta. Como el mismo equipo midió las tres etapas,
+los errores del instrumento afectan a todas por igual, y el efecto que
+reportamos es una diferencia entre etapas.''
 \end{idea}
 
 \section{Calidad de los datos}

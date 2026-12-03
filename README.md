@@ -63,3 +63,7 @@ cd documento && latexmk -pdf main.tex  # PDF
 ```
 
 Ningún número del documento se escribe a mano: Python lo calcula y lo pone en las plantillas. Si cambian los Excel, basta con volver a correr los dos comandos.
+
+## Para trabajar con Claude
+
+[`CLAUDE.md`](CLAUDE.md) reúne el contexto del ensayo, las decisiones de análisis, los errores que ya se corrigieron, los puntos pendientes y las reglas de redacción. Claude lo lee al empezar cada sesión. Si se confirma algo en campo, hay que actualizarlo ahí también.

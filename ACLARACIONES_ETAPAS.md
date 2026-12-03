@@ -73,7 +73,7 @@ Promedios calculados sobre las lecturas.
 ### E2: con aislante en el techo y sin piso radiante
 
 - **En promedio no se distingue de E1:** a igual clima y horario, la diferencia es de −0.07 °C, con IC 95 % de −0.61 a 0.48 °C.
-- **Por horario aparece la tendencia que se esperaría de un aislante en el techo**, aunque ninguna diferencia es significativa. La interacción aislante × horario da p = 0.11. Cada horario se ajustó por separado con E1 y E2, controlando por T_ext:
+- **Por horario aparece la tendencia que se esperaría de un aislante en el techo**, aunque ninguna diferencia es significativa. La interacción aislante × horario da p = 0.11 con estos datos (solo E1 y E2); con los 216 bloques da p = 0.053 (paso 8 del plan). Ninguno llega a 0.05: es una tendencia, no un efecto demostrado. Cada horario se ajustó por separado con E1 y E2, controlando por T_ext:
 
   | Horario | T_op (°C) | T_radc (°C) | Posible explicación física |
   |---|---|---|---|
@@ -85,7 +85,7 @@ Promedios calculados sobre las lecturas.
 - **Por qué no hay ganancia en promedio:** el aislante reduce las pérdidas de calor, pero sin calefacción hay poco calor extra que conservar. Su beneficio debería notarse con el sistema encendido, pero con estos datos no se puede comprobar, porque no hubo una etapa con piso y sin aislante.
 - La humedad relativa interior es unos 3 puntos menor que en E1, una diferencia que no llega a ser significativa (p = 0.054).
 
-### E3: con aislante y con piso radiante
+### E3: con aislante en el techo y con piso radiante
 
 **El sistema funciona solo durante cada sesión de medición: se enciende al empezar y trabaja en ciclos.**
 
@@ -196,7 +196,82 @@ La etapa es lo que más influye en la temperatura interior, y dentro de la etapa
 - **El piso B baja unos 2 °C cuando arranca la bomba.** Hay que descartar una interferencia eléctrica o una puerta abierta.
 - **Hay un dato raro del 10 de agosto (E1):** ese día el piso A promedió 12.3 °C, frente a unos 5–8 °C en los demás días. Conviene revisar ese sensor.
 
-## 7. Plan de análisis, paso a paso
+## 7. El instrumento y cómo se obtuvieron los datos
+
+El aire, el globo y la humedad, interiores y exteriores, se midieron con el **medidor de estrés térmico Tenmars TM-288**, de clase 2 según la norma JIS B 7922. Trae un globo negro de plástico de 40 mm.
+
+**El equipo mide cuatro cosas:** la temperatura del aire, la temperatura del globo negro, la humedad relativa y el índice WBGT (este último no se registró). **No mide radiación, irradiancia ni velocidad del aire.**
+
+| Magnitud | Rango (manual) | Tolerancia (solo entre 15 y 40 °C) | En los datos |
+|---|---|---|---|
+| Aire (T_a) | 0–50 °C | ±0.8 °C | Interior: solo el 8.0 % está entre 15 y 40 °C. Exterior: el 9.2 % está bajo 0 °C (mínimo −5.3 °C) |
+| Globo (T_g) | 0–80 °C | ±0.6 °C | Interior: el 45.0 % está entre 15 y 40 °C. Exterior: el 4.4 % está bajo 0 °C (mínimo −3.9 °C) |
+| Humedad relativa | 20–80 % (±5 %); fuera de ese rango, ±7 % | — | Exterior: el 7.2 % está fuera de 20–80 % |
+
+### Cómo se obtuvo la radiación
+
+1. El equipo registra T_a y T_g.
+2. Con la fórmula de la ISO 7726 para convección natural se calcula la **temperatura radiante media** T_r, con D = 0.04 m y ε = 0.95.
+   - El diámetro es el del globo del TM-288.
+   - La emisividad no figura en el manual: es un supuesto, el valor típico de un globo negro mate.
+3. Con T_a y T_r se calcula la **temperatura operativa**: T_op = (T_a + T_r)/2.
+
+Se comprobó en las 1884 filas que los Excel usan exactamente estas fórmulas.
+
+### Supuestos que hay que declarar
+
+- **Aire quieto.** La velocidad del aire no se midió, y la fórmula de convección natural vale si el aire se mueve a menos de unos 0.06 m/s. Así cambiarían los resultados con otras velocidades:
+
+  | Velocidad del aire | T_r media | T_op media |
+  |---|---|---|
+  | Aire quieto (lo que usan los Excel) | 17.0 °C | 14.1 °C |
+  | 0.1 m/s | 17.8 °C | 14.6 °C |
+  | 0.2 m/s | 19.5 °C | 15.4 °C |
+
+  El supuesto mueve todas las etapas en la misma dirección, así que afecta poco a la diferencia entre ellas.
+- **La incertidumbre se amplifica.** Cada grado de error del globo cambia T_r en unos 2 °C. Con las tolerancias del manual, T_r tiene una incertidumbre de unos ±1.4 °C y T_op de unos ±0.6 °C. Como el mismo equipo midió las tres etapas, ese error se cancela al compararlas.
+
+### Sobre la "irradiancia"
+
+Con T_r se puede calcular la irradiancia radiante media, σ·T_r⁴. Da unos 390 W/m² sin el sistema y 411 W/m² con el sistema.
+
+- Es la misma información que T_r, solo que en otras unidades.
+- **No es radiación solar.** La radiación solar no se puede obtener del globo exterior, porque falta la velocidad del viento.
+- En la tarde, el globo exterior marca apenas 4.3 °C más que el aire, así que probablemente estaba a la sombra o con viento.
+
+### Lo que no mide el TM-288
+
+El piso (A, AB y B), el caldero y las tuberías se midieron con otros sensores. Hay que identificar su marca, modelo y tipo (de contacto o infrarrojo).
+
+### Cómo explicarlo en la sustentación
+
+> "La temperatura de globo y la del aire se midieron con el TM-288. La temperatura radiante media no se midió: se calculó con la ecuación de la ISO 7726, con el diámetro del globo del equipo (40 mm), una emisividad de 0.95 y el supuesto de aire quieto. Con ellas se obtuvo la temperatura operativa, que es nuestra variable respuesta. Como el mismo equipo midió las tres etapas, los errores del instrumento afectan a todas por igual, y el efecto que reportamos es una diferencia entre etapas."
+
+## 8. Ojo: lo confirmado y lo que falta aclarar
+
+| Punto | Estado | Detalle |
+|---|---|---|
+| Tres etapas (E1, E2, E3) | Confirmado en campo | E1 sin aislante ni piso; E2 con aislante; E3 con aislante y piso |
+| Aislante en el techo | Confirmado en campo | Muros, ventanas y piso sin aislar |
+| Sensor piso A | Confirmado en campo | Sobre el piso radiante, dentro de la habitación |
+| Sensor piso B | Confirmado en campo | Piso de afuera, sin calefacción; sirve de control |
+| Fórmulas de T_r y T_op | Comprobado con los datos | ISO 7726, iguales en las 1884 filas |
+| Globo de 40 mm | Comprobado con el fabricante | Es el diámetro del globo del TM-288 |
+| **Ubicación del sensor piso AB** | **Deducido de los datos** | Dentro de la habitación, lejos de la tubería. Confirmarlo en campo |
+| **Caída del piso B al arrancar la bomba** | **Por explicar** | Baja unos 2 °C a las 05:25. ¿Agua fría en la tubería, una puerta abierta o interferencia eléctrica de la bomba? |
+| **Encendido y apagado del sistema** | **Deducido de los datos** | Ciclos de 25 min desde el inicio de cada sesión. Anotar las horas reales |
+| **Instrumento del piso, caldero y tuberías** | **Por identificar** | El TM-288 no mide superficies ni agua |
+| **¿Uno o dos TM-288?** | **Por aclarar** | Hay datos interiores y exteriores a la misma hora: tuvo que haber dos equipos, u otro instrumento afuera |
+| **Emisividad del globo (0.95)** | **Supuesto** | No figura en el manual |
+| **Velocidad del aire** | **No medida** | Se supone aire quieto (menos de unos 0.06 m/s) |
+| **Lecturas fuera de rango** | **Limitación del equipo** | El 9.2 % del aire exterior está bajo 0 °C, fuera del rango del TM-288 |
+| **Equipo exterior** | **Por aclarar** | ¿Estaba a la sombra? |
+| **Pico de la tubería en E2** | **Por revisar** | 20.1 °C el 26 de agosto a las 06:55, con el sistema apagado |
+| **Piso A del 10 de agosto** | **Por revisar** | Promedió 12.3 °C, frente a 5.3–7.7 °C en los demás días |
+
+> **Ojo en la sustentación:** un punto "deducido" o "supuesto" se presenta así, nunca como un hecho medido. Ninguno de estos puntos cambia el resultado principal (+3.30 °C por el piso radiante), porque afectan a todas las etapas por igual o solo a variables secundarias.
+
+## 9. Plan de análisis, paso a paso
 
 Cada paso corrige una limitación del anterior. Se empieza comparando medias y se llega a un modelo que separa el efecto del piso, el del aislante, el del clima y el de la hora. Los resultados de los pasos 3 en adelante están calculados con los bloques.
 
@@ -233,7 +308,7 @@ Cada paso corrige una limitación del anterior. Se empieza comparando medias y s
    - **Resultado:**
      - Piso × T_ext: p = 0.44. Las rectas son paralelas.
      - Piso × horario: p = 0.036. El piso suma 3.1 °C en la mañana, 2.9 °C en la tarde y 3.9 °C en la noche.
-     - Aislante × horario: p = 0.053. Solo una tendencia (ver la sección 3).
+     - Aislante × horario: p = 0.053 con las tres etapas (p = 0.11 solo con E1 y E2). Solo una tendencia (ver la sección 3).
 9. **Ordenar qué influye más.**
    - **Qué:** β estandarizado y η² parcial.
    - **Por qué:** los coeficientes en °C tienen unidades distintas y no se pueden comparar entre sí.
@@ -253,7 +328,8 @@ Cada paso corrige una limitación del anterior. Se empieza comparando medias y s
     - **Resultado:**
       - Normalidad: W = 0.983 (p = 0.012). Es una desviación leve, tolerable con n = 216.
       - Varianza constante: Breusch-Pagan da p < 0.001, así que la varianza no es constante.
-      - VIF máximo de 7.2 (Aislante y Piso están relacionados porque Piso = 1 implica Aislante = 1) y distancia de Cook máxima de 0.06.
+      - VIF máximo de 7.2, que es el de la indicadora de la tarde, relacionada con T_ext (VIF 5.6) porque en la tarde hace más calor afuera. Aislante y Piso tienen VIF de 2.4: están relacionados (Piso = 1 implica Aislante = 1), pero poco.
+      - Distancia de Cook máxima de 0.06.
       - Durbin-Watson = 1.37.
 
       Por eso se reporta también el intervalo de Newey-West, que es robusto a la heterocedasticidad y a la autocorrelación: 2.81 a 3.80 °C para el piso. La conclusión no cambia.
@@ -275,7 +351,7 @@ Cada paso corrige una limitación del anterior. Se empieza comparando medias y s
     - **Qué:** para cada objetivo, poner la tabla, luego el gráfico y luego la interpretación en °C, con su intervalo.
     - **Por qué:** no basta con "se rechaza H₀"; hay que decir cuánto cambia y con qué incertidumbre.
 
-## 8. Cómo reproducir los resultados
+## 10. Cómo reproducir los resultados
 
 ```python
 import pandas as pd

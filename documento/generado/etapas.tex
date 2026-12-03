@@ -153,8 +153,12 @@ Noche & \ensuremath{-}0.27 ($P=0.1733$) & \ensuremath{-}0.12 ($P=0.5147$)\\
 \end{center}
 La tendencia es la que se esperaría (algo más templado en la mañana y algo
 menos en la tarde, y más clara en la temperatura radiante, que ``ve'' el techo).
-Sin embargo, ningún valor es significativo (interacción aislante $\times$
-horario: $P=0.1140$).
+Sin embargo, ningún valor es significativo. La interacción aislante $\times$
+horario da $P=0.1140$ con estos datos, es decir, solo con E1 y E2. Con los
+216 bloques, en el paso~3, da $P=0.0530$. Los dos valores difieren porque en el
+segundo modelo E3 también ayuda a estimar el efecto del horario. Ninguno llega a
+0.05, así que la conclusión es la misma: \textbf{hay una tendencia, no un efecto
+demostrado}.
 
 \paso{Otras variables con el mismo modelo}
 \begin{center}\small
@@ -184,7 +188,7 @@ Interacción agregada & $F_0$ & $P$ & Conclusión\\
 \midrule
 Piso $\times$ $T_{ext}$ & 0.60 & 0.4377 & Las rectas son paralelas\\
 Piso $\times$ horario & 3.38 & 0.0360 & El efecto varía algo con la hora\\
-Aislante $\times$ horario & 2.98 & 0.0530 & Solo una tendencia\\
+Aislante $\times$ horario & 2.98 & 0.0530 & Solo una tendencia (con E1 y E2: $P=0.1140$)\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -222,9 +226,12 @@ seguido del clima y de la hora.
       tolerable con $n=216$.
 \item \textbf{Varianza constante:} Breusch--Pagan $P=0.0003$, así que la
       varianza no es constante.
-\item \textbf{Colinealidad:} el VIF máximo es 7.2. Aislante y Piso están
-      relacionados (si Piso~=~1, entonces Aislante~=~1), pero no lo bastante para
-      invalidar el modelo.
+\item \textbf{Colinealidad:} el VIF más alto, 7.2, es el de la
+      indicadora de la tarde. Se explica porque la tarde coincide con el mayor
+      calor exterior, y por eso se relaciona con $T_{ext}$ (VIF de 5.6).
+      Aislante y Piso tienen un VIF de 2.4 y 2.4: están
+      relacionados (si Piso~=~1, entonces Aislante~=~1), pero poco. Todos los VIF
+      son menores que 10.
 \item \textbf{Puntos influyentes:} la distancia de Cook máxima es 0.062.
 \item \textbf{Independencia:} $DW=1.37$.
 \end{itemize}

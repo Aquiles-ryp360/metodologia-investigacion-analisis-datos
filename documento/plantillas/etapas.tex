@@ -144,8 +144,12 @@ Horario & Efecto en $T_{op}$ (°C) & Efecto en $T_r$ (°C)\\
 \end{center}
 La tendencia es la que se esperaría (algo más templado en la mañana y algo
 menos en la tarde, y más clara en la temperatura radiante, que ``ve'' el techo).
-Sin embargo, ningún valor es significativo (interacción aislante $\times$
-horario: $P=@@I_p12@@$).
+Sin embargo, ningún valor es significativo. La interacción aislante $\times$
+horario da $P=@@I_p12@@$ con estos datos, es decir, solo con E1 y E2. Con los
+216 bloques, en el paso~3, da $P=@@I_p3@@$. Los dos valores difieren porque en el
+segundo modelo E3 también ayuda a estimar el efecto del horario. Ninguno llega a
+0.05, así que la conclusión es la misma: \textbf{hay una tendencia, no un efecto
+demostrado}.
 
 \paso{Otras variables con el mismo modelo}
 \begin{center}\small
@@ -172,7 +176,7 @@ Interacción agregada & $F_0$ & $P$ & Conclusión\\
 \midrule
 Piso $\times$ $T_{ext}$ & @@I_F1@@ & @@I_p1@@ & Las rectas son paralelas\\
 Piso $\times$ horario & @@I_F2@@ & @@I_p2@@ & El efecto varía algo con la hora\\
-Aislante $\times$ horario & @@I_F3@@ & @@I_p3@@ & Solo una tendencia\\
+Aislante $\times$ horario & @@I_F3@@ & @@I_p3@@ & Solo una tendencia (con E1 y E2: $P=@@I_p12@@$)\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -210,9 +214,12 @@ seguido del clima y de la hora.
       tolerable con $n=@@E_n@@$.
 \item \textbf{Varianza constante:} Breusch--Pagan $P=@@S_BP@@$, así que la
       varianza no es constante.
-\item \textbf{Colinealidad:} el VIF máximo es @@S_VIF@@. Aislante y Piso están
-      relacionados (si Piso~=~1, entonces Aislante~=~1), pero no lo bastante para
-      invalidar el modelo.
+\item \textbf{Colinealidad:} el VIF más alto, @@S_VIF@@, es el de la
+      indicadora de la tarde. Se explica porque la tarde coincide con el mayor
+      calor exterior, y por eso se relaciona con $T_{ext}$ (VIF de @@S_VIFtex@@).
+      Aislante y Piso tienen un VIF de @@S_VIFais@@ y @@S_VIFpis@@: están
+      relacionados (si Piso~=~1, entonces Aislante~=~1), pero poco. Todos los VIF
+      son menores que 10.
 \item \textbf{Puntos influyentes:} la distancia de Cook máxima es @@S_Cook@@.
 \item \textbf{Independencia:} $DW=@@E_DW@@$.
 \end{itemize}

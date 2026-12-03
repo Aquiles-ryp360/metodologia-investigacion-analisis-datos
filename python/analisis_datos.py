@@ -87,6 +87,46 @@ def recoleccion(d, b, ctx):
     ctx["errTr"] = f"{v['err_tr']:.0e}".replace("e-", r"\times10^{-") + "}"
     ctx["errTo"] = f(v["err_to"], 1)
 
+    # ---- instrumento TM-288: cómo se obtiene la radiación, supuestos, rangos e incertidumbre
+    # El TM-288 (Tenmars) mide T_a, T_g (globo negro de plástico de 40 mm) y HR; no mide radiación ni viento.
+    D, eps = 0.04, 0.95
+    def tr_forzada(ta, tg, vel):            # ISO 7726, convección forzada
+        return ((tg + 273.15)**4 + 1.1e8*vel**0.6/(eps*D**0.4)*(tg - ta))**0.25 - 273.15
+    def tr_natural(ta, tg):                 # ISO 7726, convección natural (la que usan los archivos)
+        dT_ = tg - ta
+        return ((tg + 273.15)**4 + 0.25e8/eps*(np.abs(dT_)/D)**0.25*dT_)**0.25 - 273.15
+    ta_, tg_ = d.T_aire_int, d.T_glob_int
+    dTg = (tg_ - ta_).abs()
+    hn = 1.4*(dTg.median()/D)**0.25                         # coef. de convección natural (mediana)
+    ctx["iVlim"] = f((hn*D**0.4/6.3)**(1/0.6), 2)            # velocidad a la que la forzada iguala a la natural
+    ctx["iTrNat"] = f(d.T_radc_int.mean(), 1)
+    ctx["iTr10"] = f(tr_forzada(ta_, tg_, 0.10).mean(), 1)
+    ctx["iTr20"] = f(tr_forzada(ta_, tg_, 0.20).mean(), 1)
+    ctx["iTo10"] = f(((ta_ + tr_forzada(ta_, tg_, 0.10))/2).mean(), 1)
+    ctx["iTo20"] = f(((ta_ + tr_forzada(ta_, tg_, 0.20))/2).mean(), 1)
+    ctx["iToNat"] = f(d.T_op_int.mean(), 1)
+    # propagación de las tolerancias del manual (T_g ±0.6 °C, T_a ±0.8 °C) en el punto mediano
+    tam, tgm, h_ = ta_.median(), tg_.median(), 1e-4
+    dg = (tr_natural(tam, tgm + h_) - tr_natural(tam, tgm))/h_
+    da = (tr_natural(tam + h_, tgm) - tr_natural(tam, tgm))/h_
+    ctx.update(iDg=f(dg, 1), iDa=f(da, 1), iUtr=f(np.hypot(dg*0.6, da*0.8), 1),
+               iUto=f(np.hypot((1 + da)/2*0.8, dg/2*0.6), 1), iTam=f(tam, 1), iTgm=f(tgm, 1))
+    # rangos del manual: T_a 0–50 °C, T_g 0–80 °C, tolerancia válida solo entre 15 y 40 °C; HR 20–80 % (±5 %)
+    pct = lambda m_: f(100*m_.mean(), 1)
+    ctx.update(iExtNeg=pct(d.T_aire_ext < 0), iExtMin=f(d.T_aire_ext.min(), 1),
+               iGexNeg=pct(d.T_glob_ext < 0), iGexMin=f(d.T_glob_ext.min(), 1),
+               iIntTol=pct(d.T_aire_int.between(15, 40)), iExtTol=pct(d.T_aire_ext.between(15, 40)),
+               iGloTol=pct(d.T_glob_int.between(15, 40)),
+               iHRfuera=pct((d.H_rel_ext < 20) | (d.H_rel_ext > 80)),
+               iHRmin=f(d.H_rel_ext.min(), 1), iHRmax=f(d.H_rel_ext.max(), 1),
+               iPisoBmin=f(d.T_piso_B.min(), 1))
+    # "irradiancia" radiante media: sigma·T_r^4 (misma información que T_r, en W/m²)
+    E_ = 5.670374e-8*(d.T_radc_int + 273.15)**4
+    ctx.update(iEbas=f(E_[d.Fase == "Basal"].mean(), 0), iEact=f(E_[d.Fase == "Activo"].mean(), 0))
+    # globo exterior: diferencia con el aire en la tarde (con sol directo sería mucho mayor)
+    tar = d[d.Horario == "Tarde"]
+    ctx["iGexTar"] = f((tar.T_glob_ext - tar.T_aire_ext).mean(), 1)
+
     # ---- datos faltantes y anomalías
     a0 = d0[d0.Etapa == "E3"]
     falt = a0[a0.T_cald_int.isna()]
@@ -436,6 +476,11 @@ def etapas_cap(d, b, ctx):
     ex_ = m.model.exog
     ctx.update(S_W=f(sw.statistic, 3), S_pW=p(sw.pvalue), S_BP=p(het_breuschpagan(m.resid, ex_)[1]),
                S_VIF=f(max(variance_inflation_factor(ex_, i) for i in range(1, ex_.shape[1])), 1),
+               # VIF de cada término: el máximo es la indicadora de la tarde (ligada a T_ext), no Aislante ni Piso
+               S_VIFais=f(variance_inflation_factor(ex_, m.model.exog_names.index("Aislante")), 1),
+               S_VIFpis=f(variance_inflation_factor(ex_, m.model.exog_names.index("Piso")), 1),
+               S_VIFtar=f(variance_inflation_factor(ex_, m.model.exog_names.index("C(Horario)[T.Tarde]")), 1),
+               S_VIFtex=f(variance_inflation_factor(ex_, m.model.exog_names.index("T_aire_ext")), 1),
                S_Cook=f(m.get_influence().cooks_distance[0].max(), 3))
     # confort y predicción
     conf = (d.T_op_int >= 18).groupby(d.Etapa).mean()*100

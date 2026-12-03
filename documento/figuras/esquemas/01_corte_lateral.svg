@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1080" width="1600" height="1080" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" fill="#1d2430">
+<title>Esquema del sistema estudiado: corte lateral</title>
+<defs>
+  <pattern id="hormigon" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="14" height="14" fill="#d9d9d9"/><line x1="0" y1="0" x2="0" y2="14" stroke="#b5b5b5" stroke-width="3"/>
+  </pattern>
+  <pattern id="aislante" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="12" height="12" fill="#f5d23c"/><line x1="0" y1="0" x2="0" y2="12" stroke="#c9a81a" stroke-width="3"/>
+  </pattern>
+  <pattern id="tierra" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="22" height="22" fill="#c9a77c"/><line x1="0" y1="0" x2="0" y2="22" stroke="#a9875c" stroke-width="2"/>
+  </pattern>
+  <linearGradient id="interior" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f4f8fc"/><stop offset="1" stop-color="#ffffff"/>
+  </linearGradient>
+  <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e9f2fb"/><stop offset="1" stop-color="#ffffff"/>
+  </linearGradient>
+  <linearGradient id="vidrio" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#cfe8fb"/><stop offset="1" stop-color="#9ccff3"/>
+  </linearGradient>
+  <linearGradient id="caldera" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#f6b3a2"/><stop offset="1" stop-color="#ee9480"/>
+  </linearGradient>
+  <filter id="sombra" x="-10%" y="-10%" width="130%" height="130%">
+    <feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#000" flood-opacity="0.18"/>
+  </filter>
+  <marker id="fR" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e0392b"/></marker>
+  <marker id="fA" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f78d1"/></marker>
+  <marker id="fG" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+</defs>
+<rect width="1600" height="1080" fill="white"/>
+<text x="30" y="46" font-size="28" font-weight="bold" text-anchor="start" fill="#1b3a5c" >Esquema del sistema estudiado</text><text x="30" y="76" font-size="16" font-weight="normal" text-anchor="start" fill="#555" >Corte lateral de la vivienda · sin escala</text>
+<g filter="url(#sombra)"><rect x="1010" y="20" width="570" height="190" rx="12" fill="white" stroke="#1b3a5c" stroke-width="2"/><rect x="1010" y="20" width="570" height="44" rx="12" fill="#1b3a5c"/><rect x="1010" y="50" width="570" height="14" fill="#1b3a5c"/></g>
+<text x="1295" y="50" font-size="22" font-weight="bold" text-anchor="middle" fill="white" >Etapas experimentales</text>
+<path d="M1032,100 L1052,82 L1072,100 Z" fill="white" stroke="#111" stroke-width="2"/><rect x="1036" y="100" width="32" height="20" fill="white" stroke="#111" stroke-width="2"/>
+<text x="1088" y="114" font-size="17" font-weight="normal" text-anchor="start" fill="#1d2430" ><tspan font-weight="bold">E1</tspan> (10–16 ago): Sin aislante · sin piso radiante</text>
+<path d="M1032,142 L1052,124 L1072,142 Z" fill="#f5d23c" stroke="#111" stroke-width="2"/><rect x="1036" y="142" width="32" height="20" fill="white" stroke="#111" stroke-width="2"/>
+<text x="1088" y="156" font-size="17" font-weight="normal" text-anchor="start" fill="#1d2430" ><tspan font-weight="bold">E2</tspan> (24–26 ago): Aislante en el techo · sin piso radiante</text>
+<path d="M1032,184 L1052,166 L1072,184 Z" fill="#f5d23c" stroke="#111" stroke-width="2"/><rect x="1036" y="184" width="32" height="20" fill="white" stroke="#111" stroke-width="2"/>
+<path d="M1039,200 C1039.4,197 1042.6,197 1043,200 C1043.4,203 1046.6,203 1047,200 C1047.4,197 1050.6,197 1051,200 C1051.4,203 1054.6,203 1055,200 C1055.4,197 1058.6,197 1059,200 C1059.4,203 1062.6,203 1063,200 C1063.4,197 1066.6,197 1067,200" fill="none" stroke="#e0392b" stroke-width="1.6" stroke-linecap="round"/>
+<text x="1088" y="198" font-size="17" font-weight="normal" text-anchor="start" fill="#1d2430" ><tspan font-weight="bold">E3</tspan> (11–24 set): Aislante en el techo · con piso radiante</text>
+<rect x="0" y="230" width="1600" height="470" fill="url(#cielo)"/>
+<rect x="0" y="700" width="1600" height="90" fill="url(#tierra)"/>
+<path d="M40,700 l4,-14 l3,14 l4,-18 l3,18 l4,-12 l3,12" fill="none" stroke="#4c9a3f" stroke-width="2.5"/>
+<path d="M150,700 l4,-14 l3,14 l4,-18 l3,18 l4,-12 l3,12" fill="none" stroke="#4c9a3f" stroke-width="2.5"/>
+<path d="M300,700 l4,-14 l3,14 l4,-18 l3,18 l4,-12 l3,12" fill="none" stroke="#4c9a3f" stroke-width="2.5"/>
+<text x="60" y="270" font-size="20" font-weight="bold" text-anchor="start" fill="#6b7480" >EXTERIOR</text>
+<rect x="440" y="290" width="1120" height="350" fill="url(#interior)"/>
+<rect x="420" y="250" width="1160" height="40" fill="url(#hormigon)" stroke="#666" stroke-width="2"/>
+<rect x="480" y="290" width="1040" height="22" fill="url(#aislante)" stroke="#9c8312" stroke-width="1.5"/>
+<rect x="440" y="290" width="40" height="410" fill="url(#hormigon)" stroke="#666" stroke-width="2"/>
+<rect x="1520" y="290" width="40" height="410" fill="url(#hormigon)" stroke="#666" stroke-width="2"/>
+<rect x="480" y="640" width="1040" height="60" fill="#e7e4df" stroke="#666" stroke-width="2"/>
+<rect x="420" y="700" width="1160" height="24" fill="url(#hormigon)" stroke="#666" stroke-width="2"/>
+<g filter="url(#sombra)"><rect x="590" y="170" width="250" height="44" rx="12" fill="#fff6c9" stroke="#111" stroke-width="2"/></g><text x="715" y="199" font-size="19" font-weight="bold" text-anchor="middle" fill="#1d2430" >Aislante (desde E2)</text><line x1="715" y1="214" x2="740" y2="300" stroke="#111" stroke-width="2"/>
+<text x="1500" y="350" font-size="20" font-weight="bold" text-anchor="end" fill="#6b7480" >HABITACIÓN</text>
+<rect x="510" y="355" width="110" height="285" rx="3" fill="#b5713a" stroke="#6e3f17" stroke-width="3"/><rect x="522" y="368" width="86" height="259" fill="none" stroke="#8f5426" stroke-width="2"/><rect x="586" y="490" width="16" height="8" rx="3" fill="#ddd" stroke="#555"/>
+<g transform="translate(-60,20)"><rect x="1140" y="345" width="240" height="150" fill="#9aa1a8" rx="3"/><rect x="1150" y="355" width="105" height="130" fill="url(#vidrio)"/><rect x="1265" y="355" width="105" height="130" fill="url(#vidrio)"/><path d="M1170,465 L1230,375 M1285,465 L1345,375" stroke="white" stroke-width="3" opacity="0.6"/></g>
+<path d="M495,670 C496.8,652 511.2,652 513,670 C514.8,688 529.2,688 531,670 C532.8,652 547.2,652 549,670 C550.8,688 565.2,688 567,670 C568.8,652 583.2,652 585,670 C586.8,688 601.2,688 603,670 C604.8,652 619.2,652 621,670 C622.8,688 637.2,688 639,670 C640.8,652 655.2,652 657,670 C658.8,688 673.2,688 675,670 C676.8,652 691.2,652 693,670 C694.8,688 709.2,688 711,670 C712.8,652 727.2,652 729,670 C730.8,688 745.2,688 747,670 C748.8,652 763.2,652 765,670 C766.8,688 781.2,688 783,670 C784.8,652 799.2,652 801,670 C802.8,688 817.2,688 819,670 C820.8,652 835.2,652 837,670 C838.8,688 853.2,688 855,670 C856.8,652 871.2,652 873,670 C874.8,688 889.2,688 891,670 C892.8,652 907.2,652 909,670 C910.8,688 925.2,688 927,670 C928.8,652 943.2,652 945,670 C946.8,688 961.2,688 963,670 C964.8,652 979.2,652 981,670 C982.8,688 997.2,688 999,670 C1000.8,652 1015.2,652 1017,670" fill="none" stroke="#e0392b" stroke-width="6" stroke-linecap="round"/>
+<circle cx="760" cy="640" r="6" fill="#111"/><circle cx="760" cy="565" r="17" fill="#111" stroke="#111" stroke-width="2.2" /><text x="760" y="571.5" font-size="18" font-weight="bold" text-anchor="middle" fill="white" >4</text><text x="760" y="605" font-size="16" font-weight="normal" text-anchor="middle" fill="#1d2430" >T_piso_A</text>
+<circle cx="1420" cy="640" r="7" fill="white" stroke="#111" stroke-width="2" stroke-dasharray="4 3"/><circle cx="1420" cy="565" r="17" fill="white" stroke="#111" stroke-width="2.2" stroke-dasharray="5 4"/><text x="1420" y="571.5" font-size="18" font-weight="bold" text-anchor="middle" fill="#111" >5</text><text x="1420" y="605" font-size="16" font-weight="normal" text-anchor="middle" fill="#1d2430" >T_piso_AB</text>
+<g stroke="#111" stroke-width="5" stroke-linecap="round"><line x1="960" y1="473" x2="928" y2="640"/><line x1="960" y1="473" x2="992" y2="640"/><line x1="960" y1="473" x2="960" y2="640"/></g><circle cx="960" cy="455" r="18" fill="#111"/><circle cx="954.0" cy="449.0" r="4.5" fill="white" opacity="0.55"/><circle cx="960" cy="405" r="17" fill="#111" stroke="#111" stroke-width="2.2" /><text x="960" y="411.5" font-size="18" font-weight="bold" text-anchor="middle" fill="white" >7</text>
+<line x1="900" y1="636" x2="900" y2="462" stroke="#333" stroke-width="1.6" marker-end="url(#fG)" marker-start="url(#fG)" stroke-dasharray="5 4"/><text x="890" y="545" font-size="15" font-weight="normal" text-anchor="end" fill="#555" >≈1.1 m</text><text x="890" y="565" font-size="13" font-weight="normal" text-anchor="end" fill="#888" >(supuesto)</text>
+<circle cx="1080" cy="640" r="6" fill="#111"/><text x="1080" y="670" font-size="19" font-weight="bold" text-anchor="middle" fill="#1d2430" >P1</text>
+<circle cx="1160" cy="640" r="6" fill="#111"/><text x="1160" y="670" font-size="19" font-weight="bold" text-anchor="middle" fill="#1d2430" >P2</text>
+<circle cx="1240" cy="640" r="6" fill="#111"/><text x="1240" y="670" font-size="19" font-weight="bold" text-anchor="middle" fill="#1d2430" >P3</text>
+<path d="M1080,618 Q1160,545 1240,618" fill="none" stroke="#333" stroke-width="2.2" marker-end="url(#fG)"/><text x="1160" y="565" font-size="15" font-weight="normal" text-anchor="middle" fill="#1d2430" >≈40 min en cada zona</text>
+<g stroke="#111" stroke-width="5" stroke-linecap="round"><line x1="95" y1="488" x2="63" y2="700"/><line x1="95" y1="488" x2="127" y2="700"/><line x1="95" y1="488" x2="95" y2="700"/></g><circle cx="95" cy="470" r="18" fill="#111"/><circle cx="89.0" cy="464.0" r="4.5" fill="white" opacity="0.55"/><circle cx="95" cy="420" r="17" fill="white" stroke="#111" stroke-width="2.2" stroke-dasharray="5 4"/><text x="95" y="426.5" font-size="18" font-weight="bold" text-anchor="middle" fill="#111" >8</text><text x="95" y="380" font-size="14" font-weight="normal" text-anchor="middle" fill="#555" >¿a la sombra?</text>
+<circle cx="185" cy="700" r="6" fill="#111"/><circle cx="185" cy="650" r="17" fill="#111" stroke="#111" stroke-width="2.2" /><text x="185" y="656.5" font-size="18" font-weight="bold" text-anchor="middle" fill="white" >6</text><text x="185" y="728" font-size="16" font-weight="normal" text-anchor="middle" fill="#111" >T_piso_B</text>
+<rect x="200" y="400" width="130" height="200" rx="10" fill="none" stroke="#555" stroke-width="1.8" stroke-dasharray="7 5"/>
+<g filter="url(#sombra)"><rect x="215" y="420" width="100" height="160" rx="12" fill="url(#caldera)" stroke="#9e4b39" stroke-width="2.5"/></g><circle cx="265" cy="455" r="15" fill="white" stroke="#555" stroke-width="2"/><line x1="265" y1="455" x2="273" y2="447" stroke="#555" stroke-width="2"/>
+<circle cx="265" cy="510" r="17" fill="#111" stroke="#111" stroke-width="2.2" /><text x="265" y="516.5" font-size="18" font-weight="bold" text-anchor="middle" fill="white" >1</text><text x="265" y="560" font-size="14" font-weight="normal" text-anchor="middle" fill="#1d2430" >T_cald_int</text>
+<g filter="url(#sombra)"><rect x="185" y="300" width="160" height="58" rx="10" fill="white" stroke="#555" stroke-width="1.8" stroke-dasharray="6 4"/></g><text x="265" y="325" font-size="17" font-weight="bold" text-anchor="middle" fill="#1d2430" >Caldera</text><text x="265" y="347" font-size="13" font-weight="normal" text-anchor="middle" fill="#555" >(ubicación por confirmar)</text><line x1="265" y1="358" x2="265" y2="398" stroke="#555" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#fG)"/>
+<path d="M315,490 H415 V660 H492" fill="none" stroke="#e0392b" stroke-width="7" stroke-linejoin="round"/><line x1="345" y1="470" x2="385" y2="470" stroke="#e0392b" stroke-width="3" marker-end="url(#fR)"/>
+<circle cx="372" cy="435" r="17" fill="#111" stroke="#111" stroke-width="2.2" /><text x="372" y="441.5" font-size="18" font-weight="bold" text-anchor="middle" fill="white" >2</text><text x="372" y="405" font-size="14" font-weight="normal" text-anchor="middle" fill="#1d2430" >T_tub_ing</text>
+<path d="M492,688 H265 V582" fill="none" stroke="#1f78d1" stroke-width="7" stroke-linejoin="round"/><line x1="430" y1="710" x2="390" y2="710" stroke="#1f78d1" stroke-width="3" marker-end="url(#fA)"/>
+<rect x="303" y="663" width="54" height="50" rx="8" fill="none" stroke="#555" stroke-width="1.8" stroke-dasharray="6 4"/><circle cx="330" cy="688" r="20" fill="white" stroke="#111" stroke-width="2.5"/><path d="M322,676 L342,688 L322,700 Z" fill="#111"/>
+<circle cx="455" cy="740" r="17" fill="#111" stroke="#111" stroke-width="2.2" /><text x="455" y="746.5" font-size="18" font-weight="bold" text-anchor="middle" fill="white" >3</text><text x="455" y="772" font-size="14" font-weight="normal" text-anchor="middle" fill="#111" >T_tub_sal</text>
+<g filter="url(#sombra)"><rect x="210" y="735" width="190" height="52" rx="8" fill="white" stroke="#555" stroke-width="1.6"/></g><text x="305" y="757" font-size="15" font-weight="bold" text-anchor="middle" fill="#1d2430" >Bomba (deducida)</text><text x="305" y="777" font-size="13" font-weight="normal" text-anchor="middle" fill="#555" >ciclos de ≈25 min</text><line x1="330" y1="735" x2="330" y2="712" stroke="#555" stroke-width="1.6" marker-end="url(#fG)"/>
+<g filter="url(#sombra)"><rect x="20" y="820" width="1560" height="235" rx="12" fill="white" stroke="#333" stroke-width="2"/></g><line x1="800" y1="835" x2="800" y2="1040" stroke="#ccc" stroke-width="2"/>
+<text x="45" y="857" font-size="20" font-weight="bold" text-anchor="start" fill="#1b3a5c" >Leyenda</text>
+<line x1="50" y1="890" x2="140" y2="890" stroke="#e0392b" stroke-width="7" marker-end="url(#fR)"/><text x="165" y="896" font-size="18" font-weight="normal" text-anchor="start" fill="#1d2430" >Agua caliente: ingreso al piso</text>
+<line x1="140" y1="935" x2="50" y2="935" stroke="#1f78d1" stroke-width="7" marker-end="url(#fA)"/><text x="165" y="941" font-size="18" font-weight="normal" text-anchor="start" fill="#1d2430" >Agua de retorno: salida del piso</text>
+<rect x="50" y="965" width="90" height="26" fill="url(#aislante)" stroke="#9c8312"/><text x="165" y="984" font-size="18" font-weight="normal" text-anchor="start" fill="#1d2430" >Aislante térmico (solo en el techo)</text>
+<path d="M50,1023 C50.9,1013 58.1,1013 59,1023 C59.9,1033 67.1,1033 68,1023 C68.9,1013 76.1,1013 77,1023 C77.9,1033 85.1,1033 86,1023 C86.9,1013 94.1,1013 95,1023 C95.9,1033 103.1,1033 104,1023 C104.9,1013 112.1,1013 113,1023 C113.9,1033 121.1,1033 122,1023 C122.9,1013 130.1,1013 131,1023 C131.9,1033 139.1,1033 140,1023" fill="none" stroke="#e0392b" stroke-width="4" stroke-linecap="round"/><text x="165" y="1029" font-size="18" font-weight="normal" text-anchor="start" fill="#1d2430" >Serpentín del piso radiante (solo E3)</text>
+<circle cx="870" cy="890" r="17" fill="#111" stroke="#111" stroke-width="2.2" /><text x="870" y="896.5" font-size="18" font-weight="bold" text-anchor="middle" fill="white" >n</text><text x="930" y="896" font-size="18" font-weight="normal" text-anchor="start" fill="#1d2430" >Sensor: ubicación confirmada</text>
+<circle cx="870" cy="935" r="17" fill="white" stroke="#111" stroke-width="2.2" stroke-dasharray="5 4"/><text x="870" y="941.5" font-size="18" font-weight="bold" text-anchor="middle" fill="#111" >n</text><text x="930" y="941" font-size="18" font-weight="normal" text-anchor="start" fill="#1d2430" >Sensor deducido o por confirmar</text>
+<path d="M835,995 Q870,955 905,995" fill="none" stroke="#333" stroke-width="2.2" marker-end="url(#fG)"/><text x="930" y="984" font-size="18" font-weight="normal" text-anchor="start" fill="#1d2430" >Recorrido del TM-288 interior (P1 → P2 → P3)</text>
+<circle cx="870" cy="1023" r="14" fill="#111"/><circle cx="865" cy="1018" r="4" fill="white" opacity="0.6"/><text x="930" y="1029" font-size="18" font-weight="normal" text-anchor="start" fill="#1d2430" >Medidor TM-288: aire, globo (40 mm) y humedad</text>
+</svg>

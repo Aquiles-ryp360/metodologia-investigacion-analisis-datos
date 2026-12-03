@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 700" width="1400" height="700" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" fill="#1d2430">
+<title>Detalle del piso y ubicación de los sensores</title>
+<defs>
+  <pattern id="hormigon" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="14" height="14" fill="#d9d9d9"/><line x1="0" y1="0" x2="0" y2="14" stroke="#b5b5b5" stroke-width="3"/>
+  </pattern>
+  <pattern id="aislante" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="12" height="12" fill="#f5d23c"/><line x1="0" y1="0" x2="0" y2="12" stroke="#c9a81a" stroke-width="3"/>
+  </pattern>
+  <pattern id="tierra" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="22" height="22" fill="#c9a77c"/><line x1="0" y1="0" x2="0" y2="22" stroke="#a9875c" stroke-width="2"/>
+  </pattern>
+  <linearGradient id="interior" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f4f8fc"/><stop offset="1" stop-color="#ffffff"/>
+  </linearGradient>
+  <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e9f2fb"/><stop offset="1" stop-color="#ffffff"/>
+  </linearGradient>
+  <linearGradient id="vidrio" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#cfe8fb"/><stop offset="1" stop-color="#9ccff3"/>
+  </linearGradient>
+  <linearGradient id="caldera" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#f6b3a2"/><stop offset="1" stop-color="#ee9480"/>
+  </linearGradient>
+  <filter id="sombra" x="-10%" y="-10%" width="130%" height="130%">
+    <feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#000" flood-opacity="0.18"/>
+  </filter>
+  <marker id="fR" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e0392b"/></marker>
+  <marker id="fA" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f78d1"/></marker>
+  <marker id="fG" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+</defs>
+<rect width="1400" height="700" fill="white"/>
+<text x="30" y="46" font-size="28" font-weight="bold" text-anchor="start" fill="#1b3a5c" >Detalle del piso: dónde mide cada sensor</text><text x="30" y="76" font-size="16" font-weight="normal" text-anchor="start" fill="#555" >Corte del piso · capas esquemáticas (espesores y materiales por confirmar) · promedios de E3</text>
+<rect x="60" y="300" width="980" height="24" fill="#cfc6b8" stroke="#666"/><rect x="60" y="324" width="980" height="70" fill="#e7e4df" stroke="#666"/><rect x="60" y="394" width="980" height="60" fill="url(#hormigon)" stroke="#666"/><rect x="0" y="454" width="1400" height="110" fill="url(#tierra)"/>
+<rect x="1040" y="140" width="40" height="314" fill="url(#hormigon)" stroke="#666" stroke-width="2"/><text x="1060" y="128" font-size="15" font-weight="normal" text-anchor="middle" fill="#1d2430" >Muro</text>
+<rect x="1080" y="430" width="320" height="24" fill="#cfc6b8" stroke="#666"/>
+<text x="1030" y="317" font-size="14" font-weight="normal" text-anchor="end" fill="#444" >Acabado</text>
+<text x="1030" y="365" font-size="14" font-weight="normal" text-anchor="end" fill="#444" >Mortero con tubería</text>
+<text x="1030" y="430" font-size="14" font-weight="normal" text-anchor="end" fill="#444" >Base</text>
+<circle cx="110" cy="358" r="14" fill="#e0392b" stroke="#7a2416" stroke-width="2"/>
+<path d="M102,292 q6,-12 0,-24 q-6,-12 0,-24 M118,292 q6,-12 0,-24 q-6,-12 0,-24" fill="none" stroke="#f08a5d" stroke-width="2.5" opacity="0.8"/>
+<circle cx="190" cy="358" r="14" fill="#e0392b" stroke="#7a2416" stroke-width="2"/>
+<path d="M182,292 q6,-12 0,-24 q-6,-12 0,-24 M198,292 q6,-12 0,-24 q-6,-12 0,-24" fill="none" stroke="#f08a5d" stroke-width="2.5" opacity="0.8"/>
+<circle cx="270" cy="358" r="14" fill="#e0392b" stroke="#7a2416" stroke-width="2"/>
+<path d="M262,292 q6,-12 0,-24 q-6,-12 0,-24 M278,292 q6,-12 0,-24 q-6,-12 0,-24" fill="none" stroke="#f08a5d" stroke-width="2.5" opacity="0.8"/>
+<circle cx="350" cy="358" r="14" fill="#e0392b" stroke="#7a2416" stroke-width="2"/>
+<path d="M342,292 q6,-12 0,-24 q-6,-12 0,-24 M358,292 q6,-12 0,-24 q-6,-12 0,-24" fill="none" stroke="#f08a5d" stroke-width="2.5" opacity="0.8"/>
+<circle cx="430" cy="358" r="14" fill="#e0392b" stroke="#7a2416" stroke-width="2"/>
+<path d="M422,292 q6,-12 0,-24 q-6,-12 0,-24 M438,292 q6,-12 0,-24 q-6,-12 0,-24" fill="none" stroke="#f08a5d" stroke-width="2.5" opacity="0.8"/>
+<circle cx="510" cy="358" r="14" fill="#e0392b" stroke="#7a2416" stroke-width="2"/>
+<path d="M502,292 q6,-12 0,-24 q-6,-12 0,-24 M518,292 q6,-12 0,-24 q-6,-12 0,-24" fill="none" stroke="#f08a5d" stroke-width="2.5" opacity="0.8"/>
+<circle cx="590" cy="358" r="14" fill="#e0392b" stroke="#7a2416" stroke-width="2"/>
+<path d="M582,292 q6,-12 0,-24 q-6,-12 0,-24 M598,292 q6,-12 0,-24 q-6,-12 0,-24" fill="none" stroke="#f08a5d" stroke-width="2.5" opacity="0.8"/>
+<circle cx="270" cy="300" r="8" fill="#111"/><circle cx="270" cy="200" r="17" fill="#111" stroke="#111" stroke-width="2.2" /><text x="270" y="206.5" font-size="18" font-weight="bold" text-anchor="middle" fill="white" >4</text><line x1="270" y1="217" x2="270" y2="292" stroke="#111" stroke-width="1.6"/><text x="300" y="190" font-size="20" font-weight="bold" text-anchor="start" fill="#1d2430" >Piso A: 16.2 °C</text><text x="300" y="214" font-size="14" font-weight="normal" text-anchor="start" fill="#555" >sobre la tubería, dentro de la habitación</text>
+<circle cx="880" cy="300" r="9" fill="white" stroke="#111" stroke-width="2" stroke-dasharray="4 3"/><circle cx="880" cy="200" r="17" fill="white" stroke="#111" stroke-width="2.2" stroke-dasharray="5 4"/><text x="880" y="206.5" font-size="18" font-weight="bold" text-anchor="middle" fill="#111" >5</text><line x1="880" y1="217" x2="880" y2="291" stroke="#111" stroke-width="1.6" stroke-dasharray="4 3"/><text x="860" y="160" font-size="20" font-weight="bold" text-anchor="end" fill="#1d2430" >Piso AB: 14.4 °C</text><text x="860" y="184" font-size="14" font-weight="normal" text-anchor="end" fill="#555" >dentro, lejos de la tubería (deducido)</text>
+<circle cx="1240" cy="430" r="8" fill="#111"/><circle cx="1240" cy="330" r="17" fill="#111" stroke="#111" stroke-width="2.2" /><text x="1240" y="336.5" font-size="18" font-weight="bold" text-anchor="middle" fill="white" >6</text><line x1="1240" y1="347" x2="1240" y2="422" stroke="#111" stroke-width="1.6"/><text x="1240" y="285" font-size="20" font-weight="bold" text-anchor="middle" fill="#1d2430" >Piso B: 7.0 °C</text><text x="1240" y="307" font-size="14" font-weight="normal" text-anchor="middle" fill="#555" >piso de afuera, sin calefacción</text>
+<text x="560" y="620" font-size="18" font-weight="bold" text-anchor="middle" fill="#1b3a5c" >Cuanto más cerca de la tubería, más se calienta la superficie: A > AB > B.</text>
+<text x="560" y="650" font-size="15" font-weight="normal" text-anchor="middle" fill="#555" >La distribución de los tubos es ilustrativa; la ubicación del sensor AB se dedujo de los datos.</text>
+</svg>

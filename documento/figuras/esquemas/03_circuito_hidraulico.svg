@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" width="1400" height="760" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" fill="#1d2430">
+<title>Circuito hidráulico del piso radiante</title>
+<defs>
+  <pattern id="hormigon" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="14" height="14" fill="#d9d9d9"/><line x1="0" y1="0" x2="0" y2="14" stroke="#b5b5b5" stroke-width="3"/>
+  </pattern>
+  <pattern id="aislante" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="12" height="12" fill="#f5d23c"/><line x1="0" y1="0" x2="0" y2="12" stroke="#c9a81a" stroke-width="3"/>
+  </pattern>
+  <pattern id="tierra" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="22" height="22" fill="#c9a77c"/><line x1="0" y1="0" x2="0" y2="22" stroke="#a9875c" stroke-width="2"/>
+  </pattern>
+  <linearGradient id="interior" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f4f8fc"/><stop offset="1" stop-color="#ffffff"/>
+  </linearGradient>
+  <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e9f2fb"/><stop offset="1" stop-color="#ffffff"/>
+  </linearGradient>
+  <linearGradient id="vidrio" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#cfe8fb"/><stop offset="1" stop-color="#9ccff3"/>
+  </linearGradient>
+  <linearGradient id="caldera" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#f6b3a2"/><stop offset="1" stop-color="#ee9480"/>
+  </linearGradient>
+  <filter id="sombra" x="-10%" y="-10%" width="130%" height="130%">
+    <feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#000" flood-opacity="0.18"/>
+  </filter>
+  <marker id="fR" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e0392b"/></marker>
+  <marker id="fA" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f78d1"/></marker>
+  <marker id="fG" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+</defs>
+<rect width="1400" height="760" fill="white"/>
+<text x="30" y="46" font-size="28" font-weight="bold" text-anchor="start" fill="#1b3a5c" >Circuito hidráulico del piso radiante</text><text x="30" y="76" font-size="16" font-weight="normal" text-anchor="start" fill="#555" >Temperaturas medias de E3 (lecturas con dato del caldero) · esquema sin escala</text>
+<g filter="url(#sombra)"><rect x="80" y="240" width="220" height="300" rx="16" fill="url(#caldera)" stroke="#555" stroke-width="2.5" stroke-dasharray="8 5"/></g>
+<text x="190" y="290" font-size="24" font-weight="bold" text-anchor="middle" fill="#1d2430" >Caldera</text><circle cx="190" cy="360" r="17" fill="#111" stroke="#111" stroke-width="2.2" /><text x="190" y="366.5" font-size="18" font-weight="bold" text-anchor="middle" fill="white" >1</text><text x="190" y="420" font-size="30" font-weight="bold" text-anchor="middle" fill="#7a2416" >45.2 °C</text><text x="190" y="450" font-size="14" font-weight="normal" text-anchor="middle" fill="#555" >temperatura media</text><text x="190" y="505" font-size="13" font-weight="normal" text-anchor="middle" fill="#555" >calienta ≈20 min y descarga;</text><text x="190" y="523" font-size="13" font-weight="normal" text-anchor="middle" fill="#555" >ciclos de ≈25 min (deducido)</text>
+<g filter="url(#sombra)"><rect x="840" y="200" width="480" height="380" rx="16" fill="#fff7f5" stroke="#555" stroke-width="2"/></g>
+<text x="1080" y="240" font-size="22" font-weight="bold" text-anchor="middle" fill="#1d2430" >Piso radiante (solo E3)</text>
+<path d="M870,290 H1260 A21,21 0 0 1 1260,332 H900 A21,21 0 0 0 900,374 H1260 A21,21 0 0 1 1260,416 H900 A21,21 0 0 0 900,458 H1260 A21,21 0 0 1 1260,500 H900 A21,21 0 0 0 900,542 H870" fill="none" stroke="url(#gradPiso)" stroke-width="7" stroke-linecap="round"/>
+<defs><linearGradient id="gradPiso" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0392b"/><stop offset="1" stop-color="#1f78d1"/></linearGradient></defs>
+<circle cx="1080" cy="625" r="17" fill="#111" stroke="#111" stroke-width="2.2" /><text x="1080" y="631.5" font-size="18" font-weight="bold" text-anchor="middle" fill="white" >4</text><text x="1110" y="632" font-size="17" font-weight="normal" text-anchor="start" fill="#1d2430" >Piso A: 16.2 °C (superficie)</text>
+<path d="M300,290 H870" fill="none" stroke="#e0392b" stroke-width="9" marker-end="url(#fR)"/>
+<path d="M870,543 H600 V600 H190 V552" fill="none" stroke="#1f78d1" stroke-width="9" stroke-linejoin="round" marker-end="url(#fA)"/>
+<circle cx="560" cy="250" r="17" fill="#111" stroke="#111" stroke-width="2.2" /><text x="560" y="256.5" font-size="18" font-weight="bold" text-anchor="middle" fill="white" >2</text><text x="590" y="256" font-size="20" font-weight="bold" text-anchor="start" fill="#e0392b" >Ingreso: 29.6 °C</text>
+<circle cx="640" cy="645" r="17" fill="#111" stroke="#111" stroke-width="2.2" /><text x="640" y="651.5" font-size="18" font-weight="bold" text-anchor="middle" fill="white" >3</text><text x="670" y="652" font-size="20" font-weight="bold" text-anchor="start" fill="#1f78d1" >Retorno: 26.8 °C</text>
+<circle cx="460" cy="600" r="30" fill="white" stroke="#111" stroke-width="2.5" stroke-dasharray="6 4"/><path d="M448,582 L478,600 L448,618 Z" fill="#111"/><text x="460" y="655" font-size="15" font-weight="normal" text-anchor="middle" fill="#555" >Bomba (deducida)</text>
+<g filter="url(#sombra)"><rect x="440" y="360" width="300" height="88" rx="10" fill="white" stroke="#1b3a5c" stroke-width="1.8"/></g><text x="590" y="393" font-size="18" font-weight="bold" text-anchor="middle" fill="#1b3a5c" >Salto ingreso − retorno: 2.8 °C</text><text x="590" y="422" font-size="14" font-weight="normal" text-anchor="middle" fill="#555" >calor que el agua entrega al piso</text>
+<text x="700" y="730" font-size="15" font-weight="normal" text-anchor="middle" fill="#555" >El ambiente (T_op) promedió 15.5 °C en E3. Faltan datos del caldero y las tuberías en los últimos 25 min de cada sesión.</text>
+</svg>

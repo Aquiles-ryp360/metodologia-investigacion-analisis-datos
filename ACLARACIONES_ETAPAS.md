@@ -128,7 +128,7 @@ La "diferencia entre zonas" refleja el tiempo que el sistema lleva encendido, no
 
 | Indicador (E3) | Piso A | Piso AB | Piso B |
 |---|---|---|---|
-| Promedio (°C) | 16.3 | 14.4 | 7.0 |
+| Promedio (°C) | 16.2 | 14.4 | 7.0 |
 | Al inicio de la sesión de la mañana, antes de calentar (°C) | 10.0 | 9.7 | 5.6 |
 | Cambio entre el inicio y el apagado del caldero, por sesión (°C) | +6.9 a +8.6 | +3.4 a +4.9 | −1.2 a −3.1 |
 | Correlación de sus cambios cada 5 min con los de T_tub_ing | 0.67 | 0.31 | −0.21 |

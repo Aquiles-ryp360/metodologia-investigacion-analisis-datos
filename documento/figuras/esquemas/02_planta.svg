@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 980" width="1400" height="980" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" fill="#1d2430">
+<title>Vista en planta esquemática</title>
+<defs>
+  <pattern id="hormigon" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="14" height="14" fill="#d9d9d9"/><line x1="0" y1="0" x2="0" y2="14" stroke="#b5b5b5" stroke-width="3"/>
+  </pattern>
+  <pattern id="aislante" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="12" height="12" fill="#f5d23c"/><line x1="0" y1="0" x2="0" y2="12" stroke="#c9a81a" stroke-width="3"/>
+  </pattern>
+  <pattern id="tierra" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="22" height="22" fill="#c9a77c"/><line x1="0" y1="0" x2="0" y2="22" stroke="#a9875c" stroke-width="2"/>
+  </pattern>
+  <linearGradient id="interior" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f4f8fc"/><stop offset="1" stop-color="#ffffff"/>
+  </linearGradient>
+  <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e9f2fb"/><stop offset="1" stop-color="#ffffff"/>
+  </linearGradient>
+  <linearGradient id="vidrio" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#cfe8fb"/><stop offset="1" stop-color="#9ccff3"/>
+  </linearGradient>
+  <linearGradient id="caldera" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#f6b3a2"/><stop offset="1" stop-color="#ee9480"/>
+  </linearGradient>
+  <filter id="sombra" x="-10%" y="-10%" width="130%" height="130%">
+    <feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#000" flood-opacity="0.18"/>
+  </filter>
+  <marker id="fR" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e0392b"/></marker>
+  <marker id="fA" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f78d1"/></marker>
+  <marker id="fG" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+</defs>
+<rect width="1400" height="980" fill="white"/>
+<text x="30" y="46" font-size="28" font-weight="bold" text-anchor="start" fill="#1b3a5c" >Vista en planta</text><text x="30" y="76" font-size="16" font-weight="normal" text-anchor="start" fill="#555" >Distribución esquemática · sin escala · medidas y orientación por confirmar</text>
+<rect x="0" y="100" width="1400" height="760" fill="#f3f6f1"/>
+<text x="60" y="140" font-size="18" font-weight="bold" text-anchor="start" fill="#6b7480" >EXTERIOR</text>
+<rect x="260" y="150" width="860" height="610" fill="url(#hormigon)" stroke="#555" stroke-width="2"/>
+<rect x="290" y="180" width="800" height="550" fill="#fbfaf7" stroke="#555" stroke-width="1.5"/>
+<rect x="320" y="210" width="380" height="490" fill="#fdecea" stroke="#e0392b" stroke-width="1.5" stroke-dasharray="8 5"/>
+<path d="M340,685 H675 A20,20 0 0 0 675,645 H340 A20,20 0 0 1 340,605 H675 A20,20 0 0 0 675,565 H340 A20,20 0 0 1 340,525 H675 A20,20 0 0 0 675,485 H340 A20,20 0 0 1 340,445 H675 A20,20 0 0 0 675,405 H340 A20,20 0 0 1 340,365 H675 A20,20 0 0 0 675,325 H340 A20,20 0 0 1 340,285 H675 A20,20 0 0 0 675,245" fill="none" stroke="#e0392b" stroke-width="5" stroke-linecap="round"/>
+<text x="510.0" y="198" font-size="15" font-weight="normal" text-anchor="middle" fill="#e0392b" >Zona con piso radiante (extensión esquemática)</text>
+<rect x="760" y="730" width="110" height="30" fill="white"/><path d="M760,730 A110,110 0 0 0 870,620" fill="none" stroke="#8f5426" stroke-width="2" stroke-dasharray="6 4"/><line x1="760" y1="730" x2="760" y2="620" stroke="#8f5426" stroke-width="4"/><text x="815" y="788" font-size="15" font-weight="normal" text-anchor="middle" fill="#1d2430" >Puerta</text>
+<rect x="1090" y="330" width="30" height="200" fill="url(#vidrio)" stroke="#555"/><text x="1132" y="435" font-size="15" font-weight="normal" text-anchor="start" fill="#1d2430" >Ventana</text>
+<circle cx="560" cy="450" r="17" fill="#111" stroke="#111" stroke-width="2.2" /><text x="560" y="456.5" font-size="18" font-weight="bold" text-anchor="middle" fill="white" >4</text><text x="560" y="487" font-size="14" font-weight="normal" text-anchor="middle" fill="#1d2430" >Piso A</text>
+<circle cx="1000" cy="640" r="17" fill="white" stroke="#111" stroke-width="2.2" stroke-dasharray="5 4"/><text x="1000" y="646.5" font-size="18" font-weight="bold" text-anchor="middle" fill="#111" >5</text><text x="1000" y="677" font-size="14" font-weight="normal" text-anchor="middle" fill="#1d2430" >Piso AB</text><text x="1000" y="695" font-size="12" font-weight="normal" text-anchor="middle" fill="#666" >(ubicación deducida)</text>
+<circle cx="780" cy="300" r="26" fill="#e8eef6" stroke="#1b3a5c" stroke-width="2"/><text x="780" y="306" font-size="17" font-weight="bold" text-anchor="middle" fill="#1b3a5c" >P1</text>
+<circle cx="900" cy="420" r="26" fill="#e8eef6" stroke="#1b3a5c" stroke-width="2"/><text x="900" y="426" font-size="17" font-weight="bold" text-anchor="middle" fill="#1b3a5c" >P2</text>
+<circle cx="1020" cy="300" r="26" fill="#e8eef6" stroke="#1b3a5c" stroke-width="2"/><text x="1020" y="306" font-size="17" font-weight="bold" text-anchor="middle" fill="#1b3a5c" >P3</text>
+<path d="M806,318 Q860,380 876,404" fill="none" stroke="#333" stroke-width="2" marker-end="url(#fG)"/><path d="M926,404 Q960,360 996,318" fill="none" stroke="#333" stroke-width="2" marker-end="url(#fG)"/>
+<circle cx="900" cy="240" r="17" fill="#111" stroke="#111" stroke-width="2.2" /><text x="900" y="246.5" font-size="18" font-weight="bold" text-anchor="middle" fill="white" >7</text><text x="900" y="205" font-size="13" font-weight="normal" text-anchor="middle" fill="#555" >TM-288 interior (posiciones por confirmar)</text>
+<rect x="60" y="360" width="120" height="150" rx="10" fill="url(#caldera)" stroke="#555" stroke-width="2" stroke-dasharray="7 5"/><circle cx="120" cy="435" r="17" fill="#111" stroke="#111" stroke-width="2.2" /><text x="120" y="441.5" font-size="18" font-weight="bold" text-anchor="middle" fill="white" >1</text><text x="120" y="535" font-size="15" font-weight="bold" text-anchor="middle" fill="#1d2430" >Caldera</text><text x="120" y="553" font-size="12" font-weight="normal" text-anchor="middle" fill="#666" >(por confirmar)</text>
+<path d="M180,410 H340" fill="none" stroke="#e0392b" stroke-width="6" marker-end="url(#fR)"/><path d="M340,685 H230 V480 H180" fill="none" stroke="#1f78d1" stroke-width="6" stroke-linejoin="round" marker-end="url(#fA)"/>
+<circle cx="215" cy="380" r="17" fill="#111" stroke="#111" stroke-width="2.2" /><text x="215" y="386.5" font-size="18" font-weight="bold" text-anchor="middle" fill="white" >2</text><circle cx="270" cy="725" r="17" fill="#111" stroke="#111" stroke-width="2.2" /><text x="270" y="731.5" font-size="18" font-weight="bold" text-anchor="middle" fill="white" >3</text>
+<circle cx="230" cy="600" r="17" fill="white" stroke="#111" stroke-width="2" stroke-dasharray="4 3"/><path d="M224,591 L240,600 L224,609 Z" fill="#111"/><text x="255" y="605" font-size="13" font-weight="normal" text-anchor="start" fill="#555" >Bomba (deducida)</text>
+<circle cx="120" cy="760" r="17" fill="white" stroke="#111" stroke-width="2.2" stroke-dasharray="5 4"/><text x="120" y="766.5" font-size="18" font-weight="bold" text-anchor="middle" fill="#111" >8</text><text x="120" y="795" font-size="13" font-weight="normal" text-anchor="middle" fill="#1d2430" >TM-288 exterior</text>
+<circle cx="200" cy="840" r="17" fill="#111" stroke="#111" stroke-width="2.2" /><text x="200" y="846.5" font-size="18" font-weight="bold" text-anchor="middle" fill="white" >6</text><text x="230" y="846" font-size="14" font-weight="normal" text-anchor="start" fill="#1d2430" >Piso B (piso de afuera, control)</text>
+<text x="700" y="935" font-size="15" font-weight="normal" text-anchor="middle" fill="#555" >La forma del serpentín, su extensión y la ubicación de puerta, ventana y zonas son ilustrativas: confirmarlas en campo.</text>
+</svg>

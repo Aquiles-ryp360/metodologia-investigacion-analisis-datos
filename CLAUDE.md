@@ -69,6 +69,10 @@ cd documento && latexmk -pdf main.tex   # compila el PDF
 - **Archivo:** `python/diagrama_sistema.py` genera `documento/figuras/diagrama_sistema.png` y `.pdf`. Está en la sección "Esquema del sistema estudiado" del capítulo 2 y en el `.md`.
 - **Convención:** lo confirmado va con línea continua y lo deducido o por confirmar, con línea punteada. Hoy van punteados el sensor AB, el TM-288 exterior, el caldero (su ubicación) y la bomba.
 - **Cuando se confirme algo en campo,** cambia el estilo de línea en ese script.
+- **Planos vectoriales:** `python/esquemas_svg.py` genera en `documento/figuras/esquemas/` cinco SVG: corte lateral, planta, circuito hidráulico, detalle del piso y sesión típica. Los números de los planos 03 a 05 salen de los datos.
+  - Para convertirlos a PDF: `rsvg-convert -f pdf archivo.svg -o archivo.pdf`.
+  - En la planta, la extensión del serpentín y la ubicación de la puerta, la ventana y las zonas son ilustrativas.
+  - La altura de ≈1.1 m del TM-288 es un supuesto.
 
 ## Decisiones de análisis (no cambiarlas sin motivo)
 

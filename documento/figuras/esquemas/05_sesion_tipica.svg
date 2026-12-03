@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 820" width="1400" height="820" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" fill="#1d2430">
+<title>Una sesión típica en E3</title>
+<defs>
+  <pattern id="hormigon" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="14" height="14" fill="#d9d9d9"/><line x1="0" y1="0" x2="0" y2="14" stroke="#b5b5b5" stroke-width="3"/>
+  </pattern>
+  <pattern id="aislante" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="12" height="12" fill="#f5d23c"/><line x1="0" y1="0" x2="0" y2="12" stroke="#c9a81a" stroke-width="3"/>
+  </pattern>
+  <pattern id="tierra" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="22" height="22" fill="#c9a77c"/><line x1="0" y1="0" x2="0" y2="22" stroke="#a9875c" stroke-width="2"/>
+  </pattern>
+  <linearGradient id="interior" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f4f8fc"/><stop offset="1" stop-color="#ffffff"/>
+  </linearGradient>
+  <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e9f2fb"/><stop offset="1" stop-color="#ffffff"/>
+  </linearGradient>
+  <linearGradient id="vidrio" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#cfe8fb"/><stop offset="1" stop-color="#9ccff3"/>
+  </linearGradient>
+  <linearGradient id="caldera" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#f6b3a2"/><stop offset="1" stop-color="#ee9480"/>
+  </linearGradient>
+  <filter id="sombra" x="-10%" y="-10%" width="130%" height="130%">
+    <feDropShadow dx="2" dy="3" stdDeviation="3" flood-color="#000" flood-opacity="0.18"/>
+  </filter>
+  <marker id="fR" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e0392b"/></marker>
+  <marker id="fA" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f78d1"/></marker>
+  <marker id="fG" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+</defs>
+<rect width="1400" height="820" fill="white"/>
+<text x="30" y="46" font-size="28" font-weight="bold" text-anchor="start" fill="#1b3a5c" >Una sesión típica con el sistema encendido</text><text x="30" y="76" font-size="16" font-weight="normal" text-anchor="start" fill="#555" >Sesión de la mañana en E3 (05:00–07:00), promedio de 14 días</text>
+<rect x="140.0" y="110" width="400.0" height="40" rx="6" fill="#dbe8f5" stroke="#888"/><text x="340.0" y="137" font-size="17" font-weight="bold" text-anchor="middle" fill="#1d2430" >Zona P1</text>
+<rect x="590.0" y="110" width="350.0" height="40" rx="6" fill="#f8e3cc" stroke="#888"/><text x="765.0" y="137" font-size="17" font-weight="bold" text-anchor="middle" fill="#1d2430" >Zona P2</text>
+<rect x="990.0" y="110" width="350.0" height="40" rx="6" fill="#d9efdd" stroke="#888"/><text x="1165.0" y="137" font-size="17" font-weight="bold" text-anchor="middle" fill="#1d2430" >Zona P3</text>
+<text x="128" y="137" font-size="15" font-weight="normal" text-anchor="end" fill="#555" >Equipo</text>
+<text x="128" y="197" font-size="15" font-weight="normal" text-anchor="end" fill="#555" >Caldera</text>
+<rect x="140.0" y="172" width="250.0" height="36" rx="6" fill="#f6c3b6" stroke="#b05a46"/><text x="265.0" y="196" font-size="14" font-weight="normal" text-anchor="middle" fill="#1d2430" >calienta</text>
+<line x1="390.0" y1="165" x2="390.0" y2="640" stroke="#e0392b" stroke-width="1.8" stroke-dasharray="6 5"/><text x="390.0" y="228" font-size="13" font-weight="bold" text-anchor="middle" fill="#e0392b" >descarga 1</text>
+<rect x="390.0" y="172" width="250.0" height="36" rx="6" fill="#f6c3b6" stroke="#b05a46"/><text x="515.0" y="196" font-size="14" font-weight="normal" text-anchor="middle" fill="#1d2430" >calienta</text>
+<line x1="640.0" y1="165" x2="640.0" y2="640" stroke="#e0392b" stroke-width="1.8" stroke-dasharray="6 5"/><text x="640.0" y="228" font-size="13" font-weight="bold" text-anchor="middle" fill="#e0392b" >descarga 2</text>
+<rect x="640.0" y="172" width="250.0" height="36" rx="6" fill="#f6c3b6" stroke="#b05a46"/><text x="765.0" y="196" font-size="14" font-weight="normal" text-anchor="middle" fill="#1d2430" >calienta</text>
+<line x1="890.0" y1="165" x2="890.0" y2="640" stroke="#e0392b" stroke-width="1.8" stroke-dasharray="6 5"/><text x="890.0" y="228" font-size="13" font-weight="bold" text-anchor="middle" fill="#e0392b" >descarga 3</text>
+<rect x="890.0" y="172" width="250.0" height="36" rx="6" fill="#f6c3b6" stroke="#b05a46"/><text x="1015.0" y="196" font-size="14" font-weight="normal" text-anchor="middle" fill="#1d2430" >calienta</text>
+<line x1="1140.0" y1="165" x2="1140.0" y2="640" stroke="#e0392b" stroke-width="1.8" stroke-dasharray="6 5"/><text x="1140.0" y="228" font-size="13" font-weight="bold" text-anchor="middle" fill="#e0392b" >descarga 4</text>
+<rect x="1190.0" y="172" width="150.0" height="36" rx="6" fill="#eee" stroke="#aaa" stroke-dasharray="5 4"/><text x="1265.0" y="196" font-size="14" font-weight="normal" text-anchor="middle" fill="#777" >sin datos</text>
+<line x1="140" y1="640.0" x2="1340" y2="640.0" stroke="#e6e6e6"/><text x="130" y="645.0" font-size="14" font-weight="normal" text-anchor="end" fill="#555" >8</text>
+<line x1="140" y1="566.0" x2="1340" y2="566.0" stroke="#e6e6e6"/><text x="130" y="571.0" font-size="14" font-weight="normal" text-anchor="end" fill="#555" >10</text>
+<line x1="140" y1="492.0" x2="1340" y2="492.0" stroke="#e6e6e6"/><text x="130" y="497.0" font-size="14" font-weight="normal" text-anchor="end" fill="#555" >12</text>
+<line x1="140" y1="418.0" x2="1340" y2="418.0" stroke="#e6e6e6"/><text x="130" y="423.0" font-size="14" font-weight="normal" text-anchor="end" fill="#555" >14</text>
+<line x1="140" y1="344.0" x2="1340" y2="344.0" stroke="#e6e6e6"/><text x="130" y="349.0" font-size="14" font-weight="normal" text-anchor="end" fill="#555" >16</text>
+<line x1="140" y1="270.0" x2="1340" y2="270.0" stroke="#e6e6e6"/><text x="130" y="275.0" font-size="14" font-weight="normal" text-anchor="end" fill="#555" >18</text>
+<text x="140.0" y="666" font-size="14" font-weight="normal" text-anchor="middle" fill="#555" >0</text>
+<text x="340.0" y="666" font-size="14" font-weight="normal" text-anchor="middle" fill="#555" >20</text>
+<text x="540.0" y="666" font-size="14" font-weight="normal" text-anchor="middle" fill="#555" >40</text>
+<text x="740.0" y="666" font-size="14" font-weight="normal" text-anchor="middle" fill="#555" >60</text>
+<text x="940.0" y="666" font-size="14" font-weight="normal" text-anchor="middle" fill="#555" >80</text>
+<text x="1140.0" y="666" font-size="14" font-weight="normal" text-anchor="middle" fill="#555" >100</text>
+<text x="1340.0" y="666" font-size="14" font-weight="normal" text-anchor="middle" fill="#555" >120</text>
+<line x1="140" y1="640" x2="1340" y2="640" stroke="#333" stroke-width="1.5"/>
+<text x="740.0" y="695" font-size="16" font-weight="normal" text-anchor="middle" fill="#1d2430" >Minutos desde el inicio de la sesión</text>
+<text x="40" y="455.0" font-size="16" font-weight="normal" text-anchor="middle" fill="#1d2430" transform="rotate(-90 40 455.0)">Temperatura (°C)</text>
+<rect x="146" y="271" width="330" height="62" rx="6" fill="white" opacity="0.92"/>
+<polyline points="140.0,564.4 190.0,588.5 240.0,593.0 290.0,597.7 340.0,600.9 390.0,540.1 440.0,577.4 490.0,603.3 540.0,578.4 590.0,579.5 640.0,454.5 690.0,463.5 740.0,470.9 790.0,506.3 840.0,494.1 890.0,371.5 940.0,372.0 990.0,395.0 1040.0,428.6 1090.0,451.8 1140.0,309.9 1190.0,298.0 1240.0,327.9 1290.0,342.1 1340.0,360.4" fill="none" stroke="#e0392b" stroke-width="4" stroke-linejoin="round"/>
+<line x1="155" y1="285" x2="190" y2="285" stroke="#e0392b" stroke-width="4"/><text x="200" y="290" font-size="16" font-weight="bold" text-anchor="start" fill="#e0392b" >Piso A: de 10.0 a 15.6 °C</text>
+<polyline points="140.0,526.3 190.0,524.1 240.0,519.2 290.0,512.9 340.0,509.8 390.0,502.9 440.0,496.9 490.0,491.9 540.0,488.8 590.0,474.8 640.0,479.1 690.0,473.6 740.0,467.1 790.0,460.4 840.0,465.0 890.0,457.3 940.0,453.1 990.0,447.9 1040.0,444.1 1090.0,441.7 1140.0,436.7 1190.0,412.8 1240.0,421.2 1290.0,427.3 1340.0,437.2" fill="none" stroke="#1b3a5c" stroke-width="4" stroke-linejoin="round"/>
+<line x1="155" y1="313" x2="190" y2="313" stroke="#1b3a5c" stroke-width="4"/><text x="200" y="318" font-size="16" font-weight="bold" text-anchor="start" fill="#1b3a5c" >T_op interior: de 11.1 a 13.5 °C</text>
+<text x="700" y="790" font-size="16" font-weight="normal" text-anchor="middle" fill="#555" >El piso A sube por escalones después de cada descarga; la temperatura operativa sube despacio y de forma continua.</text>
+</svg>

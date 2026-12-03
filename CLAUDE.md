@@ -121,6 +121,7 @@ Están en `ACLARACIONES_ETAPAS.md` (sección 8) y en el capítulo de conclusione
 - los instrumentos del piso, el caldero y las tuberías;
 - si se usaron uno o dos TM-288 (hay datos interiores y exteriores a la misma hora);
 - la emisividad del globo y la velocidad del aire;
+- las condiciones de uso del manual del TM-288 (aire ≥ 0.3 m/s, humedad < 80 %) y la versión del manual;
 - si el equipo exterior estaba a la sombra;
 - el pico de 20.1 °C de la tubería en E2;
 - el piso A del 10 de agosto.

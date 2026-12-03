@@ -257,10 +257,10 @@ radiación sale de un cálculo hecho con $T_g$ y $T_a$
 \end{idea}
 
 \begin{table}[H]
-\centering\small
+\centering\footnotesize
 \caption{Especificaciones del TM-288 (manual del fabricante) frente a los datos.}
 \label{tab:instrumento}
-\begin{tabular}{>{\raggedright}p{2.4cm} c c >{\raggedright\arraybackslash}p{6.2cm}}
+\begin{tabular}{>{\raggedright}p{2.0cm} >{\raggedright}p{2.5cm} >{\centering}p{1.9cm} >{\raggedright\arraybackslash}p{6.4cm}}
 \toprule
 Magnitud & Rango & Tolerancia (15--40~°C) & En los datos\\
 \midrule
@@ -270,6 +270,15 @@ Humedad relativa & 20--80\,\% ($\pm5$\,\%); fuera, $\pm7$\,\% & -- & Exterior: e
 \bottomrule
 \end{tabular}
 \end{table}
+
+\paso{Condiciones de uso que pide el manual}
+El manual indica como condiciones de operación una temperatura de 0 a 50~°C,
+una humedad relativa menor de 80\,\% sin condensación y una velocidad del aire
+de al menos 0.3~m/s. Esta última choca con el supuesto de aire quieto del
+cálculo de $T_r$ (supuesto~1, más abajo). Falta confirmar con el equipo de
+campo a qué medición se refiere y qué versión del manual corresponde al equipo
+usado: hay versiones con tolerancias distintas (aire $\pm0.6$~°C y humedad de
+30 a 90\,\%). Aquí se usan los valores de la tabla (sección~\ref{sec:ojo}).
 
 \paso{Cómo se obtuvo la radiación}
 \begin{enumerate}[leftmargin=*,itemsep=2pt]

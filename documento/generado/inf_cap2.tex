@@ -11,7 +11,7 @@ tabla~\ref{tab:antecedentes} resume los más cercanos a este trabajo.
 \renewcommand{\arraystretch}{1.18}
 \caption{Antecedentes de la investigación.}
 \label{tab:antecedentes}
-\begin{tabular}{>{\raggedright}p{3.0cm} >{\raggedright}p{3.0cm} >{\raggedright}p{3.6cm} >{\raggedright\arraybackslash}p{5.0cm}}
+\begin{tabular}{>{\raggedright}p{3.0cm} >{\raggedright}p{3.0cm} >{\raggedright}p{3.5cm} >{\raggedright\arraybackslash}p{5.0cm}}
 \toprule
 Autor (año) & Lugar & Intervención & Resultado principal\\
 \midrule
@@ -109,7 +109,10 @@ pérdidas \citep{linares2022}.
 \section{Hipótesis}
 \subsection{Hipótesis general}
 El sistema de calefacción por piso radiante, con aislamiento en el techo, eleva
-de forma significativa la temperatura operativa interior de la vivienda.
+de forma significativa la temperatura operativa interior de la vivienda, a igual
+temperatura exterior y horario.
+($H_0:\beta_{\text{Aislante}}+\beta_{\text{Piso}}=0$, es decir, E3 $-$ E1 $=0$;
+$H_1:\beta_{\text{Aislante}}+\beta_{\text{Piso}}\neq0$.)
 
 \subsection{Hipótesis específicas}
 \begin{enumerate}[label=HE\arabic*:,leftmargin=*,itemsep=2pt]
@@ -120,7 +123,8 @@ de forma significativa la temperatura operativa interior de la vivienda.
       interior, a igual temperatura exterior y horario.
       ($H_0:\beta_{\text{Piso}}=0$; $H_1:\beta_{\text{Piso}}\neq0$.)
 \item El piso radiante es el factor de mayor influencia sobre la temperatura
-      operativa interior.
+      operativa interior. Esta hipótesis no tiene una prueba formal: se evalúa
+      comparando el $\eta^2$ parcial y el $\beta$ estandarizado de cada factor.
 \end{enumerate}
 El objetivo OE4 es descriptivo y no lleva hipótesis.
 
@@ -130,7 +134,7 @@ El objetivo OE4 es descriptivo y no lleva hipótesis.
 \renewcommand{\arraystretch}{1.18}
 \caption{Operacionalización de las variables.}
 \label{tab:operacionalizacion}
-\begin{tabular}{>{\raggedright}p{2.6cm} >{\raggedright}p{3.6cm} >{\raggedright}p{3.4cm} >{\raggedright}p{3.0cm} >{\raggedright\arraybackslash}p{1.8cm}}
+\begin{tabular}{>{\raggedright}p{2.6cm} >{\raggedright}p{3.6cm} >{\raggedright}p{3.4cm} >{\raggedright}p{2.7cm} >{\raggedright\arraybackslash}p{1.8cm}}
 \toprule
 Variable & Definición operacional & Dimensión & Indicador & Escala\\
 \midrule

@@ -216,6 +216,8 @@ El aire, el globo y la humedad, interiores y exteriores, se midieron con el **me
 | Globo (T_g) | 0–80 °C | ±0.6 °C | Interior: el 45.0 % está entre 15 y 40 °C. Exterior: el 4.4 % está bajo 0 °C (mínimo −3.9 °C) |
 | Humedad relativa | 20–80 % (±5 %); fuera de ese rango, ±7 % | — | Exterior: el 7.2 % está fuera de 20–80 % |
 
+**Condiciones de uso del manual:** de 0 a 50 °C, humedad relativa menor de 80 % sin condensación y velocidad del aire de al menos 0.3 m/s. Esta última choca con el supuesto de aire quieto del cálculo de T_r. Falta confirmar a qué medición se refiere y qué versión del manual corresponde al equipo, porque hay versiones con tolerancias distintas (aire ±0.6 °C, humedad 30–90 %). Aquí se usan los valores de la tabla.
+
 ### Cómo se obtuvo la radiación
 
 1. El equipo registra T_a y T_g.
@@ -276,6 +278,7 @@ El piso (A, AB y B), el caldero y las tuberías se midieron con otros sensores. 
 | **Emisividad del globo (0.95)** | **Supuesto** | No figura en el manual |
 | **Tamaño del globo (40 mm)** | **Limitación del equipo** | La ISO 7726 recomienda 150 mm; con 40 mm, T_r es menos confiable (Teitelbaum et al., 2022) |
 | **Velocidad del aire** | **No medida** | Se supone aire quieto (menos de unos 0.06 m/s) |
+| **Condiciones de uso del manual** | **Por aclarar** | El manual pide aire a 0.3 m/s o más y humedad bajo 80 %, sin condensación; hay versiones del manual con tolerancias distintas (aire ±0.6 °C, humedad 30–90 %). Confirmar el modelo y la versión |
 | **Lecturas fuera de rango** | **Limitación del equipo** | El 9.2 % del aire exterior está bajo 0 °C, fuera del rango del TM-288 |
 | **Equipo exterior** | **Por aclarar** | ¿Estaba a la sombra? |
 | **Pico de la tubería en E2** | **Por revisar** | 20.1 °C el 26 de agosto a las 06:55, con el sistema apagado |

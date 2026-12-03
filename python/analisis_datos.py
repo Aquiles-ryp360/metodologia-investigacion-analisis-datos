@@ -239,7 +239,7 @@ def comportamiento(d, b, ctx):
     a0 = lecturas(misma_ventana=False); a0 = a0[a0.Etapa == "E3"]
     ctx.update(caldMed=f(a0.T_cald_int.mean(), 1), caldMax=f(a0.T_cald_int.max(), 1),
                tingMed=f(a0.T_tub_ing.mean(), 1), tsalMed=f(a0.T_tub_sal.mean(), 1),
-               dTub=f((a0.T_tub_ing - a0.T_tub_sal).median(), 1))
+               dTub=f((a0.T_tub_ing - a0.T_tub_sal).mean(), 1))  # media, igual que en el informe
     prof = a0.groupby(["Horario", "t_min"])[["T_cald_int", "T_tub_ing", "T_piso_A", "T_op_int"]].mean()
     pm = prof.loc["Mañana"]
     ctx["cald0"] = f(pm.T_cald_int.iloc[0], 1)
@@ -449,6 +449,11 @@ def etapas_cap(d, b, ctx):
                E_nwA=ic(*nw.conf_int().loc["Aislante"], 2), E_nwP=ic(*nw.conf_int().loc["Piso"], 2),
                E_comb=f(m.params["Aislante"] + m.params["Piso"], 2),
                E_semiA=f((m.conf_int().loc["Aislante", 1] - m.conf_int().loc["Aislante", 0])/2, 2))
+    # hipótesis general: el sistema completo (aislante + piso) frente a E1, es decir
+    # el contraste beta1 + beta2 = E3 - E1 (prueba t de una combinación lineal, a igual T_ext y horario)
+    tc_ = m.t_test("Aislante + Piso = 0")
+    ctx.update(E_tComb=f(float(tc_.tvalue.squeeze()), 2), E_pComb=p(float(tc_.pvalue)),
+               E_icComb=ic(*np.asarray(tc_.conf_int()).ravel(), 2))
     # tabla de codificación (las 3 etapas en la ecuación)
     ctx["E_eqE1"] = f(m.params["Intercept"], 2)
     ctx["E_eqE2"] = f(m.params["Intercept"] + m.params["Aislante"], 2)

@@ -1,8 +1,17 @@
 % =====================================================================
 % CAPÍTULO: REGRESIÓN LINEAL PASO A PASO
 % =====================================================================
-\chapter{Regresión lineal paso a paso}
+\chapter{Regresión lineal paso a paso: Basal contra Activo}
 \label{cap:regresion}
+
+\begin{nota}[De dónde viene este capítulo]
+El capítulo~\ref{cap:etapas} mostró que E1 y E2 no difieren. Por eso, desde
+aquí se juntan como \textbf{Basal} (sin calefacción, @@blB@@ bloques) y se
+comparan con E3, \textbf{Activo} (@@blA@@ bloques). Este capítulo explica la
+regresión desde cero, con ejemplos a mano, usando esa comparación más simple.
+Al final (capítulo~\ref{cap:conclusiones}) se comprueba que todas las formas de
+medir el efecto dan prácticamente lo mismo.
+\end{nota}
 
 \section{La idea, sin fórmulas}
 La figura~\ref{fig:dispersion} muestra que, cuando sube la temperatura de
@@ -57,7 +66,7 @@ S_{xy}=\sum x_iy_i-\frac{(\sum x_i)(\sum y_i)}{n}
 \section{Ejemplo a mano 1: regresión simple con 6 bloques}
 \label{sec:ej1}
 Para que las cuentas se puedan seguir con calculadora se toman solo 6 bloques:
-la zona P1 de los dos primeros días de la fase basal, redondeados a un decimal.
+la zona P1 de los dos primeros días de E1 (basal), redondeados a un decimal.
 
 \begin{table}[H]
 \centering\small
@@ -200,7 +209,7 @@ Activo & @@M1b0A@@ & @@M1b1A@@ & @@M1R2A@@ & @@M1icA@@\\
 \end{tabular}
 \end{center}
 Las dos pendientes son \textbf{casi iguales} (los intervalos se superponen) y
-los interceptos difieren en unos 3.4~°C. Eso sugiere el siguiente modelo:
+los interceptos difieren en unos 3.5~°C. Eso sugiere el siguiente modelo:
 \emph{dos rectas paralelas}.
 
 \section{Regresión múltiple con variable indicadora}
@@ -235,7 +244,7 @@ de unos (para $\beta_0$), la columna de $T_{ext}$ y la columna de $z$.
 \subsection{Ejemplo a mano 2: con 6 bloques}
 \label{sec:ej2}
 Se toman los 3 bloques basales del primer día del ejemplo~1 y 3 bloques
-activos de la zona P1 del primer día de la fase activa:
+activos de la zona P1 del primer día de E3:
 
 \begin{center}\small
 \begin{tabular}{cllrcr}

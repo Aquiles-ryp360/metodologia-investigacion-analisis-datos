@@ -48,86 +48,88 @@ def ic(a, b, d=2):
 
 
 # ============================================================================
+ETC = {"E1": GRIS, "E2": AZUL, "E3": ROJO}
+ETN = {"E1": "E1: sin aislante ni piso", "E2": "E2: con aislante, sin piso", "E3": "E3: con aislante y piso"}
+ETAPAS = ["E1", "E2", "E3"]
+
+
 def recoleccion(d, b, ctx):
-    # ---- conteos
+    d0 = lecturas(misma_ventana=False)            # archivos completos
+    ctx["nLectOrig"] = len(d0)
     ctx["nLect"] = len(d)
-    for per, k in [("Basal 7 d", "B7"), ("Basal 3 d", "B3"), ("Activo 14 d", "A14")]:
-        x = d[d.Periodo == per]
-        ctx[f"n{k}"] = len(x)
-        ctx[f"dias{k}"] = x.Fecha.nunique()
-        ctx[f"ses{k}"] = x.groupby(["Fecha", "Horario"]).ngroups
-    for fase in ["Basal", "Activo"]:
-        x = d[d.Fase == fase]
-        k = fase[0]
+    ctx["nQuitadas"] = len(d0) - len(d)
+    for e in ETAPAS:
+        x, x0 = d[d.Etapa == e], d0[d0.Etapa == e]
         ses = x.groupby(["Fecha", "Horario"])
-        ctx[f"ses{k}"] = ses.ngroups
-        ctx[f"lps{k}"] = int(ses.size().iloc[0])
-        z = x.groupby(["Fecha", "Horario", "ZONA"]).size().groupby("ZONA").first()
-        ctx[f"z1{k}"], ctx[f"z2{k}"], ctx[f"z3{k}"] = int(z["P1"]), int(z["P2"]), int(z["P3"])
-        ctx[f"bl{k}"] = int((b.Fase == fase).sum())
-        ctx[f"dias{k}"] = x.Fecha.nunique()
-    ctx["nBloq"] = len(b)
-    ctx["nSes"] = ctx["sesB"] + ctx["sesA"]
+        ctx[f"n{e}"] = len(x); ctx[f"n0{e}"] = len(x0)
+        ctx[f"dias{e}"] = x.Fecha.nunique(); ctx[f"ses{e}"] = ses.ngroups
+        ctx[f"bl{e}"] = int((b.Etapa == e).sum())
+        ctx[f"lps{e}"] = int(ses.size().iloc[0]); ctx[f"lps0{e}"] = int(x0.groupby(["Fecha", "Horario"]).size().iloc[0])
+    z = d.groupby(["Fecha", "Horario", "ZONA"]).size().groupby("ZONA").first()
+    ctx["z1"], ctx["z2"], ctx["z3"] = int(z["P1"]), int(z["P2"]), int(z["P3"])
+    for fase in ["Basal", "Activo"]:
+        k = fase[0]
+        ctx[f"bl{k}"] = int((b.Fase == fase).sum()); ctx[f"dias{k}"] = d[d.Fase == fase].Fecha.nunique()
+        ctx[f"ses{k}"] = d[d.Fase == fase].groupby(["Fecha", "Horario"]).ngroups
+    ctx["nBloq"] = len(b); ctx["nSes"] = ctx["sesB"] + ctx["sesA"]
 
     # ---- verificación de fórmulas con el primer registro
     r0 = d.iloc[0]
     ta, tg = r0.T_aire_int, r0.T_glob_int
-    dT = tg - ta
-    T4 = (tg + 273.15)**4
-    raiz = (abs(dT)/0.04)**0.25
-    K = 0.25e8/0.95
-    termino = K*raiz*dT
-    tr = (T4 + termino)**0.25 - 273.15
+    dT = tg - ta; T4 = (tg + 273.15)**4; raiz = (abs(dT)/0.04)**0.25; K = 0.25e8/0.95
+    termino = K*raiz*dT; tr = (T4 + termino)**0.25 - 273.15
     ctx.update(eTa=f(ta, 1), eTg=f(tg, 1), edT=f(dT, 1), eTgK=f(tg + 273.15, 2), eT4=f(T4, 0),
                eRaiz=f(raiz, 4), eQ=f(abs(dT)/0.04, 2), eK=f(K, 0), eTerm=f(termino, 0),
                eSuma=f(T4 + termino, 0), eTrK=f(tr + 273.15, 3), eTr=f(tr, 3),
                eTrArch=f(r0.T_radc_int, 3), eTo=f((ta + tr)/2, 3), eToArch=f(r0.T_op_int, 3),
                eFecha=str(r0.Fecha), eHora=str(r0.Hora)[:5])
-    v = verificar_formulas(d)
+    v = verificar_formulas(d0)
     ctx["errTr"] = f"{v['err_tr']:.0e}".replace("e-", r"\times10^{-") + "}"
     ctx["errTo"] = f(v["err_to"], 1)
 
     # ---- datos faltantes y anomalías
-    a = d[d.Fase == "Activo"]
-    falt = a[a.T_cald_int.isna()]
+    a0 = d0[d0.Etapa == "E3"]
+    falt = a0[a0.T_cald_int.isna()]
     ctx["nFaltCald"] = len(falt)
     ctx["nFaltSes"] = int(falt.groupby(["Fecha", "Horario"]).size().iloc[0])
     hm = falt[falt.Horario == "Mañana"].Hora
     ctx["faltDesde"] = str(hm.min())[:5]; ctx["faltHasta"] = str(hm.max())[:5]
-    sp = d[(d.Periodo == "Basal 3 d")].sort_values("T_tub_ing").iloc[-1]
+    ctx["nFaltVent"] = int(d[d.Etapa == "E3"].T_cald_int.isna().sum())
+    e2 = d[d.Etapa == "E2"]
+    sp = e2.sort_values("T_tub_ing").iloc[-1]
     ctx.update(spikeVal=f(sp.T_tub_ing, 1), spikeFecha=str(sp.Fecha), spikeHora=str(sp.Hora)[:5],
-               spikeMed=f(d[d.Periodo == "Basal 3 d"].T_tub_ing.median(), 1))
-    b3c = d[d.Periodo == "Basal 3 d"]
-    ctx["b3Cald"] = f(b3c.T_cald_int.mean(), 1)
-    ctx["b3Tub"] = f(b3c.T_tub_sal.mean(), 1)
+               spikeMed=f(e2.T_tub_ing.median(), 1), b3Cald=f(e2.T_cald_int.mean(), 1), b3Tub=f(e2.T_tub_sal.mean(), 1))
+    pa = d[d.Etapa == "E1"].groupby("Fecha").T_piso_A.mean()
+    ctx["pisoRaroFecha"] = pd.Timestamp(pa.idxmax()).strftime("%d/%m"); ctx["pisoRaroVal"] = f(pa.max(), 1)
+    otros = pa.drop(pa.idxmax())
+    ctx["pisoOtrosMin"] = f(otros.min(), 1); ctx["pisoOtrosMax"] = f(otros.max(), 1)
 
-    # ---- figura: calendario de campañas
+    # ---- figura: calendario de etapas
     fig, ax = plt.subplots(figsize=(9.4, 1.9))
-    for per, c, y0 in [("Basal 7 d", GRIS, 0), ("Basal 3 d", GRIS, 0), ("Activo 14 d", ROJO, 0)]:
-        fechas = pd.to_datetime(sorted(d[d.Periodo == per].Fecha.unique()))
-        ax.barh(0, (fechas.max() - fechas.min()).days + 1, left=fechas.min(), color=c, alpha=0.75, height=0.5)
+    for e in ETAPAS:
+        fechas = pd.to_datetime(sorted(d[d.Etapa == e].Fecha.unique()))
+        ax.barh(0, (fechas.max() - fechas.min()).days + 1, left=fechas.min(), color=ETC[e], alpha=0.75, height=0.5)
         ax.text(fechas.min() + (fechas.max() - fechas.min())/2 + pd.Timedelta(hours=12), 0.42,
-                f"{per}\n{fechas.min():%d/%m}–{fechas.max():%d/%m}", ha="center", va="bottom", fontsize=8)
+                f"{e}\n{fechas.min():%d/%m}–{fechas.max():%d/%m}", ha="center", va="bottom", fontsize=8)
     ax.set_ylim(-0.5, 1.3); ax.set_yticks([])
     ax.set_xlim(pd.Timestamp("2026-08-08"), pd.Timestamp("2026-09-26"))
     ax.xaxis.set_major_formatter(plt.matplotlib.dates.DateFormatter("%d/%m"))
     ax.spines["left"].set_visible(False); ax.grid(axis="y", visible=False)
-    ax.legend(handles=[mpatches.Patch(color=GRIS, alpha=.75, label="Basal (sistema apagado)"),
-                       mpatches.Patch(color=ROJO, alpha=.75, label="Activo (sistema encendido)")],
-              fontsize=8, frameon=False, loc="upper center", ncol=2, bbox_to_anchor=(0.5, -0.25))
+    ax.legend(handles=[mpatches.Patch(color=ETC[e], alpha=.75, label=ETN[e]) for e in ETAPAS],
+              fontsize=8, frameon=False, loc="upper center", ncol=3, bbox_to_anchor=(0.5, -0.25))
     guardar(fig, "rec_calendario.png")
 
-    # ---- figura: protocolo de un día (sesiones y zonas)
+    # ---- figura: protocolo de un día
     fig, ax = plt.subplots(figsize=(9.4, 2.3))
-    zonas = d[d.Fase == "Activo"].groupby(["Horario", "ZONA"]).Hora.agg(["min", "max"])
-    for i, h in enumerate(HOR):
-        for z in ["P1", "P2", "P3"]:
-            t0, t1 = zonas.loc[(h, z)]
+    zonas = d.groupby(["Horario", "ZONA"]).Hora.agg(["min", "max"])
+    for h in HOR:
+        for zn in ["P1", "P2", "P3"]:
+            t0, t1 = zonas.loc[(h, zn)]
             m0 = t0.hour*60 + t0.minute; m1 = t1.hour*60 + t1.minute + 5
-            ax.barh(0, (m1 - m0)/60, left=m0/60, color=ZCOL[z], edgecolor="black", lw=0.6, height=0.6)
-            ax.text((m0 + m1)/120, 0, z, ha="center", va="center", fontsize=8)
+            ax.barh(0, (m1 - m0)/60, left=m0/60, color=ZCOL[zn], edgecolor="black", lw=0.6, height=0.6)
+            ax.text((m0 + m1)/120, 0, zn, ha="center", va="center", fontsize=8)
         t0 = zonas.loc[(h, "P1"), "min"]
-        ax.text((t0.hour*60 + t0.minute + 65)/60, 0.45, f"Sesión {h.lower()}", ha="center", fontsize=9, color=AZUL)
+        ax.text((t0.hour*60 + t0.minute + 62)/60, 0.45, f"Sesión {h.lower()}", ha="center", fontsize=9, color=AZUL)
     ax.set_xlim(4, 23); ax.set_ylim(-0.6, 0.8); ax.set_yticks([])
     ax.set_xticks(range(4, 24, 2)); ax.set_xticklabels([f"{h:02d}:00" for h in range(4, 24, 2)], fontsize=8)
     ax.spines["left"].set_visible(False); ax.grid(axis="y", visible=False)
@@ -137,156 +139,331 @@ def recoleccion(d, b, ctx):
 
 # ============================================================================
 def comportamiento(d, b, ctx):
-    a = d[d.Fase == "Activo"]
-    # ---- promedios por fase y horario
+    e3 = d[d.Etapa == "E3"]
+    # ---- promedios por etapa y horario (bloques)
     v = ["T_aire_ext", "H_rel_ext", "T_aire_int", "T_op_int", "H_rel_int", "T_piso_A", "T_piso_B"]
-    desc = b.groupby(["Fase", "Horario"], observed=True)[v].mean()
+    desc = b.groupby(["Etapa", "Horario"], observed=True)[v].mean()
     filas = []
-    for fase in ["Basal", "Activo"]:
+    for e in ETAPAS:
         for h in HOR:
-            r = desc.loc[(fase, h)]
-            filas.append(f"{fase} & {h} & " + " & ".join(f(r[c], 1) for c in v) + r"\\")
-        r = b[b.Fase == fase][v].mean()
-        filas.append(rf"\textbf{{{fase}}} & \textbf{{Todo}} & " + " & ".join(rf"\textbf{{{f(r[c], 1)}}}" for c in v) + r"\\ \midrule")
+            r = desc.loc[(e, h)]
+            filas.append(f"{e} & {h} & " + " & ".join(f(r[c], 1) for c in v) + r"\\")
+        r = b[b.Etapa == e][v].mean()
+        filas.append(rf"\textbf{{{e}}} & \textbf{{Todo}} & " + " & ".join(rf"\textbf{{{f(r[c], 1)}}}" for c in v) + r"\\ \midrule")
     filas[-1] = filas[-1].replace(r"\\ \midrule", r"\\")
     ctx["tablaDesc"] = "\n".join(filas)
-    for fase in ["Basal", "Activo"]:
-        k = fase[0]
-        x = b[b.Fase == fase]
+    m = b.groupby("Etapa")[["T_aire_ext", "T_op_int", "H_rel_int", "T_piso_A", "T_piso_B", "T_aire_int"]].mean()
+    for e in ETAPAS:
         for c, nom in [("T_aire_ext", "Ext"), ("T_op_int", "Op"), ("H_rel_int", "Hr"), ("T_piso_A", "PA"),
-                       ("T_piso_B", "PB"), ("T_aire_int", "Ai"), ("H_rel_ext", "Hre")]:
-            ctx[f"m{nom}{k}"] = f(x[c].mean(), 2)
-            ctx[f"s{nom}{k}"] = f(x[c].std(), 2)
-    ctx["difOp"] = f(b[b.Fase == "Activo"].T_op_int.mean() - b[b.Fase == "Basal"].T_op_int.mean(), 2)
-    ctx["difExt"] = f(b[b.Fase == "Activo"].T_aire_ext.mean() - b[b.Fase == "Basal"].T_aire_ext.mean(), 2)
-    ctx["difPA"] = f(b[b.Fase == "Activo"].T_piso_A.mean() - b[b.Fase == "Basal"].T_piso_A.mean(), 1)
-    ctx["difPB"] = f(b[b.Fase == "Activo"].T_piso_B.mean() - b[b.Fase == "Basal"].T_piso_B.mean(), 1)
-    ctx["minExt"] = f(d.T_aire_ext.min(), 1); ctx["maxExt"] = f(d.T_aire_ext.max(), 1)
+                       ("T_piso_B", "PB"), ("T_aire_int", "Ai")]:
+            ctx[f"m{nom}{e}"] = f(m.loc[e, c], 2)
+    mf = b.groupby("Fase")[["T_aire_ext", "T_op_int"]].mean()
+    ctx.update(mOpB=f(mf.loc["Basal", "T_op_int"], 2), mOpA=f(mf.loc["Activo", "T_op_int"], 2),
+               mExtB=f(mf.loc["Basal", "T_aire_ext"], 2), mExtA=f(mf.loc["Activo", "T_aire_ext"], 2),
+               difOp=f(mf.loc["Activo", "T_op_int"] - mf.loc["Basal", "T_op_int"], 2),
+               difExt=f(mf.loc["Activo", "T_aire_ext"] - mf.loc["Basal", "T_aire_ext"], 2),
+               difOp32=f(m.loc["E3", "T_op_int"] - m.loc["E2", "T_op_int"], 2),
+               difOp21=f(m.loc["E2", "T_op_int"] - m.loc["E1", "T_op_int"], 2),
+               difExt21=f(m.loc["E2", "T_aire_ext"] - m.loc["E1", "T_aire_ext"], 2),
+               difExt32=f(m.loc["E3", "T_aire_ext"] - m.loc["E2", "T_aire_ext"], 2),
+               difPA32=f(m.loc["E3", "T_piso_A"] - m.loc["E2", "T_piso_A"], 1),
+               difPB32=f(m.loc["E3", "T_piso_B"] - m.loc["E2", "T_piso_B"], 1))
 
     # ---- inicio de sesión (t = 0)
-    t0 = d[d.t_min == 0].groupby(["Fase", "Horario"])[["T_op_int", "T_aire_ext", "T_piso_A"]].mean()
+    t0 = d[d.t_min == 0].groupby(["Etapa", "Horario"])[["T_op_int", "T_aire_ext"]].mean()
     filas = []
     for h in HOR:
-        rb, ra = t0.loc[("Basal", h)], t0.loc[("Activo", h)]
-        filas.append(rf"{h} & {f(rb.T_aire_ext, 1)} & {f(ra.T_aire_ext, 1)} & {f(rb.T_op_int, 1)} & {f(ra.T_op_int, 1)} & "
-                     rf"{f(ra.T_op_int - rb.T_op_int, 1)} & {f(rb.T_piso_A, 1)} & {f(ra.T_piso_A, 1)}\\")
+        filas.append(rf"{h} & " + " & ".join(f(t0.loc[(e, h)].T_aire_ext, 1) for e in ETAPAS) + " & "
+                     + " & ".join(f(t0.loc[(e, h)].T_op_int, 1) for e in ETAPAS) + r"\\")
     ctx["tablaInicio"] = "\n".join(filas)
-    ctx["ini0Man"] = f(t0.loc[("Activo", "Mañana")].T_op_int - t0.loc[("Basal", "Mañana")].T_op_int, 1)
+    ctx["ini0E2"] = f(t0.loc[("E2", "Mañana")].T_op_int, 1); ctx["ini0E3"] = f(t0.loc[("E3", "Mañana")].T_op_int, 1)
+    ctx["iniNE2"] = f(t0.loc[("E2", "Noche")].T_op_int, 1); ctx["iniNE3"] = f(t0.loc[("E3", "Noche")].T_op_int, 1)
 
-    # ---- tasas de cambio dentro de la sesión (regresión simple y = β0 + β1·t)
-    filas = []
-    tasas = {}
-    for fase in ["Basal", "Activo"]:
+    # ---- tasas de cambio dentro de la sesión
+    filas = []; tasas = {}
+    for e in ETAPAS:
         for h in HOR:
-            g = d[(d.Fase == fase) & (d.Horario == h)]
+            g = d[(d.Etapa == e) & (d.Horario == h)]
             r1 = regresion_simple_a_mano(g.t_min/60, g.T_op_int)
             r2 = regresion_simple_a_mano(g.t_min/60, g.T_piso_A)
             r3 = regresion_simple_a_mano(g.t_min/60, g.T_aire_ext)
-            tasas[(fase, h)] = (r1["b1"], r2["b1"], r3["b1"])
-            filas.append(rf"{fase} & {h} & {f(r1['b1'], 2)} & {f(r2['b1'], 2)} & {f(r3['b1'], 2)}\\")
+            tasas[(e, h)] = (r1["b1"], r2["b1"])
+            filas.append(rf"{e} & {h} & {f(r1['b1'], 2)} & {f(r2['b1'], 2)} & {f(r3['b1'], 2)}\\")
+        if e != "E3":
+            filas[-1] += r" \midrule"
     ctx["tablaTasas"] = "\n".join(filas)
-    ctx["tasaOpAMan"] = f(tasas[("Activo", "Mañana")][0], 2)
-    ctx["tasaPAAMan"] = f(tasas[("Activo", "Mañana")][1], 2)
-    ctx["tasaOpBMan"] = f(tasas[("Basal", "Mañana")][0], 2)
+    ctx["tasaOpAMan"] = f(tasas[("E3", "Mañana")][0], 2); ctx["tasaPAAMan"] = f(tasas[("E3", "Mañana")][1], 2)
+    ctx["tasaOpBMan"] = f(tasas[("E2", "Mañana")][0], 2)
 
-    # ---- sistema de calefacción
-    ctx.update(caldMed=f(a.T_cald_int.mean(), 1), caldMax=f(a.T_cald_int.max(), 1),
-               tingMed=f(a.T_tub_ing.mean(), 1), tsalMed=f(a.T_tub_sal.mean(), 1),
-               dTub=f((a.T_tub_ing - a.T_tub_sal).median(), 1))
-    prof = a.groupby(["Horario", "t_min"])[["T_cald_int", "T_tub_ing", "T_tub_sal"]].mean()
-    m = prof.loc["Mañana"]
-    ctx["cald0"] = f(m.T_cald_int.iloc[0], 1)
-    salto = m.T_tub_ing.diff().idxmax()
-    ctx["tBomba"] = int(salto)
-    ctx["tubAntes"] = f(m.T_tub_ing.loc[salto - 5], 1); ctx["tubDesp"] = f(m.T_tub_ing.loc[salto], 1)
+    # ---- sistema de calefacción (archivo completo de E3 para ver todo el ciclo)
+    a0 = lecturas(misma_ventana=False); a0 = a0[a0.Etapa == "E3"]
+    ctx.update(caldMed=f(a0.T_cald_int.mean(), 1), caldMax=f(a0.T_cald_int.max(), 1),
+               tingMed=f(a0.T_tub_ing.mean(), 1), tsalMed=f(a0.T_tub_sal.mean(), 1),
+               dTub=f((a0.T_tub_ing - a0.T_tub_sal).median(), 1))
+    prof = a0.groupby(["Horario", "t_min"])[["T_cald_int", "T_tub_ing", "T_piso_A", "T_op_int"]].mean()
+    pm = prof.loc["Mañana"]
+    ctx["cald0"] = f(pm.T_cald_int.iloc[0], 1)
+    saltos = [int(t) for t in pm.index[pm.T_tub_ing.diff() > 5]]
+    ctx["tBomba"] = saltos[0]
+    ctx["horasDesc"] = ", ".join(f"{(300 + t)//60:02d}:{(300 + t) % 60:02d}" for t in saltos)
+    ctx["tubAntes"] = f(pm.T_tub_ing.loc[saltos[0] - 5], 1); ctx["tubDesp"] = f(pm.T_tub_ing.loc[saltos[0]], 1)
+    filas = []
+    for t in [0, saltos[0] - 5] + saltos + [120]:
+        r = pm.loc[t]
+        hh = f"{(300 + t)//60:02d}:{(300 + t) % 60:02d}"
+        et = " (descarga)" if t in saltos else (" (inicio)" if t == 0 else (" (fin)" if t == 120 else ""))
+        vals = " & ".join("--" if pd.isna(r[c]) else f(r[c], 1) for c in ["T_cald_int", "T_tub_ing", "T_piso_A", "T_op_int"])
+        filas.append(rf"{hh}{et} & {vals}\\")
+    ctx["tablaCiclo"] = "\n".join(filas)
+
+    # ---- sensores del piso (E3, archivo completo)
+    sens = ["T_piso_A", "T_piso_AB", "T_piso_B"]
+    mw = d[d.Etapa == "E3"][sens].mean()
+    ini = a0[(a0.t_min == 0) & (a0.Horario == "Mañana")][sens].mean()
+
+    def subida(g):
+        g = g.sort_values("t_min")
+        ult = g[g.T_cald_int.notna()].t_min.max()
+        return g[g.t_min == ult][sens].iloc[0] - g.iloc[0][sens]
+    sub = a0.groupby(["Fecha", "Horario"]).apply(subida).groupby("Horario").mean()
+    dif = a0.sort_values(["Fecha", "Horario", "t_min"]).groupby(["Fecha", "Horario"])[sens + ["T_tub_ing"]].diff()
+    cd = dif.corr().loc["T_tub_ing"]
+    sp = a0[sens + ["T_aire_ext"]].corr("spearman")
+    def rng(c):
+        lo, hi = sub[c].min(), sub[c].max()
+        return f"{f(lo, 1)} a {f(hi, 1)}"
+    filas = [
+        r"Promedio en la ventana común & " + " & ".join(f(mw[c], 1) for c in sens) + r"\\",
+        r"Al inicio de la sesión de la mañana & " + " & ".join(f(ini[c], 1) for c in sens) + r"\\",
+        r"Cambio hasta que se apaga el caldero (por sesión) & " + " & ".join(rng(c) for c in sens) + r"\\",
+        r"Correlación de sus cambios cada 5 min con la tubería de ingreso & " + " & ".join(f(cd[c], 2) for c in sens) + r"\\",
+        r"Correlación con el piso A (Spearman) & " + " & ".join(f(sp.loc["T_piso_A", c], 2) for c in sens) + r"\\",
+        r"Correlación con $T_{ext}$ (Spearman) & " + " & ".join(f(sp.loc["T_aire_ext", c], 2) for c in sens) + r"\\"]
+    ctx["tablaSensores"] = "\n".join(filas)
+    ctx["sensFrac"] = f(100*(mw.T_piso_AB - mw.T_piso_B)/(mw.T_piso_A - mw.T_piso_B), 0)
+    ctx["rhoABA"] = f(sp.loc["T_piso_A", "T_piso_AB"], 2); ctx["rhoBext"] = f(sp.loc["T_aire_ext", "T_piso_B"], 2)
+    pb = a0[a0.Horario == "Mañana"].groupby("t_min").T_piso_B.mean()
+    ctx["pbAntes"] = f(pb.loc[saltos[0] - 5], 1); ctx["pbDesp"] = f(pb.loc[saltos[0] + 5], 1)
+    ctx["horaBomba"] = f"{(300 + saltos[0])//60:02d}:{(300 + saltos[0]) % 60:02d}"
 
     # ---- zonas: desviación respecto de la media de su sesión
     b = b.copy()
     for c in ["T_op_int", "T_aire_ext", "T_piso_A"]:
         b["dev_" + c] = b[c] - b.groupby(["Fecha", "Horario"], observed=True)[c].transform("mean")
-    dz = b.groupby(["Fase", "ZONA"])[["dev_T_op_int", "dev_T_aire_ext", "dev_T_piso_A"]].mean()
+    dz = b.groupby(["Etapa", "ZONA"])[["dev_T_op_int", "dev_T_aire_ext", "dev_T_piso_A"]].mean()
     filas = []
-    for fase in ["Basal", "Activo"]:
-        for z in ["P1", "P2", "P3"]:
-            r = dz.loc[(fase, z)]
-            filas.append(rf"{fase} & {z} & {f(r.dev_T_op_int, 2)} & {f(r.dev_T_piso_A, 2)} & {f(r.dev_T_aire_ext, 2)}\\")
-        if fase == "Basal":
+    for e in ETAPAS:
+        for zn in ["P1", "P2", "P3"]:
+            r = dz.loc[(e, zn)]
+            filas.append(rf"{e} & {zn} & {f(r.dev_T_op_int, 2)} & {f(r.dev_T_piso_A, 2)} & {f(r.dev_T_aire_ext, 2)}\\")
+        if e != "E3":
             filas[-1] += r" \midrule"
     ctx["tablaZonas"] = "\n".join(filas)
-    ctx["zAP1"] = f(dz.loc[("Activo", "P1")].dev_T_op_int, 2); ctx["zAP3"] = f(dz.loc[("Activo", "P3")].dev_T_op_int, 2)
-    ctx["zBP1"] = f(dz.loc[("Basal", "P1")].dev_T_op_int, 2); ctx["zBP3"] = f(dz.loc[("Basal", "P3")].dev_T_op_int, 2)
-    ctx["zArango"] = f(dz.loc[("Activo", "P3")].dev_T_op_int - dz.loc[("Activo", "P1")].dev_T_op_int, 1)
-    zm = b[b.Fase == "Activo"].groupby("ZONA").T_op_int.mean()
-    ctx.update(zmP1=f(zm.P1, 2), zmP2=f(zm.P2, 2), zmP3=f(zm.P3, 2))
-
-    # ---- correlaciones (bloques)
-    for fase in ["Basal", "Activo"]:
-        x = b[b.Fase == fase]
-        ctx["r" + fase[0]] = f(np.corrcoef(x.T_aire_ext, x.T_op_int)[0, 1], 3)
-    ctx["rPisoOpA"] = f(np.corrcoef(b[b.Fase == "Activo"].T_piso_A, b[b.Fase == "Activo"].T_op_int)[0, 1], 3)
+    ctx["zArango"] = f(dz.loc[("E3", "P3")].dev_T_op_int - dz.loc[("E3", "P1")].dev_T_op_int, 1)
+    ctx["zBmax"] = f(max(abs(dz.loc[(e, zn)].dev_T_op_int) for e in ["E1", "E2"] for zn in ["P1", "P2", "P3"]), 2)
+    zm = b.groupby(["Etapa", "ZONA"]).T_op_int.mean()
+    ctx.update(zmP1=f(zm.loc[("E3", "P1")], 1), zmP2=f(zm.loc[("E3", "P2")], 1), zmP3=f(zm.loc[("E3", "P3")], 1),
+               zmBmin=f(zm.loc[["E1", "E2"]].min(), 1), zmBmax=f(zm.loc[["E1", "E2"]].max(), 1))
+    for e in ETAPAS:
+        x = b[b.Etapa == e]
+        ctx["r" + e] = f(np.corrcoef(x.T_aire_ext, x.T_op_int)[0, 1], 3)
 
     # ---- figura: perfiles dentro de la sesión
     fig, ax = plt.subplots(2, 3, figsize=(10, 5.6), sharex=True)
     for j, h in enumerate(HOR):
-        for fase in ["Basal", "Activo"]:
-            g = d[(d.Fase == fase) & (d.Horario == h)].groupby("t_min")[["T_op_int", "T_piso_A", "T_aire_ext"]].mean()
-            ax[0, j].plot(g.index, g.T_op_int, "-o", ms=2.5, color=COL[fase], label=f"$T_{{op}}$ {fase}")
-            ax[0, j].plot(g.index, g.T_aire_ext, "--", lw=1, color=COL[fase], alpha=0.8, label=f"$T_{{ext}}$ {fase}")
-            ax[1, j].plot(g.index, g.T_piso_A, "-o", ms=2.5, color=COL[fase], label=f"Piso A {fase}")
+        for e in ETAPAS:
+            g = d[(d.Etapa == e) & (d.Horario == h)].groupby("t_min")[["T_op_int", "T_piso_A", "T_aire_ext"]].mean()
+            ax[0, j].plot(g.index, g.T_op_int, "-o", ms=2.3, color=ETC[e], label=f"$T_{{op}}$ {e}")
+            ax[0, j].plot(g.index, g.T_aire_ext, "--", lw=0.9, color=ETC[e], alpha=0.8, label=f"$T_{{ext}}$ {e}")
+            ax[1, j].plot(g.index, g.T_piso_A, "-o", ms=2.3, color=ETC[e], label=f"Piso A {e}")
         for k in range(2):
             ax[k, j].axvspan(0, 42, color=ZCOL["P1"], alpha=0.6, lw=0)
             ax[k, j].axvspan(42, 82, color=ZCOL["P2"], alpha=0.6, lw=0)
-            ax[k, j].axvspan(82, 132, color=ZCOL["P3"], alpha=0.6, lw=0)
-        for z, xm in [("P1", 20), ("P2", 62), ("P3", 105)]:
-            ax[0, j].text(xm, 0.97, z, transform=ax[0, j].get_xaxis_transform(), ha="center", va="top", fontsize=8)
-        ax[0, j].set_title(f"Sesión {h.lower()}", fontsize=10)
-        ax[1, j].set_xlabel("Minutos desde el inicio")
+            ax[k, j].axvspan(82, 122, color=ZCOL["P3"], alpha=0.6, lw=0)
+        for zn, xm in [("P1", 20), ("P2", 62), ("P3", 102)]:
+            ax[0, j].text(xm, 0.97, zn, transform=ax[0, j].get_xaxis_transform(), ha="center", va="top", fontsize=8)
+        ax[0, j].set_title(f"Sesión {h.lower()}", fontsize=10); ax[1, j].set_xlabel("Minutos desde el inicio")
     ax[0, 0].set_ylabel("Temperatura (°C)"); ax[1, 0].set_ylabel("Temperatura del piso A (°C)")
-    ax[0, 0].legend(fontsize=7, frameon=False, loc="center left")
-    ax[1, 0].legend(fontsize=7, frameon=False)
-    fig.tight_layout()
-    guardar(fig, "comp_perfiles.png")
+    ax[0, 0].legend(fontsize=6.5, frameon=False, loc="center left", ncol=2); ax[1, 0].legend(fontsize=7, frameon=False)
+    fig.tight_layout(); guardar(fig, "comp_perfiles.png")
 
-    # ---- figura: sistema de calefacción (fase activa)
+    # ---- figura: sistema de calefacción (E3, archivo completo)
     fig, ax = plt.subplots(1, 3, figsize=(10, 3.0), sharey=True)
     for j, h in enumerate(HOR):
-        g = a[a.Horario == h].groupby("t_min")[["T_cald_int", "T_tub_ing", "T_tub_sal", "T_piso_A"]].mean()
+        g = a0[a0.Horario == h].groupby("t_min")[["T_cald_int", "T_tub_ing", "T_tub_sal", "T_piso_A"]].mean()
         ax[j].plot(g.index, g.T_cald_int, "-", color=ROJO, label="Caldero")
         ax[j].plot(g.index, g.T_tub_ing, "-", color=NARANJA, label="Tubería ingreso")
         ax[j].plot(g.index, g.T_tub_sal, "--", color=AZUL, label="Tubería salida")
         ax[j].plot(g.index, g.T_piso_A, "-", color=VERDE, label="Piso A")
-        ax[j].set_title(f"Sesión {h.lower()} (promedio de 14 días)", fontsize=9)
-        ax[j].set_xlabel("Minutos desde el inicio")
+        ax[j].set_title(f"Sesión {h.lower()} (E3, promedio de 14 días)", fontsize=9); ax[j].set_xlabel("Minutos desde el inicio")
     ax[0].set_ylabel("Temperatura (°C)"); ax[0].legend(fontsize=7, frameon=False)
-    fig.tight_layout()
-    guardar(fig, "comp_sistema.png")
+    fig.tight_layout(); guardar(fig, "comp_sistema.png")
 
-    # ---- figura: un día completo de cada fase (lecturas)
-    fig, ax = plt.subplots(1, 2, figsize=(10, 3.0), sharey=True)
-    for j, (per, fecha) in enumerate([("Basal 7 d", sorted(d[d.Periodo == "Basal 7 d"].Fecha.unique())[2]),
-                                      ("Activo 14 d", sorted(a.Fecha.unique())[2])]):
-        g = d[(d.Periodo == per) & (d.Fecha == fecha)]
+    # ---- figura: un día de cada etapa
+    fig, ax = plt.subplots(1, 3, figsize=(10.5, 3.0), sharey=True)
+    for j, e in enumerate(ETAPAS):
+        fecha = sorted(d[d.Etapa == e].Fecha.unique())[1]
+        g = d[(d.Etapa == e) & (d.Fecha == fecha)]
         for h in HOR:
-            gh = g[g.Horario == h]
-            hrs = gh.Hora.apply(lambda t: t.hour + t.minute/60)
-            ax[j].plot(hrs, gh.T_op_int, "-", color=COL[gh.Fase.iloc[0]], lw=1.5, label="$T_{op}$ interior" if h == "Mañana" else None)
-            ax[j].plot(hrs, gh.T_aire_ext, "-", color=AZUL, lw=1, label="$T$ exterior" if h == "Mañana" else None)
-            ax[j].plot(hrs, gh.T_piso_A, ":", color=VERDE, lw=1.5, label="Piso A" if h == "Mañana" else None)
-        ax[j].set_title(f"{gh.Fase.iloc[0]}: {pd.Timestamp(fecha):%d/%m/%Y}", fontsize=10)
-        ax[j].set_xlabel("Hora del día"); ax[j].set_xticks(range(4, 24, 2))
+            gh = g[g.Horario == h]; hrs = gh.Hora.apply(lambda t: t.hour + t.minute/60)
+            ax[j].plot(hrs, gh.T_op_int, "-", color=ETC[e], lw=1.6, label="$T_{op}$ interior" if h == "Mañana" else None)
+            ax[j].plot(hrs, gh.T_aire_ext, "-", color="black", lw=0.8, label="$T$ exterior" if h == "Mañana" else None)
+            ax[j].plot(hrs, gh.T_piso_A, ":", color=VERDE, lw=1.6, label="Piso A" if h == "Mañana" else None)
+        ax[j].set_title(f"{e}: {pd.Timestamp(fecha):%d/%m/%Y}", fontsize=10)
+        ax[j].set_xlabel("Hora del día"); ax[j].set_xticks(range(4, 24, 4))
     ax[0].set_ylabel("Temperatura (°C)"); ax[0].legend(fontsize=7, frameon=False)
-    fig.tight_layout()
-    guardar(fig, "comp_un_dia.png")
+    fig.tight_layout(); guardar(fig, "comp_un_dia.png")
 
-    # ---- figura: dispersión interior vs exterior (bloques)
-    fig, ax = plt.subplots(figsize=(5.6, 3.8))
-    for fase in ["Basal", "Activo"]:
-        x = b[b.Fase == fase]
-        ax.plot(x.T_aire_ext, x.T_op_int, "o", color=COL[fase], ms=4, alpha=0.65, label=f"{fase} ({len(x)} bloques)")
+    # ---- figura: dispersión interior vs exterior
+    fig, ax = plt.subplots(figsize=(5.8, 3.9))
+    for e in ETAPAS:
+        x = b[b.Etapa == e]
+        ax.plot(x.T_aire_ext, x.T_op_int, "o", color=ETC[e], ms=4, alpha=0.65, label=f"{ETN[e]} ({len(x)})")
     ax.set_xlabel("Temperatura exterior, $T_{ext}$ (°C)"); ax.set_ylabel("Temperatura operativa interior, $T_{op}$ (°C)")
-    ax.legend(fontsize=8, frameon=False)
+    ax.legend(fontsize=7.5, frameon=False)
     guardar(fig, "comp_dispersion.png")
-    return b
+
+
+# ============================================================================
+def etapas_cap(d, b, ctx):
+    """Análisis secuencial: E2 − E1 (aislante) y E3 − E2 (piso radiante)."""
+    b = b.copy()
+    b["Horario"] = pd.Categorical(b["Horario"].astype(str), HOR)
+    # ---- ANOVA de un factor por etapa (sin controlar nada)
+    grupos = [b[b.Etapa == e].T_op_int.to_numpy() for e in ETAPAS]
+    r = anova_un_factor(grupos)
+    ctx.update(E_SST=f(r["SST"], 2), E_SStr=f(r["SStr"], 2), E_SSE=f(r["SSE"], 2), E_MStr=f(r["MStr"], 3),
+               E_MSE=f(r["MSE"], 3), E_F=f(r["F0"], 2), E_Fc=f(r["Fc"], 3), E_pF=p(r["pF"]), E_N=r["N"],
+               E_glE=r["N"] - 3)
+    for e, tot, med, g in zip(ETAPAS, r["totales"], r["medias"], grupos):
+        ctx[f"E_T{e}"] = f(tot, 2); ctx[f"E_m{e}"] = f(med, 3); ctx[f"E_n{e}"] = len(g)
+    from statsmodels.stats.multicomp import pairwise_tukeyhsd
+    tk = pairwise_tukeyhsd(b.T_op_int, b.Etapa)
+    filas = []
+    for row in tk.summary().data[1:]:
+        g1, g2, md, padj, lo, hi, rej = row
+        filas.append(rf"{g2} $-$ {g1} & {f(md, 2)} & {ic(lo, hi, 2)} & {p(padj)} & {'Sí' if rej else 'No'}\\")
+    ctx["E_tukey"] = "\n".join(filas)
+
+    # ---- regresión con dos indicadoras
+    form = "T_op_int ~ Aislante + Piso + T_aire_ext + C(Horario)"
+    m = smf.ols(form, b).fit()
+    nw = smf.ols(form, b.sort_values(["Fecha", "Horario", "ZONA"])).fit(cov_type="HAC", cov_kwds={"maxlags": 3})
+    nom = {"Intercept": r"$\beta_0$ (intercepto: E1, mañana)", "Aislante": r"$\beta_1$ Aislante (E2 $-$ E1)",
+           "Piso": r"$\beta_2$ Piso radiante (E3 $-$ E2)", "T_aire_ext": r"$\beta_3$ $T_{ext}$",
+           "C(Horario)[T.Tarde]": r"$\beta_4$ Tarde (frente a mañana)", "C(Horario)[T.Noche]": r"$\beta_5$ Noche (frente a mañana)"}
+    filas = []
+    for k_ in ["Intercept", "Aislante", "Piso", "T_aire_ext", "C(Horario)[T.Tarde]", "C(Horario)[T.Noche]"]:
+        ci = m.conf_int().loc[k_]
+        filas.append(rf"{nom[k_]} & {f(m.params[k_], 3)} & {f(m.bse[k_], 3)} & {f(m.tvalues[k_], 2)} & {p(m.pvalues[k_])} & {ic(*ci, 2)}\\")
+    ctx["E_coef"] = "\n".join(filas)
+    ctx.update(E_b0=f(m.params["Intercept"], 2), E_bA=f(m.params["Aislante"], 2), E_bP=f(m.params["Piso"], 2),
+               E_bT=f(m.params["T_aire_ext"], 3), E_bTa=f(m.params["C(Horario)[T.Tarde]"], 2),
+               E_bNo=f(m.params["C(Horario)[T.Noche]"], 2), E_R2a=f(m.rsquared_adj, 3), E_R2=f(m.rsquared, 3),
+               E_Fm=f(m.fvalue, 1), E_DW=f(durbin_watson(m.resid), 2), E_n=int(m.nobs),
+               E_pA=p(m.pvalues["Aislante"]), E_pP=p(m.pvalues["Piso"]), E_tA=f(m.tvalues["Aislante"], 2),
+               E_tP=f(m.tvalues["Piso"], 2), E_icA=ic(*m.conf_int().loc["Aislante"], 2), E_icP=ic(*m.conf_int().loc["Piso"], 2),
+               E_nwA=ic(*nw.conf_int().loc["Aislante"], 2), E_nwP=ic(*nw.conf_int().loc["Piso"], 2),
+               E_comb=f(m.params["Aislante"] + m.params["Piso"], 2),
+               E_semiA=f((m.conf_int().loc["Aislante", 1] - m.conf_int().loc["Aislante", 0])/2, 2))
+    # tabla de codificación (las 3 etapas en la ecuación)
+    ctx["E_eqE1"] = f(m.params["Intercept"], 2)
+    ctx["E_eqE2"] = f(m.params["Intercept"] + m.params["Aislante"], 2)
+    ctx["E_eqE3"] = f(m.params["Intercept"] + m.params["Aislante"] + m.params["Piso"], 2)
+    # combinado E3 − E1 con su IC
+    L = np.zeros(len(m.params)); L[list(m.params.index).index("Aislante")] = 1; L[list(m.params.index).index("Piso")] = 1
+    tt = m.t_test(L)
+    ctx["E_icComb"] = ic(*tt.conf_int()[0], 2)
+    # ANOVA tipo II del modelo con etapa como factor
+    a2 = sm.stats.anova_lm(smf.ols("T_op_int ~ C(Etapa) + T_aire_ext + C(Horario)", b).fit(), typ=2)
+    a2["eta"] = a2.sum_sq/(a2.sum_sq + a2.loc["Residual", "sum_sq"])
+    filas = []
+    for k_, n_ in [("C(Etapa)", "Etapa"), ("T_aire_ext", "$T_{ext}$"), ("C(Horario)", "Horario")]:
+        filas.append(rf"{n_} & {f(a2.loc[k_, 'sum_sq'], 2)} & {int(a2.loc[k_, 'df'])} & {f(a2.loc[k_, 'F'], 1)} & {p(a2.loc[k_, 'PR(>F)'])} & {f(a2.loc[k_, 'eta'], 2)}\\")
+    filas.append(rf"Error & {f(a2.loc['Residual', 'sum_sq'], 2)} & {int(a2.loc['Residual', 'df'])} & & & \\")
+    ctx["E_anova2"] = "\n".join(filas)
+    # pendientes iguales en las 3 etapas
+    full = smf.ols("T_op_int ~ C(Etapa)*T_aire_ext + C(Horario)", b).fit()
+    red = smf.ols("T_op_int ~ C(Etapa) + T_aire_ext + C(Horario)", b).fit()
+    cmp_ = sm.stats.anova_lm(red, full)
+    ctx["E_Fpend"] = f(cmp_["F"].iloc[1], 2); ctx["E_ppend"] = p(cmp_["Pr(>F)"].iloc[1])
+    ctx["E_SSpend"] = f(cmp_["ss_diff"].iloc[1], 3)
+    # otras variables
+    filas = []
+    for yv, n_ in [("T_aire_int", r"$T_{aire,int}$ (°C)"), ("T_piso_A", r"Piso A (°C)"), ("T_piso_B", r"Piso B (°C)"), ("H_rel_int", r"$HR_{int}$ (\%)")]:
+        mm = smf.ols(f"{yv} ~ Aislante + Piso + T_aire_ext + C(Horario)", b).fit()
+        filas.append(rf"{n_} & {f(mm.params['Aislante'], 2)} ($P={p(mm.pvalues['Aislante'])}$) & {f(mm.params['Piso'], 2)} ($P={p(mm.pvalues['Piso'])}$)\\")
+    ctx["E_otras"] = "\n".join(filas).replace("=<", "<")
+
+    # ---- interacciones (suma de cuadrados extra)
+    def extra(term):
+        mf = smf.ols(form + " + " + term, b).fit()
+        c = sm.stats.anova_lm(m, mf)
+        return mf, c["F"].iloc[1], c["Pr(>F)"].iloc[1], int(c["df_diff"].iloc[1])
+    _, F1, p1, g1 = extra("Piso:T_aire_ext")
+    mph, F2, p2, g2 = extra("Piso:C(Horario)")
+    _, F3, p3, g3 = extra("Aislante:C(Horario)")
+    ctx.update(I_F1=f(F1, 2), I_p1=p(p1), I_F2=f(F2, 2), I_p2=p(p2), I_F3=f(F3, 2), I_p3=p(p3), I_g1=g1, I_g2=g2, I_g3=g3)
+    pm_ = mph.params
+    ctx.update(I_pMan=f(pm_["Piso"], 2), I_pTar=f(pm_["Piso"] + pm_["Piso:C(Horario)[T.Tarde]"], 2),
+               I_pNoc=f(pm_["Piso"] + pm_["Piso:C(Horario)[T.Noche]"], 2))
+    # aislante por horario: ajuste separado con E1 y E2
+    s12 = b[b.Etapa != "E3"]
+    filas = []
+    for h in HOR:
+        vals = []
+        for yv in ["T_op_int", "T_radc_int"]:
+            mm = smf.ols(f"{yv} ~ Aislante + T_aire_ext", s12[s12.Horario == h]).fit()
+            vals.append(rf"{f(mm.params['Aislante'], 2)} ($P={p(mm.pvalues['Aislante'])}$)")
+        filas.append(rf"{h} & {vals[0]} & {vals[1]}\\")
+    ctx["I_aisHor"] = "\n".join(filas)
+    r12 = smf.ols("T_op_int ~ Aislante + C(Horario) + T_aire_ext", s12).fit()
+    f12 = smf.ols("T_op_int ~ Aislante * C(Horario) + T_aire_ext", s12).fit()
+    ctx["I_p12"] = p(sm.stats.anova_lm(r12, f12)["Pr(>F)"].iloc[1])
+    # importancia relativa: beta estandarizado y eta^2 parcial
+    Xd = pd.get_dummies(b[["Aislante", "Piso", "T_aire_ext", "Horario"]], columns=["Horario"], drop_first=True).astype(float)
+    Z = (Xd - Xd.mean())/Xd.std(); yz = (b.T_op_int - b.T_op_int.mean())/b.T_op_int.std()
+    bs = sm.OLS(yz, sm.add_constant(Z)).fit().params
+    a3 = sm.stats.anova_lm(m, typ=2)
+    eta = a3.sum_sq/(a3.sum_sq + a3.loc["Residual", "sum_sq"])
+    ctx.update(B_piso=f(bs["Piso"], 2), B_text=f(bs["T_aire_ext"], 2), B_tar=f(bs["Horario_Tarde"], 2),
+               B_noc=f(bs["Horario_Noche"], 2), B_ais=f"{bs['Aislante']:.2f}".replace("-", r"\ensuremath{-}"),
+               H_piso=f(eta["Piso"], 2), H_text=f(eta["T_aire_ext"], 2), H_hor=f(eta["C(Horario)"], 2), H_ais=f"{eta['Aislante']:.2f}")
+    # supuestos
+    from statsmodels.stats.diagnostic import het_breuschpagan
+    from statsmodels.stats.outliers_influence import variance_inflation_factor
+    sw = stats.shapiro(m.resid)
+    ex_ = m.model.exog
+    ctx.update(S_W=f(sw.statistic, 3), S_pW=p(sw.pvalue), S_BP=p(het_breuschpagan(m.resid, ex_)[1]),
+               S_VIF=f(max(variance_inflation_factor(ex_, i) for i in range(1, ex_.shape[1])), 1),
+               S_Cook=f(m.get_influence().cooks_distance[0].max(), 3))
+    # confort y predicción
+    conf = (d.T_op_int >= 18).groupby(d.Etapa).mean()*100
+    ctx.update(C_E1=f(conf["E1"], 1), C_E2=f(conf["E2"], 1), C_E3=f(conf["E3"], 1))
+    nuevo = pd.DataFrame({"Aislante": [1, 1], "Piso": [0, 1], "T_aire_ext": [0.0, 0.0],
+                          "Horario": pd.Categorical(["Mañana", "Mañana"], HOR)})
+    pr = m.get_prediction(nuevo).summary_frame(alpha=0.05)
+    ctx.update(P_E2=f(pr["mean"].iloc[0], 1), P_E2pi=ic(pr.obs_ci_lower.iloc[0], pr.obs_ci_upper.iloc[0], 1),
+               P_E3=f(pr["mean"].iloc[1], 1), P_E3pi=ic(pr.obs_ci_lower.iloc[1], pr.obs_ci_upper.iloc[1], 1))
+
+    # ---- figura: medias por etapa y horario + rectas paralelas
+    fig, ax = plt.subplots(1, 2, figsize=(10, 3.6))
+    cel = b.groupby(["Etapa", "Horario"], observed=True).T_op_int.mean().unstack()
+    for e in ETAPAS:
+        ax[0].plot(HOR, cel.loc[e, HOR], "o-", color=ETC[e], label=ETN[e])
+    ax[0].set_ylabel("Media de $T_{op}$ (°C)"); ax[0].set_title("Medias por etapa y horario", fontsize=10)
+    ax[0].legend(fontsize=7.5, frameon=False)
+    xs = np.linspace(b.T_aire_ext.min(), b.T_aire_ext.max(), 50)
+    prom_h = {"Tarde": b.Horario.eq("Tarde").mean(), "Noche": b.Horario.eq("Noche").mean()}
+    base = m.params["Intercept"] + m.params["C(Horario)[T.Tarde]"]*prom_h["Tarde"] + m.params["C(Horario)[T.Noche]"]*prom_h["Noche"]
+    for e, (ai, pi) in zip(ETAPAS, [(0, 0), (1, 0), (1, 1)]):
+        x = b[b.Etapa == e]
+        ax[1].plot(x.T_aire_ext, x.T_op_int, "o", color=ETC[e], ms=3.5, alpha=0.5)
+        ax[1].plot(xs, base + m.params["Aislante"]*ai + m.params["Piso"]*pi + m.params["T_aire_ext"]*xs, color=ETC[e], lw=2, label=e)
+    ax[1].set_xlabel("$T_{ext}$ (°C)"); ax[1].set_ylabel("$T_{op}$ (°C)")
+    ax[1].set_title("Modelo con dos indicadoras (horario promedio)", fontsize=10); ax[1].legend(fontsize=8, frameon=False)
+    fig.tight_layout(); guardar(fig, "etapas_modelo.png")
+    return m
 
 
 # ============================================================================
@@ -490,14 +667,37 @@ def anova_cap(d, b, ctx):
     fig.tight_layout(); guardar(fig, "anova_interacciones.png")
 
 
+def conciliacion(b, ctx):
+    """Todas las estimaciones del efecto del sistema, para compararlas."""
+    filas = []
+    est = []
+    mb = b.groupby("Fase").T_op_int.mean(); me = b.groupby("Etapa").T_op_int.mean()
+    est.append(("Diferencia de medias Activo $-$ Basal", "Ninguno", mb.Activo - mb.Basal, None))
+    est.append(("Diferencia de medias E3 $-$ E2", "Ninguno", me.E3 - me.E2, None))
+    for form, desc, ctrl, coef in [
+        ("T_op_int ~ T_aire_ext + Activo", "Regresión, Basal (E1+E2) contra Activo", "$T_{ext}$", "Activo"),
+        ("T_op_int ~ T_aire_ext + Activo + C(Horario)", "Regresión, Basal (E1+E2) contra Activo", "$T_{ext}$ y horario", "Activo"),
+        ("T_op_int ~ Aislante + Piso + T_aire_ext + C(Horario)", "Regresión por etapas: E3 $-$ E2", "$T_{ext}$, horario y aislante", "Piso")]:
+        m = smf.ols(form, b).fit()
+        est.append((desc, ctrl, m.params[coef], m.conf_int().loc[coef]))
+    for desc, ctrl, val, ci in est:
+        filas.append(rf"{desc} & {ctrl} & {f(val, 2)} & {'--' if ci is None else ic(*ci, 2)}\\")
+    ctx["tablaConc"] = "\n".join(filas)
+    vals = [e[2] for e in est]
+    ctx["concMin"] = f(min(vals), 1); ctx["concMax"] = f(max(vals), 1)
+
+
 def main():
     d = lecturas(); b = bloques(d)
     ctx = {}
     recoleccion(d, b, ctx)
     comportamiento(d, b, ctx)
+    etapas_cap(d, b, ctx)
     regresion_cap(d, b, ctx)
     anova_cap(d, b, ctx)
-    for nombre in ["recoleccion.tex", "comportamiento.tex", "regresion.tex", "anova.tex", "conclusiones.tex", "anexo_software.tex"]:
+    conciliacion(b, ctx)
+    for nombre in ["recoleccion.tex", "comportamiento.tex", "etapas.tex", "regresion.tex", "anova.tex",
+                   "conclusiones.tex", "anexo_software.tex"]:
         render(nombre, ctx)
     return ctx
 

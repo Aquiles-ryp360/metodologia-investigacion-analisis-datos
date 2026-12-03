@@ -11,24 +11,26 @@ Universidad Nacional del Altiplano — Puno, Escuela Profesional de Ingeniería 
 |---|---|
 | 1 | Introducción: objetivo, conceptos básicos, qué método usar |
 | 2 | **Planteamiento de la recolección:** campañas, protocolo diario, zonas, variables, fórmulas ISO 7726 verificadas, calidad de datos, supuestos |
-| 3 | **Comportamiento de los datos:** un día típico, perfiles dentro de la sesión, sistema de calefacción, zonas |
-| 4 | Regresión lineal paso a paso: 2 ejemplos a mano con 6 bloques, verificados con software, y luego con todos los datos |
-| 5 | ANOVA paso a paso: a mano y con todos los datos |
-| 6 | Conclusiones y recomendaciones para futuras mediciones |
+| 3 | **Comportamiento de los datos:** por etapa, perfiles dentro de la sesión, sistema de calefacción, sensores del piso, zonas |
+| 4 | **Análisis secuencial entre etapas:** E2 frente a E1 (aislante) y E3 frente a E2 (piso radiante) |
+| 5 | Regresión lineal paso a paso (Basal contra Activo): 2 ejemplos a mano verificados con software y luego todos los datos |
+| 6 | ANOVA paso a paso: a mano y con todos los datos |
+| 7 | Conclusiones: comparación de todas las estimaciones y recomendaciones |
 | Anexo A | Uso del software (Python, Google Colab, Excel) |
 | Anexo B | Código comentado: cada línea con su fórmula |
 | Anexos C–F | Material de apoyo de Montgomery: fórmulas del cap. 10, solucionario, Ejemplo 3-1 y guía para el examen |
 
-## Resultado principal (caso de estudio)
+## Resultado principal
 
-Modelo: regresión lineal múltiple con variable indicadora, estimado con 216 bloques (día × horario × zona):
+El ensayo tiene tres etapas: **E1** sin aislante ni piso radiante, **E2** con aislante en el techo y **E3** con aislante y piso radiante (ver [`ACLARACIONES_ETAPAS.md`](ACLARACIONES_ETAPAS.md)). El modelo con 216 bloques (día × horario × zona) es:
 
 ```
-T_op = 9.24 + 0.499·T_ext + 3.13·z        (z = 1 si el sistema está activo)
-R² = 0.837   ·   β₂ = 3.13 °C, IC 95 % [2.77; 3.49]
+T_op = 9.00 − 0.07·Aislante + 3.30·Piso + 0.289·T_ext + 2.87·Tarde + 1.63·Noche     R²aj = 0.863
 ```
 
-A igual temperatura exterior, el piso radiante activo eleva la temperatura operativa interior unos **3.1 °C**.
+- **Aislante, sin calefacción (E2 − E1):** −0.07 °C, IC 95 % [−0.61; 0.48]. No se detectó efecto.
+- **Piso radiante (E3 − E2):** **+3.30 °C**, IC 95 % [2.79; 3.81].
+- Las demás formas de medirlo (Basal contra Activo, con o sin horario) dan entre 3.2 y 3.6 °C.
 
 ## Estructura
 

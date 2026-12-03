@@ -115,28 +115,30 @@ Libro base: & Montgomery, D.\,C. \emph{Diseño y análisis de experimentos}, 2.�
 \addcontentsline{toc}{chapter}{Resumen}
 Este documento busca \textbf{entender los datos de campo} de un sistema de
 calefacción por piso radiante: cómo se recolectaron, de qué están compuestos y
-cómo se comportan. Después se analizan con \textbf{regresión lineal} y
-\textbf{ANOVA}, explicados desde cero: primero a mano con 6 datos y luego con
-software sobre los 216 bloques de medición.
+cómo se comportan. Luego se analizan en orden: primero entre las tres etapas
+del ensayo y después como Basal contra Activo, con \textbf{regresión lineal} y
+\textbf{ANOVA} explicados desde cero, a mano y con software.
 
 Hallazgos principales:
 \begin{itemize}[leftmargin=*,itemsep=2pt]
-\item Es un estudio \emph{antes y después}: 10 días sin sistema (agosto) y 14
-      días con sistema (setiembre), tres sesiones diarias de 2~horas y una
-      lectura cada 5~minutos.
-\item Un solo equipo recorre las zonas P1, P2 y P3 en ese orden, y el sistema
-      se enciende al inicio de cada sesión. Por eso la zona medida al final (P3)
-      aparece más caliente.
-\item La temperatura radiante media y la operativa se calcularon con la norma
-      ISO~7726; se verificó fila por fila.
-\item A igual temperatura exterior, el sistema eleva la temperatura operativa
-      interior en unos \textbf{3.1~°C}.
+\item El ensayo tiene tres etapas: E1 sin aislante ni piso (7 días), E2 con
+      aislante en el techo (3 días) y E3 con aislante y piso radiante (14 días).
+      Hay tres sesiones diarias de 2~horas, con una lectura cada 5~minutos.
+\item Un solo equipo recorre las zonas P1, P2 y P3 en ese orden, y el sistema se
+      enciende al inicio de cada sesión. Por eso la zona que se mide al final
+      (P3) aparece más caliente.
+\item La temperatura radiante media y la operativa se calcularon con ISO~7726;
+      se verificó fila por fila.
+\item El aislante en el techo, sin calefacción, no cambió la temperatura media.
+      A igual clima y horario, el piso radiante la eleva en unos
+      \textbf{3.3~°C}. Todas las formas de medirlo dan entre 3.2 y 3.6~°C.
 \end{itemize}
 
 % ======================= CAPÍTULOS =======================
 \input{capitulos/introduccion}
 \input{generado/recoleccion}
 \input{generado/comportamiento}
+\input{generado/etapas}
 \input{generado/regresion}
 \input{generado/anova}
 \input{generado/conclusiones}

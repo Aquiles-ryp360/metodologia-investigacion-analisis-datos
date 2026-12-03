@@ -4,64 +4,68 @@
 \chapter{Comportamiento de los datos}
 \label{cap:comportamiento}
 
-En este capítulo solo se describen los datos con tablas y gráficas, sin
-modelos todavía. La idea es saber qué esperar antes de calcular.
+En este capítulo solo se describen los datos con tablas y gráficas, todavía
+sin modelos. La idea es saber qué esperar antes de calcular.
 
-\section{Un día de cada fase}
+\section{Un día de cada etapa}
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figuras/comp_un_dia.png}
-\caption{Las tres sesiones de un día típico de cada fase (lecturas cada 5 min).}
+\caption{Las tres sesiones de un día de cada etapa (lecturas cada 5~min).}
 \label{fig:undia}
 \end{figure}
 
-Hay tres cosas que se ven a simple vista:
 \begin{itemize}[leftmargin=*,itemsep=1pt]
 \item \textbf{El clima marca el ritmo.} Afuera hace bajo cero o cerca de 0~°C
       en la madrugada y entre 11 y 14~°C a mediodía. El interior sigue ese
       ritmo, pero amortiguado.
-\item \textbf{En la fase basal todo es casi plano} dentro de cada sesión.
-\item \textbf{En la fase activa, el piso A y $T_{op}$ suben durante la sesión}:
-      el sistema se enciende al comenzar y va calentando.
+\item \textbf{En E1 y E2 todo es casi plano} dentro de cada sesión, y las dos
+      etapas se ven muy parecidas.
+\item \textbf{En E3, el piso A y $T_{op}$ suben durante la sesión}: el sistema
+      se enciende al comenzar y va calentando.
 \end{itemize}
 
-\section{Promedios por fase y horario}
+\section{Promedios por etapa y horario}
 \begin{table}[H]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Promedios de los bloques (°C; humedad relativa en \%).}
+\caption{Promedios de los bloques (°C; humedad relativa en \%). Piso A: dentro de la habitación; piso B: afuera.}
 \label{tab:desc}
 \begin{tabular}{llrrrrrrr}
 \toprule
-Fase & Horario & $T_{ext}$ & $HR_{ext}$ & $T_{aire,int}$ & $T_{op}$ & $HR_{int}$ & Piso A & Piso B\\
+Etapa & Horario & $T_{ext}$ & $HR_{ext}$ & $T_{aire,int}$ & $T_{op}$ & $HR_{int}$ & Piso A & Piso B\\
 \midrule
-Basal & Mañana & 1.3 & 66.0 & 7.8 & 9.5 & 64.2 & 6.4 & 4.3\\
-Basal & Tarde & 11.8 & 29.1 & 11.8 & 15.5 & 41.3 & 9.2 & 8.4\\
-Basal & Noche & 4.7 & 61.6 & 9.5 & 11.6 & 60.0 & 6.6 & 5.5\\
-\textbf{Basal} & \textbf{Todo} & \textbf{5.9} & \textbf{52.2} & \textbf{9.7} & \textbf{12.2} & \textbf{55.2} & \textbf{7.4} & \textbf{6.1}\\ \midrule
-Activo & Mañana & 1.6 & 65.5 & 10.3 & 12.6 & 56.9 & 12.6 & 3.6\\
-Activo & Tarde & 12.3 & 30.6 & 14.6 & 18.5 & 44.0 & 19.1 & 10.1\\
-Activo & Noche & 5.1 & 52.5 & 12.5 & 15.6 & 49.8 & 17.3 & 7.6\\
-\textbf{Activo} & \textbf{Todo} & \textbf{6.3} & \textbf{49.5} & \textbf{12.5} & \textbf{15.5} & \textbf{50.2} & \textbf{16.3} & \textbf{7.1}\\
+E1 & Mañana & 1.1 & 68.5 & 7.6 & 9.3 & 64.3 & 7.1 & 4.9\\
+E1 & Tarde & 12.0 & 30.0 & 12.0 & 15.7 & 42.3 & 8.7 & 8.1\\
+E1 & Noche & 5.3 & 63.9 & 9.8 & 11.8 & 62.1 & 6.7 & 5.6\\
+\textbf{E1} & \textbf{Todo} & \textbf{6.1} & \textbf{54.1} & \textbf{9.8} & \textbf{12.3} & \textbf{56.2} & \textbf{7.5} & \textbf{6.2}\\ \midrule
+E2 & Mañana & 1.8 & 60.1 & 8.2 & 9.9 & 64.1 & 5.0 & 2.9\\
+E2 & Tarde & 11.3 & 26.9 & 11.3 & 15.0 & 38.9 & 10.2 & 9.1\\
+E2 & Noche & 3.2 & 56.3 & 8.9 & 11.2 & 54.9 & 6.2 & 5.3\\
+\textbf{E2} & \textbf{Todo} & \textbf{5.4} & \textbf{47.8} & \textbf{9.5} & \textbf{12.0} & \textbf{52.6} & \textbf{7.1} & \textbf{5.8}\\ \midrule
+E3 & Mañana & 1.6 & 65.5 & 10.4 & 12.6 & 57.0 & 12.6 & 3.5\\
+E3 & Tarde & 12.3 & 30.7 & 14.6 & 18.5 & 44.1 & 19.1 & 10.0\\
+E3 & Noche & 5.1 & 52.2 & 12.6 & 15.6 & 49.9 & 17.4 & 7.6\\
+\textbf{E3} & \textbf{Todo} & \textbf{6.3} & \textbf{49.5} & \textbf{12.5} & \textbf{15.6} & \textbf{50.3} & \textbf{16.4} & \textbf{7.0}\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paso{Lectura de la tabla}
 \begin{itemize}[leftmargin=*,itemsep=2pt]
-\item \textbf{El clima de las dos fases fue parecido:} $T_{ext}$ promedio de
-      5.91~°C en la basal y 6.35~°C en la activa (solo 0.44~°C
-      de diferencia). Es una buena noticia para la comparación, aunque igual hay
-      que controlarlo.
-\item \textbf{La temperatura operativa sube 3.35~°C en promedio}
-      (de 12.19 a 15.54~°C).
-\item \textbf{El piso A sube 8.9~°C} (de 7.40 a 16.33~°C), mientras
-      que el piso B solo 1.0~°C. El punto A está sobre la tubería y el B
-      probablemente no; es un supuesto razonable a confirmar.
-\item \textbf{La humedad relativa interior baja} de 55.16 a 50.22\,\%.
-      Es lo esperado: al calentar el aire, la misma cantidad de vapor de agua
-      representa una humedad \emph{relativa} menor.
+\item \textbf{E1 y E2 son casi iguales:} $T_{op}$ de 12.27 y
+      12.00~°C (diferencia de \ensuremath{-}0.27~°C). En E2 hizo un poco más de
+      frío afuera (\ensuremath{-}0.70~°C).
+\item \textbf{De E2 a E3, $T_{op}$ sube 3.57~°C} (de 12.00 a
+      15.57~°C), con un clima solo 0.92~°C más templado.
+\item \textbf{El piso A (dentro) sube 9.2~°C} de E2 a E3 (de 7.13 a
+      16.37~°C), mientras que el piso B (afuera) solo 1.3~°C. El
+      calor del sistema se queda en la habitación.
+\item \textbf{La humedad relativa interior baja} de 56.24\,\% (E1) a
+      52.64\,\% (E2) y 50.31\,\% (E3). En E3 es lo esperado: al calentar
+      el aire, la misma cantidad de vapor representa una humedad
+      \emph{relativa} menor.
 \item \textbf{Aun con el sistema, la madrugada es fría:} $T_{op}$ queda por
-      debajo de 13~°C en promedio.
+      debajo de 13~°C.
 \end{itemize}
 
 \section{Qué pasa dentro de cada sesión}
@@ -73,7 +77,7 @@ Activo & Noche & 5.1 & 52.5 & 12.5 & 15.6 & 49.8 & 17.3 & 7.6\\
 \end{figure}
 
 Para medir qué tan rápido cambia cada temperatura dentro de la sesión, se
-ajustó una recta $y=\beta_0+\beta_1t$ con $t$ en horas desde el inicio. La
+ajustó una recta $y=\beta_0+\beta_1t$, con $t$ en horas desde el inicio. La
 pendiente $\beta_1$ es la \textbf{tasa de cambio} en °C por hora (es una
 regresión simple; el método se explica en el cap.~\ref{cap:regresion}):
 
@@ -83,73 +87,130 @@ regresión simple; el método se explica en el cap.~\ref{cap:regresion}):
 \label{tab:tasas}
 \begin{tabular}{llrrr}
 \toprule
-Fase & Horario & $T_{op}$ interior & Piso A & $T_{ext}$\\
+Etapa & Horario & $T_{op}$ interior & Piso A & $T_{ext}$\\
 \midrule
-Basal & Mañana & 0.24 & \ensuremath{-}0.44 & \ensuremath{-}1.42\\
-Basal & Tarde & \ensuremath{-}0.25 & \ensuremath{-}0.54 & \ensuremath{-}0.29\\
-Basal & Noche & \ensuremath{-}0.05 & \ensuremath{-}1.07 & \ensuremath{-}1.70\\
-Activo & Mañana & 1.27 & 3.88 & \ensuremath{-}0.50\\
-Activo & Tarde & 0.80 & 3.64 & \ensuremath{-}0.54\\
-Activo & Noche & 0.97 & 3.38 & \ensuremath{-}1.71\\
+E1 & Mañana & 0.32 & \ensuremath{-}0.51 & \ensuremath{-}1.09\\
+E1 & Tarde & 0.14 & \ensuremath{-}0.85 & \ensuremath{-}0.05\\
+E1 & Noche & \ensuremath{-}0.06 & \ensuremath{-}0.94 & \ensuremath{-}1.44\\ \midrule
+E2 & Mañana & 0.04 & \ensuremath{-}0.26 & \ensuremath{-}2.18\\
+E2 & Tarde & \ensuremath{-}1.15 & 0.17 & \ensuremath{-}0.86\\
+E2 & Noche & \ensuremath{-}0.02 & \ensuremath{-}1.37 & \ensuremath{-}2.31\\ \midrule
+E3 & Mañana & 1.45 & 4.17 & \ensuremath{-}0.76\\
+E3 & Tarde & 0.93 & 4.18 & \ensuremath{-}0.61\\
+E3 & Noche & 1.15 & 3.80 & \ensuremath{-}1.86\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-En la fase activa, en la mañana, el piso A sube \textbf{3.88~°C por
-hora} y $T_{op}$ sube \textbf{1.27~°C por hora}, aunque afuera la
-temperatura casi no cambia. En la fase basal, $T_{op}$ cambia apenas
-0.24~°C/h. Esto confirma que lo que se mide en la fase activa es el
-\textbf{calentamiento}.
+En E3, en la mañana, el piso A sube \textbf{4.17~°C por hora} y
+$T_{op}$ \textbf{1.45~°C por hora}, aunque afuera la temperatura
+casi no cambia. En E2, en la misma sesión, $T_{op}$ cambia apenas
+0.04~°C/h.
 
 \subsection{Al inicio de la sesión}
 \begin{table}[H]
 \centering\small
 \caption{Primer registro de cada sesión ($t=0$), promedio de los días (°C).}
-\begin{tabular}{lrrrrrrr}
+\begin{tabular}{lrrrrrr}
 \toprule
- & \multicolumn{2}{c}{$T_{ext}$} & \multicolumn{2}{c}{$T_{op}$} & & \multicolumn{2}{c}{Piso A}\\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){7-8}
-Horario & Basal & Activo & Basal & Activo & Diferencia & Basal & Activo\\
+ & \multicolumn{3}{c}{$T_{ext}$} & \multicolumn{3}{c}{$T_{op}$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Horario & E1 & E2 & E3 & E1 & E2 & E3\\
 \midrule
-Mañana & 4.4 & 5.1 & 9.2 & 11.1 & 1.9 & 7.8 & 10.0\\
-Tarde & 12.1 & 13.3 & 17.2 & 18.3 & 1.1 & 10.1 & 15.8\\
-Noche & 7.2 & 8.5 & 11.7 & 14.4 & 2.7 & 9.8 & 14.3\\
+Mañana & 3.5 & 6.4 & 5.1 & 8.9 & 9.9 & 11.1\\
+Tarde & 12.2 & 12.1 & 13.3 & 16.9 & 17.7 & 18.3\\
+Noche & 7.2 & 7.2 & 8.5 & 11.9 & 11.4 & 14.4\\
 \bottomrule
 \end{tabular}
 \end{table}
-Aun en el primer minuto de la sesión de la mañana, antes de que el caldero
-caliente, la vivienda está 1.9~°C más templada en la fase activa.
-Parte del calor de la sesión de la noche anterior queda guardado en el piso y
-en los muros (inercia térmica).
+Al empezar la sesión de la mañana, antes de que el caldero caliente, $T_{op}$
+ya es 11.1~°C en E3, frente a 9.9~°C en E2. En la noche, es
+14.4 frente a 11.4~°C. Parte del calor de una sesión queda
+guardado en el piso y los muros para la siguiente: es el \textbf{calor residual}.
 
-\section{El sistema de calefacción}
+\section{Cómo opera el sistema (E3)}
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figuras/comp_sistema.png}
-\caption{Caldero, tubería y piso durante la sesión (fase activa, promedio de 14 días).}
+\caption{Caldero, tubería y piso durante la sesión en E3 (promedio de 14 días, archivo completo).}
 \label{fig:sistema}
 \end{figure}
 
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Arranque:} el caldero parte frío (unos 15.0~°C al minuto~0) y
+      se calienta.
+\item \textbf{Ciclos de 25 minutos:} cuando el caldero se calienta, el agua pasa
+      al piso; el caldero baja y la tubería de ingreso sube de golpe. En la
+      mañana ocurre a las 05:25, 05:50, 06:15, 06:40. La primera vez, la tubería pasa de
+      13.8 a 26.8~°C.
+\item \textbf{El piso A sube por escalones} después de cada descarga.
+\item El agua entra al piso a unos 29.6~°C y sale a unos 26.8~°C:
+      deja unos 3.0~°C de calor en el piso. El caldero promedia
+      45.2~°C y llega a 69.4~°C.
+\end{enumerate}
+
+\begin{table}[H]
+\centering\small
+\caption{Un ciclo típico (sesión de la mañana, E3, promedio de 14 días, °C).}
+\begin{tabular}{lrrrr}
+\toprule
+Hora & Caldero & Tubería ingreso & Piso A & $T_{op}$\\
+\midrule
+05:00 (inicio) & 15.0 & 12.9 & 10.0 & 11.1\\
+05:20 & 39.3 & 13.8 & 9.1 & 11.5\\
+05:25 (descarga) & 28.0 & 26.8 & 10.7 & 11.7\\
+05:50 (descarga) & 34.7 & 34.7 & 13.0 & 12.3\\
+06:15 (descarga) & 36.2 & 36.5 & 15.3 & 12.9\\
+06:40 (descarga) & 40.6 & 40.2 & 16.9 & 13.5\\
+07:00 (fin) & -- & -- & 15.6 & 13.5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Los sensores del piso}
+\label{sec:sensores}
+\begin{table}[H]
+\centering\small
+\caption{Comportamiento de los tres sensores del piso en E3.}
+\begin{tabular}{>{\raggedright}p{6.8cm}rrr}
+\toprule
+Indicador & Piso A & Piso AB & Piso B\\
+\midrule
+Promedio en la ventana común & 16.2 & 14.4 & 7.0\\
+Al inicio de la sesión de la mañana & 10.0 & 9.7 & 5.6\\
+Cambio hasta que se apaga el caldero (por sesión) & 6.9 a 8.6 & 3.4 a 4.9 & \ensuremath{-}3.1 a \ensuremath{-}1.2\\
+Correlación de sus cambios cada 5 min con la tubería de ingreso & 0.67 & 0.31 & \ensuremath{-}0.21\\
+Correlación con el piso A (Spearman) & 1.00 & 0.94 & 0.64\\
+Correlación con $T_{ext}$ (Spearman) & 0.51 & 0.60 & 0.83\\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{itemize}[leftmargin=*,itemsep=2pt]
-\item \textbf{El caldero arranca frío} (unos 15.0~°C al minuto~0) y sube
-      en ciclos: calienta, baja y vuelve a calentar. Es el típico control de
-      encendido y apagado (termostato). Promedia 45.2~°C y llega a
-      69.4~°C.
-\item \textbf{El agua empieza a circular hacia el minuto 25:} la
-      tubería de ingreso salta de 13.8 a 26.8~°C.
-\item \textbf{El agua entra al piso a unos 29.6~°C y sale a unos
-      26.8~°C}, una caída de alrededor de 3.0~°C, que es el calor
-      que se queda en el piso.
-\item \textbf{El piso A sube durante toda la sesión}, con algunos minutos de
-      retraso respecto del agua.
+\item \textbf{Piso A} (superficie del piso radiante, dentro de la habitación):
+      responde de inmediato a cada descarga de agua caliente.
+\item \textbf{Piso AB}: su ubicación se \emph{dedujo} de los datos. Antes de
+      calentar marca casi lo mismo que A, responde a las descargas con menos
+      fuerza y algo de retraso, y se mueve igual que A ($\rho=0.94$). Lo más
+      probable es que esté dentro de la habitación, sobre el piso calefaccionado,
+      pero más lejos de la tubería. Su promedio queda al 79\,\% del
+      camino entre B y A. Hay que confirmarlo en campo.
+\item \textbf{Piso B} (piso de afuera, sin calefacción): sigue al clima exterior
+      ($\rho=0.83$) y no recibe calor del sistema. Sirve como
+      \textbf{control}.
+\item \textbf{Observación para revisar:} justo cuando arranca la circulación
+      (05:25), el piso B baja de 4.4 a 1.6~°C. Las causas
+      posibles son agua fría que pasa cerca del sensor, una puerta abierta para
+      operar el caldero o interferencia eléctrica de la bomba.
 \end{itemize}
 
 \section{Las zonas}
 \label{sec:zonas}
-En la fase activa, los promedios por zona son P1~=~14.72, P2~=~15.59 y
-P3~=~16.31~°C. Para separar la ubicación del momento de la medición, a cada
-bloque se le resta el promedio de su sesión: así se compara cada zona con las
-otras \emph{de la misma sesión}.
+En E3, los promedios por zona son P1~=~14.7, P2~=~15.6 y
+P3~=~16.4~°C; en E1 y E2 quedan entre 11.8 y 12.5~°C. Para
+separar la ubicación del momento de la medición, a cada bloque se le resta el
+promedio de su sesión: así cada zona se compara con las otras \emph{de la misma
+sesión}.
 
 \begin{table}[H]
 \centering\small
@@ -157,64 +218,70 @@ otras \emph{de la misma sesión}.
 \label{tab:zonas}
 \begin{tabular}{llrrr}
 \toprule
-Fase & Zona & $T_{op}$ & Piso A & $T_{ext}$\\
+Etapa & Zona & $T_{op}$ & Piso A & $T_{ext}$\\
 \midrule
-Basal & P1 & 0.04 & 0.55 & 0.94\\
-Basal & P2 & \ensuremath{-}0.15 & \ensuremath{-}0.28 & \ensuremath{-}0.39\\
-Basal & P3 & 0.11 & \ensuremath{-}0.27 & \ensuremath{-}0.55\\ \midrule
-Activo & P1 & \ensuremath{-}0.82 & \ensuremath{-}2.92 & 0.87\\
-Activo & P2 & 0.05 & 0.28 & \ensuremath{-}0.46\\
-Activo & P3 & 0.77 & 2.64 & \ensuremath{-}0.41\\
+E1 & P1 & \ensuremath{-}0.06 & 0.65 & 0.70\\
+E1 & P2 & \ensuremath{-}0.13 & \ensuremath{-}0.30 & \ensuremath{-}0.27\\
+E1 & P3 & 0.20 & \ensuremath{-}0.34 & \ensuremath{-}0.43\\ \midrule
+E2 & P1 & 0.29 & 0.31 & 1.50\\
+E2 & P2 & \ensuremath{-}0.18 & \ensuremath{-}0.23 & \ensuremath{-}0.67\\
+E2 & P3 & \ensuremath{-}0.11 & \ensuremath{-}0.09 & \ensuremath{-}0.83\\ \midrule
+E3 & P1 & \ensuremath{-}0.85 & \ensuremath{-}2.95 & 0.88\\
+E3 & P2 & 0.03 & 0.24 & \ensuremath{-}0.45\\
+E3 & P3 & 0.83 & 2.71 & \ensuremath{-}0.43\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{idea}[Interpretación]
-Sin sistema (basal), las tres zonas tienen casi la misma temperatura
-(P1:~0.04 y P3:~0.11). Con el sistema, P3 está 1.6~°C por
-encima de P1, y el piso A sube igual. Como la diferencia solo aparece cuando
-el sistema está encendido, la explicación más probable es el \textbf{tiempo de
-calentamiento}: P3 se mide cuando el sistema lleva más de una hora funcionando.
+En E1 y E2 las tres zonas tienen casi la misma temperatura (diferencias de
+hasta 0.29~°C). En E3, P3 está 1.7~°C por encima de P1, y el piso A
+sube igual. Como la diferencia solo aparece con el sistema encendido, refleja
+el \textbf{tiempo de calentamiento}: P3 se mide cuando el sistema lleva más de
+una hora funcionando. No debe interpretarse como diferencia entre lugares de
+la vivienda.
 \end{idea}
 
 \section{Interior contra exterior}
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.7\linewidth]{figuras/comp_dispersion.png}
+\includegraphics[width=0.72\linewidth]{figuras/comp_dispersion.png}
 \caption{Cada punto es un bloque (promedio de una zona en una sesión).}
 \label{fig:dispersion}
 \end{figure}
 
-La relación es claramente \textbf{lineal y creciente}: cuando afuera hace más
-calor, adentro también (correlación $r=0.933$ en la fase basal y 0.850 en
-la activa). Además, la nube de la fase activa está \textbf{desplazada hacia
-arriba}, más o menos paralela a la basal. Esa distancia vertical es el efecto
-del sistema, y es lo que se mide en el capítulo siguiente.
+La relación es \textbf{lineal y creciente} (correlación $r=0.945$ en E1,
+0.912 en E2 y 0.847 en E3). Las nubes de E1 y E2 se superponen, y la de E3
+está \textbf{desplazada hacia arriba}, más o menos paralela. Esa distancia
+vertical es el efecto del piso radiante, y es lo que se mide en los capítulos
+siguientes.
 
 \section{Por qué se trabaja con bloques}
 \label{sec:porquebloques}
-Las lecturas cada 5 minutos no son independientes entre sí: cada una se parece
-mucho a la anterior. Si se tratan las 1884 lecturas como datos
-independientes, el análisis cree tener mucha más información de la que hay.
-Con el estadístico de Durbin--Watson ($DW$, cap.~\ref{cap:regresion}), los
-residuos de las lecturas dan $DW=0.24$, cuando el valor esperado sin
-dependencia es cercano a~2.
+Las lecturas cada 5 minutos no son independientes: cada una se parece mucho a
+la anterior. Si se tratan las 1800 lecturas como datos independientes, el
+análisis cree tener mucha más información de la que hay. Con el estadístico de
+Durbin--Watson (cap.~\ref{cap:regresion}), los residuos de las lecturas dan
+$DW=0.27$, cuando el valor esperado sin dependencia es cercano a~2.
 
 \begin{idea}[Solución]
 Se promedian las lecturas de cada zona en cada sesión. Resultan
-\textbf{216 bloques} (90 basales y 126 activos), y cada uno
-resume unos 40~minutos de medición. Así el análisis se acerca mucho más al
-supuesto de independencia. El archivo es \texttt{datos/piso\_radiante\_bloques.csv}.
+\textbf{216 bloques} (63 de E1, 27 de E2 y 126 de E3), y
+cada uno resume unos 40~minutos. El archivo es
+\texttt{datos/piso\_radiante\_bloques.csv}.
 \end{idea}
 
 \section{Resumen del comportamiento}
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
-\item La temperatura interior depende sobre todo del \textbf{horario} (ciclo
-      del día) y del \textbf{clima exterior}.
-\item Con el sistema encendido, el interior está más caliente, de forma
-      parecida en los tres horarios.
-\item El sistema se enciende al iniciar cada sesión y calienta poco a poco: la
-      temperatura sube durante la sesión, y por eso P3 sale más caliente.
-\item El clima de las dos fases fue similar, pero no idéntico, así que hay que
-      controlarlo en el análisis.
+\item La temperatura interior depende del \textbf{horario} (ciclo del día) y del
+      \textbf{clima exterior}.
+\item \textbf{E1 y E2 se comportan casi igual:} el aislante del techo solo, sin
+      calefacción, no produce un cambio visible.
+\item \textbf{E3 está más caliente} en los tres horarios. El sistema se enciende
+      al iniciar cada sesión y calienta en ciclos de 25 minutos, así que la
+      temperatura sube durante la sesión y P3 sale más caliente.
+\item El piso B, fuera de la habitación, casi no cambia: el calor se queda donde
+      está el piso radiante.
+\item El clima de las etapas fue parecido, pero no igual: hay que controlarlo
+      en el análisis.
 \end{enumerate}

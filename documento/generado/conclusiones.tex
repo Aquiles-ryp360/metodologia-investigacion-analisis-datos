@@ -4,47 +4,94 @@
 \chapter{Conclusiones}
 \label{cap:conclusiones}
 
+\section{Todas las estimaciones del efecto del sistema}
+En el documento, el efecto del piso radiante se midió de varias formas. Todas
+dan prácticamente lo mismo:
+
+\begin{table}[H]
+\centering\small
+\caption{Efecto del piso radiante sobre $T_{op}$ según el método (°C).}
+\label{tab:conciliacion}
+\begin{tabular}{>{\raggedright}p{6cm} >{\raggedright}p{4.2cm} r c}
+\toprule
+Método & Qué se controla & Efecto & IC 95\,\%\\
+\midrule
+Diferencia de medias Activo $-$ Basal & Ninguno & 3.38 & --\\
+Diferencia de medias E3 $-$ E2 & Ninguno & 3.57 & --\\
+Regresión, Basal (E1+E2) contra Activo & $T_{ext}$ & 3.16 & [2.80;\ 3.52]\\
+Regresión, Basal (E1+E2) contra Activo & $T_{ext}$ y horario & 3.25 & [2.93;\ 3.58]\\
+Regresión por etapas: E3 $-$ E2 & $T_{ext}$, horario y aislante & 3.30 & [2.79;\ 3.81]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{idea}[Por qué no se contradicen]
+Todas las estimaciones están entre 3.2 y 3.6~°C, y sus
+intervalos se superponen. Las diferencias se explican por lo que controla cada
+método:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Diferencias de medias:} no descuentan nada. E3 $-$ E2 sale algo
+      mayor porque en E2 hizo un poco más de frío.
+\item \textbf{Basal contra Activo con $T_{ext}$:} descuenta el clima (cap.~\ref{cap:regresion}).
+\item \textbf{Agregando el horario:} corrige que la vivienda reacciona con
+      retraso (inercia térmica).
+\item \textbf{Por etapas:} además mide el piso contra E2, la referencia
+      exacta. Es el resultado principal: \textbf{+3.30~°C} (IC
+      [2.79;\ 3.81]).
+\end{itemize}
+Juntar E1 y E2 es válido porque el aislante solo no mostró efecto
+($\hat\beta_1=\ensuremath{-}0.07$~°C, $P=0.8120$).
+\end{idea}
+
 \section{Sobre los datos y su recolección}
 \begin{enumerate}[leftmargin=*,itemsep=3pt]
-\item Es un estudio \textbf{antes y después}: 10 días sin sistema (agosto)
-      y 14 días con sistema (setiembre), con tres sesiones de 2~horas por
-      día y una lectura cada 5~minutos. En total son 1884 lecturas.
+\item El ensayo tiene \textbf{tres etapas sucesivas}: E1 sin aislante ni piso
+      (7 días), E2 con aislante en el techo (3 días) y E3 con aislante y piso
+      radiante (14 días). Hay tres sesiones de 2~horas por día y una lectura cada
+      5~minutos; se usan 1800 lecturas en una ventana horaria común.
 \item \textbf{Un solo equipo recorre las zonas P1, P2 y P3} en ese orden, así
       que zona y hora de medición van juntas.
 \item La temperatura radiante media y la operativa \textbf{se calcularon} con
-      ISO~7726 (globo de 40~mm, $\varepsilon=0.95$), y se verificaron fila por fila.
-\item En la fase activa el sistema \textbf{se enciende al inicio de cada sesión}:
-      los datos muestran el calentamiento (el piso sube unos
-      3.88~°C/h en la mañana).
+      ISO~7726 (globo de 40~mm, $\varepsilon=0.95$) y se verificaron fila por fila.
+\item En E3, el sistema \textbf{se enciende al inicio de cada sesión} y trabaja
+      en ciclos de 25 minutos: los datos muestran el calentamiento, no un
+      régimen estable.
+\item El piso A (dentro de la habitación) responde al sistema; el piso B
+      (afuera) casi no, y sirve como control. La ubicación del piso AB se
+      dedujo de los datos.
 \item Por la dependencia entre lecturas seguidas, la unidad de análisis es el
       \textbf{bloque} (216 bloques).
 \end{enumerate}
 
-\section{Sobre el comportamiento}
+\section{Sobre el comportamiento y los efectos}
 \begin{enumerate}[leftmargin=*,itemsep=3pt]
-\item La temperatura interior sigue al clima exterior con la mitad de su
-      amplitud: $\hat\beta_1=0.4992$~°C por cada °C exterior.
-\item \textbf{A igual temperatura exterior, el sistema eleva la temperatura
-      operativa en 3.1301~°C} (IC~95\,\%: 2.77 a 3.49~°C). El efecto
-      es el mismo con más o menos frío y en los tres horarios.
-\item El modelo $\hat T_{op}=9.2403+0.4992\,T_{ext}+3.1301\,z$ explica el
-      83.7\,\% de la variación y cumple razonablemente los supuestos.
-\item En una madrugada a 0~°C, la vivienda pasaría de unos 9.2~°C sin
-      sistema a unos 12.4~°C con sistema. Mejora, pero sigue lejos de
-      una temperatura confortable, porque la medición capta los primeros
-      minutos u horas de funcionamiento.
+\item \textbf{Aislante en el techo, sin calefacción:} no se detectó un cambio
+      en la temperatura operativa media (\ensuremath{-}0.07~°C, IC [\ensuremath{-}0.61;\ 0.48]). Solo hay
+      una tendencia, no significativa, a una mañana algo más templada.
+\item \textbf{Piso radiante:} eleva la temperatura operativa en
+      \textbf{3.30~°C} (IC [2.79;\ 3.81]) a igual clima y horario. Suma más
+      en la noche (3.89~°C) que en la mañana (3.12~°C) o en la tarde
+      (2.90~°C).
+\item La temperatura interior sigue al clima exterior: sube unos 0.289~°C
+      por cada °C de afuera, igual en las tres etapas.
+\item \textbf{Lo que más influye es el piso radiante} ($\eta^2$ parcial de
+      0.44), seguido del clima (0.20) y del horario (0.19).
+\item \textbf{Confort:} con el sistema, el 24.0\,\% de las lecturas llega a
+      18~°C, frente a menos del 2\,\% sin él. En una madrugada a 0~°C se espera
+      una $T_{op}$ de 12.2~°C: mejora, pero no alcanza.
 \end{enumerate}
 
 \section{Recomendaciones para futuras mediciones}
 \begin{itemize}[leftmargin=*,itemsep=2pt]
 \item Medir las zonas \textbf{al mismo tiempo} (un equipo por zona), o rotar el
-      orden P1--P2--P3 entre días, para separar el efecto de la zona del
-      efecto de la hora.
-\item Registrar si el sistema funciona \textbf{de forma continua} o solo
-      durante las sesiones, y medir también con el sistema ya estabilizado.
-\item Alternar días con y sin sistema dentro del mismo mes para que el clima
+      orden P1--P2--P3 entre días, para separar el efecto de la zona del de la
+      hora.
+\item Medir también con el sistema \textbf{en funcionamiento continuo} o ya
+      estabilizado, y anotar la hora de encendido y apagado del caldero.
+\item Alargar la etapa con aislante y sin calefacción, y probar el piso
+      \textbf{sin aislante}, para medir los dos efectos y su interacción.
+\item Alternar días con y sin sistema dentro del mismo mes, para que el clima
       sea comparable.
-\item Anotar en una ficha la ubicación exacta de cada sensor (puntos A, B, AB),
-      el diámetro y la emisividad del globo, y la hora de encendido y apagado
-      del caldero.
+\item Confirmar en campo la ubicación del sensor AB y revisar la caída del
+      piso B al arrancar la bomba y el sensor del piso A del 10 de agosto.
 \end{itemize}

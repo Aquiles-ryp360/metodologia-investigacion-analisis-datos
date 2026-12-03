@@ -1,0 +1,248 @@
+% =====================================================================
+% CAPÍTULO: ANÁLISIS SECUENCIAL ENTRE ETAPAS
+% =====================================================================
+\chapter{Análisis secuencial entre etapas}
+\label{cap:etapas}
+
+El análisis avanza en orden, como se construyó el ensayo. Primero se compara E1
+con E2 (¿qué hizo el aislante?) y luego E2 con E3 (¿qué hizo el piso
+radiante?). En cada paso se corrige una limitación del anterior:
+
+\begin{center}\small
+\begin{tabular}{c >{\raggedright}p{3.6cm} >{\raggedright}p{5.6cm} >{\raggedright\arraybackslash}p{2.6cm}}
+\toprule
+Paso & Método & Qué responde & Qué no controla todavía\\
+\midrule
+1 & ANOVA de un factor + Tukey & ¿Difieren las medias de E1, E2 y E3? & Clima y horario\\
+2 & Regresión con dos indicadoras & Efecto de cada cambio, a igual clima y horario & --\\
+3 & Interacciones & ¿El efecto es igual con todo clima y a toda hora? & --\\
+4 & Supuestos & ¿Los valores $P$ son confiables? & --\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Paso 1: comparar las medias (ANOVA de un factor)}
+Se compara la $T_{op}$ media de las tres etapas sin controlar nada todavía. Con
+los bloques:
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Etapa & $n_i$ & Total $y_{i\cdot}$ & Media $\bar y_{i\cdot}$\\
+\midrule
+E1 & @@E_nE1@@ & @@E_TE1@@ & @@E_mE1@@\\
+E2 & @@E_nE2@@ & @@E_TE2@@ & @@E_mE2@@\\
+E3 & @@E_nE3@@ & @@E_TE3@@ & @@E_mE3@@\\
+\bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}{lrrrr}
+\toprule
+Fuente & $SS$ & g.l. & $MS$ & $F_0$\\
+\midrule
+Etapa & @@E_SStr@@ & 2 & @@E_MStr@@ & @@E_F@@\\
+Error & @@E_SSE@@ & @@E_glE@@ & @@E_MSE@@ & \\
+Total & @@E_SST@@ & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+$F_0=@@E_F@@>F_{0.05;2;@@E_glE@@}=@@E_Fc@@$: al menos una etapa difiere.
+Para saber cuál, se usa la \textbf{prueba de Tukey}, que compara todos los
+pares sin inflar el error:
+
+\begin{center}\small
+\begin{tabular}{lrcrc}
+\toprule
+Par & Diferencia (°C) & IC 95\,\% & $P$ ajustado & ¿Difieren?\\
+\midrule
+@@E_tukey@@
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{resultado}
+\textbf{E1 y E2 no difieren}; E3 está por encima de las dos. Todavía falta
+descontar el clima y el horario.
+\end{resultado}
+
+\section{Paso 2: regresión con dos variables indicadoras}
+\subsection{Cómo se codifican las etapas}
+Se usan dos indicadoras que ``se encienden'' en orden, como se agregaron las
+cosas a la vivienda:
+\begin{center}\small
+\begin{tabular}{lccl}
+\toprule
+Etapa & Aislante & Piso & Lo que queda en la ecuación\\
+\midrule
+E1 & 0 & 0 & $\beta_0+\beta_3T_{ext}+\dots$\\
+E2 & 1 & 0 & $\beta_0+\beta_1+\beta_3T_{ext}+\dots$\\
+E3 & 1 & 1 & $\beta_0+\beta_1+\beta_2+\beta_3T_{ext}+\dots$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Al restar las filas: \textbf{$\beta_1$ = E2 $-$ E1} (efecto del aislante) y
+\textbf{$\beta_2$ = E3 $-$ E2} (efecto del piso radiante). Además se controla por
+$T_{ext}$ y por el horario, con dos indicadoras más (tarde y noche; la mañana
+es la referencia):
+\[
+T_{op}=\beta_0+\beta_1\,\text{Aislante}+\beta_2\,\text{Piso}+\beta_3T_{ext}+\beta_4\,\text{Tarde}+\beta_5\,\text{Noche}+\varepsilon
+\]
+
+\subsection{Resultado}
+\begin{table}[H]
+\centering\small
+\caption{Modelo por etapas ($n=@@E_n@@$ bloques).}
+\label{tab:modeloetapas}
+\begin{tabular}{lrrrrc}
+\toprule
+Término & $\hat\beta$ & $se$ & $t_0$ & Valor $P$ & IC 95\,\%\\
+\midrule
+@@E_coef@@
+\bottomrule
+\end{tabular}
+\end{table}
+$R^2=@@E_R2@@$, $R^2_{aj}=@@E_R2a@@$, $F_0=@@E_Fm@@$ ($P<0.0001$).
+
+\begin{resultado}
+\[
+\hat T_{op}=@@E_b0@@+(@@E_bA@@)\,\text{Aislante}+@@E_bP@@\,\text{Piso}+@@E_bT@@\,T_{ext}+@@E_bTa@@\,\text{Tarde}+@@E_bNo@@\,\text{Noche}
+\]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Aislante (E2 $-$ E1): @@E_bA@@~°C}, IC @@E_icA@@, $P=@@E_pA@@$.
+      No se detecta efecto.
+\item \textbf{Piso radiante (E3 $-$ E2): +@@E_bP@@~°C}, IC @@E_icP@@, $P@@E_pP@@$.
+      Es el efecto del sistema.
+\item Combinado (E3 $-$ E1): +@@E_comb@@~°C, IC @@E_icComb@@.
+\end{itemize}
+\end{resultado}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figuras/etapas_modelo.png}
+\caption{Izquierda: medias por etapa y horario. Derecha: las tres rectas del modelo, evaluadas en el horario promedio. Las rectas de E1 y E2 casi coinciden.}
+\end{figure}
+
+\begin{cuidado}[``No se detecta'' no es lo mismo que ``no hay efecto'']
+E2 tiene solo 3 días. El intervalo del aislante (±@@E_semiA@@~°C) no permite
+descartar efectos menores a medio grado. Lo correcto es decir que \emph{no se
+detectó} un cambio en la temperatura media.
+\end{cuidado}
+
+\paso{El aislante por horario}
+Un aislante en el techo podría actuar distinto según la hora: conservar calor
+de noche o frenar el sol de mediodía. Se ajustó cada horario por separado con
+E1 y E2, controlando por $T_{ext}$:
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+Horario & Efecto en $T_{op}$ (°C) & Efecto en $T_r$ (°C)\\
+\midrule
+@@I_aisHor@@
+\bottomrule
+\end{tabular}
+\end{center}
+La tendencia es la que se esperaría (algo más templado en la mañana y algo
+menos en la tarde, y más clara en la temperatura radiante, que ``ve'' el techo).
+Sin embargo, ningún valor es significativo (interacción aislante $\times$
+horario: $P=@@I_p12@@$).
+
+\paso{Otras variables con el mismo modelo}
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+Variable & Aislante (E2 $-$ E1) & Piso radiante (E3 $-$ E2)\\
+\midrule
+@@E_otras@@
+\bottomrule
+\end{tabular}
+\end{center}
+El piso A (dentro de la habitación) sube mucho y el piso B (afuera) casi nada.
+El piso B funciona como control: confirma que el calentamiento viene del
+sistema y no del clima.
+
+\section{Paso 3: ¿el efecto es igual en todas las condiciones?}
+El modelo supone que el piso suma lo mismo con cualquier clima y a cualquier
+hora. Se prueba agregando interacciones, con suma de cuadrados extra:
+
+\begin{center}\small
+\begin{tabular}{lrrl}
+\toprule
+Interacción agregada & $F_0$ & $P$ & Conclusión\\
+\midrule
+Piso $\times$ $T_{ext}$ & @@I_F1@@ & @@I_p1@@ & Las rectas son paralelas\\
+Piso $\times$ horario & @@I_F2@@ & @@I_p2@@ & El efecto varía algo con la hora\\
+Aislante $\times$ horario & @@I_F3@@ & @@I_p3@@ & Solo una tendencia\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La pendiente de $T_{ext}$ es la misma en las tres etapas ($F=@@E_Fpend@@$,
+$P=@@E_ppend@@$). El piso suma \textbf{@@I_pMan@@~°C en la mañana,
+@@I_pTar@@~°C en la tarde y @@I_pNoc@@~°C en la noche}: en la noche aporta más,
+porque se suma el calor de la sesión de la tarde.
+
+\section{Paso 4: qué influye más y verificación de supuestos}
+\paso{Importancia relativa}
+Los coeficientes en °C no se pueden comparar entre sí, porque cada variable
+tiene unidades distintas. Se usan el \textbf{$\beta$ estandarizado} (el
+coeficiente cuando todas las variables se expresan en desviaciones estándar) y
+el \textbf{$\eta^2$ parcial} (la fracción de la variación que explica cada
+término):
+\begin{center}\small
+\begin{tabular}{lrr}
+\toprule
+Variable & $\beta$ estandarizado & $\eta^2$ parcial\\
+\midrule
+Piso radiante & @@B_piso@@ & @@H_piso@@\\
+$T_{ext}$ & @@B_text@@ & @@H_text@@\\
+Horario & @@B_tar@@ (tarde) / @@B_noc@@ (noche) & @@H_hor@@\\
+Aislante & @@B_ais@@ & @@H_ais@@\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Lo que más influye en la temperatura interior es el piso radiante},
+seguido del clima y de la hora.
+
+\paso{Supuestos}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Normalidad:} $W=@@S_W@@$ ($P=@@S_pW@@$). Es una desviación leve,
+      tolerable con $n=@@E_n@@$.
+\item \textbf{Varianza constante:} Breusch--Pagan $P=@@S_BP@@$, así que la
+      varianza no es constante.
+\item \textbf{Colinealidad:} el VIF máximo es @@S_VIF@@. Aislante y Piso están
+      relacionados (si Piso~=~1, entonces Aislante~=~1), pero no lo bastante para
+      invalidar el modelo.
+\item \textbf{Puntos influyentes:} la distancia de Cook máxima es @@S_Cook@@.
+\item \textbf{Independencia:} $DW=@@E_DW@@$.
+\end{itemize}
+Por la varianza no constante y la dependencia que queda, se calcula también el
+intervalo de \textbf{Newey--West}, robusto a ambos problemas. Con él, el piso
+queda en @@E_nwP@@~°C y el aislante en @@E_nwA@@~°C. La conclusión no cambia.
+
+\section{¿Alcanza para el confort?}
+Que el efecto sea significativo no significa que la vivienda llegue a estar
+confortable. Como referencia se toman 18~°C, el mínimo que recomienda la OMS
+para el interior de las viviendas.
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+ & E1 & E2 & E3\\
+\midrule
+Lecturas con $T_{op}\ge18$~°C & @@C_E1@@\,\% & @@C_E2@@\,\% & @@C_E3@@\,\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+En una madrugada a 0~°C, el modelo predice $T_{op}=@@P_E2@@$~°C solo con el
+aislante (intervalo de predicción @@P_E2pi@@) y \textbf{@@P_E3@@~°C con piso y
+aislante} (@@P_E3pi@@). Mejora, pero sigue lejos de 18~°C.
+
+\section{Conclusión del análisis secuencial}
+\begin{idea}[Por qué se pueden juntar E1 y E2]
+En ningún paso E1 y E2 resultaron distintas: ni comparando medias (Tukey), ni
+descontando clima y horario ($\hat\beta_1=@@E_bA@@$~°C, $P=@@E_pA@@$). Por eso,
+en los capítulos siguientes, E1 y E2 se agrupan como una sola referencia,
+\textbf{Basal} ($z=0$), frente a E3, \textbf{Activo} ($z=1$). Así se usan los
+@@blB@@ bloques sin calefacción juntos, y los modelos son más simples para
+explicarlos a mano.
+\end{idea}

@@ -152,10 +152,10 @@ T_op = 9.00 − 0.07·Aislante + 3.30·Piso + 0.289·T_ext + 2.87·Tarde + 1.63�
 
 n = 216 bloques · R² ajustado = 0.863 · F = 271.2 (p < 0.001) · Durbin-Watson = 1.37
 
-| Comparación | Efecto en T_op (°C) | IC 95 % | IC 95 % robusto (Newey-West, 4 rezagos) | p | Conclusión |
+| Comparación | Efecto en T_op (°C) | IC 95 % | IC 95 % robusto (Newey-West, 3 rezagos) | p | Conclusión |
 |---|---|---|---|---|---|
-| Aislante (E2 − E1) | −0.07 | −0.61 a 0.48 | −0.50 a 0.37 | 0.81 | No significativo |
-| **Piso radiante (E3 − E2)** | **+3.30** | **2.79 a 3.81** | **2.81 a 3.79** | **< 0.001** | **Significativo** |
+| Aislante (E2 − E1) | −0.07 | −0.61 a 0.48 | −0.55 a 0.42 | 0.81 | No significativo |
+| **Piso radiante (E3 − E2)** | **+3.30** | **2.79 a 3.81** | **2.81 a 3.80** | **< 0.001** | **Significativo** |
 | Combinado (E3 − E1) | +3.23 | — | — | < 0.001 | Significativo |
 
 Con el mismo modelo aplicado a otras variables:
@@ -256,7 +256,7 @@ Cada paso corrige una limitación del anterior. Se empieza comparando medias y s
       - VIF máximo de 7.2 (Aislante y Piso están relacionados porque Piso = 1 implica Aislante = 1) y distancia de Cook máxima de 0.06.
       - Durbin-Watson = 1.37.
 
-      Por eso se reporta también el intervalo de Newey-West, que es robusto a la heterocedasticidad y a la autocorrelación: 2.81 a 3.79 °C para el piso. La conclusión no cambia.
+      Por eso se reporta también el intervalo de Newey-West, que es robusto a la heterocedasticidad y a la autocorrelación: 2.81 a 3.80 °C para el piso. La conclusión no cambia.
 11. **Explicar el mecanismo** (solo E3).
     - **Qué:** ajustar `T_op ~ T_piso_A + T_ext` y `T_piso_A ~ T_tub_ing + T_ext`, y usar el piso B como control.
     - **Por qué:** mostrar cómo actúa el sistema: del agua al piso y del piso al ambiente.
@@ -306,9 +306,10 @@ formula = "Top ~ Aislante + Piso + Text + C(Horario, Treatment('Mañana'))"
 m = smf.ols(formula, b).fit()
 print(m.summary())
 
-# Intervalos robustos (Newey-West, 4 rezagos), con los bloques en orden de tiempo
+# Intervalos robustos (Newey-West, 3 rezagos), con los bloques en orden cronológico
+b["Horario"] = pd.Categorical(b["Horario"], ["Mañana", "Tarde", "Noche"])
 b = b.sort_values(["Fecha", "Horario", "ZONA"])
-mr = smf.ols(formula, b).fit(cov_type="HAC", cov_kwds={"maxlags": 4})
+mr = smf.ols(formula, b).fit(cov_type="HAC", cov_kwds={"maxlags": 3})
 print(mr.conf_int().loc[["Aislante", "Piso"]])
 ```
 

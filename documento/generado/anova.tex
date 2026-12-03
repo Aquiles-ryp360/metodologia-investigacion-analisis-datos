@@ -64,25 +64,28 @@ principal es la regresión y el ANOVA es un complemento.
 \end{cuidado}
 
 \section{Con todos los datos}
+El ANOVA por etapa (E1, E2, E3) con la prueba de Tukey está en el
+capítulo~\ref{cap:etapas}. Aquí se usa la comparación Basal (E1 + E2) contra
+Activo (E3).
 \subsection{Un factor: fase}
 \begin{table}[H]
 \centering\small
 \caption{ANOVA de $T_{op}$ por fase (216 bloques).}
 \begin{tabular}{lrrrrr}\toprule
 Fuente de variación & Suma de cuadrados & g.l. & Cuadrado medio & $F_0$ & Valor $P$\\ \midrule
-Fase & 589.272 & 1 & 589.272 & 76.34 & <0.0001\\
-Error & 1\,651.816 & 214 & 7.719 &  & \\
+Fase & 599.361 & 1 & 599.361 & 77.20 & <0.0001\\
+Error & 1\,661.401 & 214 & 7.764 &  & \\
 \midrule
-Total & 2\,241.088 & 215 & & & \\
+Total & 2\,260.762 & 215 & & & \\
 \bottomrule\end{tabular}
 \end{table}
-Con todos los bloques sí hay diferencia: $F_0=76.3>F_{0.05;1;214}=3.89$.
-La fase activa es 3.35~°C más caliente en promedio, sin descontar el
+Con todos los bloques sí hay diferencia: $F_0=77.2>F_{0.05;1;214}=3.89$.
+La fase activa es 3.38~°C más caliente en promedio, sin descontar el
 clima.
 
 \begin{idea}[El ANOVA también es una regresión]
 Una regresión de $T_{op}$ solo con la indicadora $z$ da
-$\hat T_{op}=12.19+3.35\,z$ y el mismo $F_0=76.3$. El intercepto es la
+$\hat T_{op}=12.19+3.38\,z$ y el mismo $F_0=77.2$. El intercepto es la
 media basal y la pendiente es la diferencia de medias. ANOVA y regresión son
 el mismo modelo lineal; la regresión permite además agregar variables
 continuas como $T_{ext}$.
@@ -94,20 +97,20 @@ continuas como $T_{ext}$.
 \caption{ANOVA de dos factores (sumas de cuadrados tipo II, porque los grupos no tienen el mismo tamaño).}
 \begin{tabular}{lrrrrr}\toprule
 Fuente de variación & Suma de cuadrados & g.l. & Cuadrado medio & $F_0$ & Valor $P$\\ \midrule
-Fase (A) & 589.272 & 1 & 589.272 & 338.81 & <0.0001\\
-Horario (B) & 1\,276.879 & 2 & 638.440 & 367.08 & <0.0001\\
-Interacción AB & 9.699 & 2 & 4.849 & 2.79 & 0.0638\\
-Error & 365.237 & 210 & 1.739 &  & \\
+Fase (A) & 599.361 & 1 & 599.361 & 338.04 & <0.0001\\
+Horario (B) & 1\,279.263 & 2 & 639.631 & 360.75 & <0.0001\\
+Interacción AB & 9.797 & 2 & 4.899 & 2.76 & 0.0654\\
+Error & 372.340 & 210 & 1.773 &  & \\
 \midrule
-Total & 2\,241.088 & 215 & & & \\
+Total & 2\,260.762 & 215 & & & \\
 \bottomrule\end{tabular}
 \end{table}
 \begin{itemize}[leftmargin=*,itemsep=2pt]
 \item El \textbf{horario} es el factor que más pesa: explica el 57\,\%
-      de la variación total ($F_0=367.1$). La fase explica el 26\,\%
-      ($F_0=338.8$).
-\item La \textbf{interacción} no es significativa al 5\,\% ($F_0=2.79$,
-      $P=0.0638$): el sistema aporta parecido en los tres horarios.
+      de la variación total ($F_0=360.8$). La fase explica el 27\,\%
+      ($F_0=338.0$).
+\item La \textbf{interacción} no es significativa al 5\,\% ($F_0=2.76$,
+      $P=0.0654$): el sistema aporta parecido en los tres horarios.
 \end{itemize}
 
 \subsection{Zona y fase}
@@ -118,15 +121,15 @@ Se analiza la diferencia de cada zona respecto del promedio de su sesión
 \caption{ANOVA de la desviación por zona.}
 \begin{tabular}{lrrrrr}\toprule
 Fuente de variación & Suma de cuadrados & g.l. & Cuadrado medio & $F_0$ & Valor $P$\\ \midrule
-Zona & 32.849 & 2 & 16.425 & 156.34 & <0.0001\\
-Interacción fase $\times$ zona & 21.428 & 2 & 10.714 & 101.98 & <0.0001\\
-Error & 22.062 & 210 & 0.105 &  & \\
+Zona & 36.511 & 2 & 18.256 & 171.71 & <0.0001\\
+Interacción fase $\times$ zona & 23.498 & 2 & 11.749 & 110.51 & <0.0001\\
+Error & 22.327 & 210 & 0.106 &  & \\
 \midrule
-Total & 76.339 & 214 & & & \\
+Total & 82.336 & 214 & & & \\
 \bottomrule\end{tabular}
 \end{table}
 La \textbf{interacción fase $\times$ zona} es muy significativa
-($F_0=102.0$, $P<0.0001$): las zonas solo se diferencian cuando el
+($F_0=110.5$, $P<0.0001$): las zonas solo se diferencian cuando el
 sistema está encendido, lo que confirma la explicación del tiempo de
 calentamiento (sección~\ref{sec:zonas}).
 

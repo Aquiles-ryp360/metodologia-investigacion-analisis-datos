@@ -115,11 +115,14 @@ bloques:
 import pandas as pd
 import statsmodels.formula.api as smf
 
-b = pd.read_csv("datos/piso_radiante_bloques.csv")   # 216 bloques
+b = pd.read_csv("datos/piso_radiante_bloques.csv")   # 216 bloques (E1, E2, E3)
 
-# Fórmula: respuesta ~ regresores. "Activo" es la indicadora z (0/1).
-modelo = smf.ols("T_op_int ~ T_aire_ext + Activo", data=b).fit()
+# Modelo por etapas (cap. 4): Aislante = 1 en E2 y E3; Piso = 1 en E3.
+modelo = smf.ols("T_op_int ~ Aislante + Piso + T_aire_ext + C(Horario)", data=b).fit()
 print(modelo.summary())
+
+# Basal (E1+E2) contra Activo (E3): "Activo" es la indicadora z (0/1).
+modelo2 = smf.ols("T_op_int ~ T_aire_ext + Activo", data=b).fit()
 
 # Otras ideas:
 #   "T_op_int ~ T_aire_ext * Activo"           (con interacción, β3)
@@ -130,7 +133,7 @@ print(modelo.summary())
 \paso{Cómo leer la salida de \texttt{summary()}}
 \begin{table}[H]
 \centering\small
-\begin{tabular}{>{\ttfamily}l >{\raggedright\arraybackslash}p{10.5cm}}
+\begin{tabular}{>{\ttfamily}l >{\raggedright\arraybackslash}p{8.4cm}}
 \toprule
 \normalfont En la salida & Significado\\
 \midrule

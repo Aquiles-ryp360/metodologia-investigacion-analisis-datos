@@ -32,6 +32,79 @@ Pregunta & Respuesta & Evidencia\\
 \end{tabular}
 \end{table}
 
+\section{Cómo leer cada número}
+Antes de interpretar, conviene saber qué dice cada estadístico. La
+tabla~\ref{tab:leer} da su valor en este estudio y qué significa en palabras
+simples.
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\caption{Qué significa cada número del estudio.}
+\label{tab:leer}
+\begin{tabular}{>{\raggedright}p{3.0cm} >{\raggedright}p{2.7cm} >{\raggedright\arraybackslash}p{8.6cm}}
+\toprule
+Número & Valor & Qué significa\\
+\midrule
+Coeficiente del piso ($\beta_2$) & 3.30~°C & Cuánto sube $T_{op}$ al pasar de E2 a E3, con la misma temperatura exterior y en el mismo horario. Es el efecto del piso radiante.\\
+Intervalo de confianza (IC~95\,\%) & [2.79;\ 3.81] & Los valores del efecto que son compatibles con los datos. Como no incluye el 0, el efecto es real y positivo. Lo más bajo que se puede esperar es unos 2.8~°C.\\
+Valor $P$ & Piso: $<0.0001$. Aislante: 0.8120 & La probabilidad de ver una diferencia así si el efecto real fuera cero. Un $P$ pequeño dice que el azar no la explica. Un $P$ grande no prueba que el efecto sea cero: solo que no se detectó.\\
+Coeficiente de $T_{ext}$ ($\beta_3$) & 0.289 & Por cada grado más afuera, el interior sube unos 0.289~°C. Con 10~°C más afuera, sube unos 2.9~°C. La vivienda sigue al clima, pero amortiguado.\\
+$R^2$ ajustado & 0.863 & El modelo explica el 86.3\,\% de las diferencias entre bloques. El 13.7\,\% restante es lo que no se midió: sol, viento, ocupantes y error del equipo. Un bloque se aleja del modelo unos $\pm1.20$~°C.\\
+$\eta^2$ parcial & Piso 0.44; $T_{ext}$ 0.20; horario 0.19 & Qué parte de la variación explica cada factor, una vez descontados los demás. Sirve para comparar factores con unidades distintas.\\
+$\beta$ estandarizado & Piso 0.50; $T_{ext}$ 0.44 & El efecto medido en desviaciones estándar. Confirma el orden de importancia del $\eta^2$.\\
+Intervalo de Newey--West & [2.81;\ 3.80] & El mismo IC, corregido porque los bloques seguidos se parecen. Sale casi igual, así que la conclusión no depende de ese supuesto.\\
+Prueba de Tukey & E1 y E2 no difieren & Compara las etapas de dos en dos sin inflar el error. Justifica juntar E1 y E2 como \emph{Basal} en los capítulos de regresión.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{La ecuación del modelo, término por término}
+El modelo principal, ajustado con los 216 bloques, es:
+\begin{equation*}
+\hat T_{op}=9.00\ensuremath{-}0.07\,\text{Aislante}+3.30\,\text{Piso}+0.289\,T_{ext}+2.87\,\text{Tarde}+1.63\,\text{Noche}
+\end{equation*}
+Cada término se lee así:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{9.00 (constante).} Es la $T_{op}$ que el modelo espera en E1, en la
+      mañana y con 0~°C afuera. Es el punto de partida; no es un valor medido.
+\item \textbf{\ensuremath{-}0.07 (Aislante).} Lo que cambia al pasar de E1 a E2. Es casi cero:
+      no se detectó un efecto del aislante solo.
+\item \textbf{+3.30 (Piso).} Lo que cambia al pasar de E2 a E3. Es el resultado
+      principal.
+\item \textbf{+0.289 (temperatura exterior).} Cuánto sube el interior por cada
+      grado más afuera.
+\item \textbf{+2.87 (Tarde) y +1.63 (Noche).} Cuánto más templada está la
+      vivienda en la tarde y en la noche que en la mañana, aparte de lo que ya
+      explica la temperatura exterior. Es la inercia térmica: los muros y el
+      techo guardan el calor del día y lo sueltan con retraso.
+\end{itemize}
+
+\paso{Ejemplo: una tarde con 10~°C afuera}
+Las indicadoras se reemplazan por 0 o 1 según la etapa. Tarde $=1$ y Noche $=0$:
+\begin{align*}
+\text{E1 (Aislante}=0,\ \text{Piso}=0):\quad \hat T_{op}&=9.00+0.289\times10+2.87\approx14.76~\text{°C}\\
+\text{E2 (Aislante}=1,\ \text{Piso}=0):\quad \hat T_{op}&\approx14.76\ensuremath{-}0.07\approx14.70~\text{°C}\\
+\text{E3 (Aislante}=1,\ \text{Piso}=1):\quad \hat T_{op}&\approx14.70+3.30\approx18.00~\text{°C}
+\end{align*}
+Con el mismo clima y a la misma hora, la única diferencia entre E2 y E3 es el
+piso radiante. Por eso la distancia entre las dos líneas es siempre
+3.30~°C, haga el frío que haga.
+
+\section{Por qué el efecto es 3.30~°C y no 3.57~°C}
+Si se restan las medias crudas de las etapas, E3 queda 3.57~°C por encima
+de E2. Pero esa resta mezcla dos cosas:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{El clima.} Afuera hizo en promedio 5.4~°C en E2 y
+      6.3~°C en E3. Esa diferencia de 0.92~°C, multiplicada por
+      0.289, explica 0.27~°C.
+\item \textbf{El piso radiante.} Lo que queda: 3.57 $-$ 0.27
+      $\approx$ 3.30~°C.
+\end{itemize}
+El horario no cambia la cuenta, porque cada etapa tiene el mismo número de
+sesiones de mañana, tarde y noche. Esta es la razón de usar regresión y no solo
+comparar promedios: separa lo que hizo el sistema de lo que hizo el clima.
+
 \section{Cómo actúa el sistema}
 El calor sigue un camino claro, del agua al piso y del piso al ambiente:
 \begin{enumerate}[leftmargin=*,itemsep=2pt]
@@ -112,11 +185,36 @@ ensayo.
       efecto de la posición del efecto del tiempo.
 \end{itemize}
 
+\section{Lo que los resultados no dicen}
+Tan importante como saber qué muestran los datos es no hacerles decir más de lo
+que muestran:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{No dicen que el aislante del techo no sirva.} E2 duró solo 3 días, y
+      el intervalo llega hasta unos +0.5~°C. Un efecto pequeño podría existir y
+      no haberse detectado.
+\item \textbf{No dicen que una zona sea más caliente que otra.} Un solo equipo
+      recorre P1, P2 y P3 en ese orden, así que la zona y la hora van juntas. Lo
+      que parece diferencia entre zonas es tiempo de calentamiento.
+\item \textbf{No miden radiación solar.} La temperatura radiante se calculó con el
+      globo y el aire (ISO~7726); no se midió con un radiómetro.
+\item \textbf{No dan el valor exacto de $T_r$.} El globo de 40~mm y los supuestos
+      ($\varepsilon=0.95$, aire quieto) afectan el valor absoluto. Como afectan
+      igual a las tres etapas, la diferencia entre etapas sí es confiable.
+\item \textbf{No son un experimento aleatorizado.} Las etapas fueron una detrás de
+      otra. El modelo descuenta la temperatura exterior y el horario, pero otra
+      cosa que cambió entre agosto y setiembre podría influir. Lo que apoya que el
+      efecto viene del sistema es que el piso B, afuera y sin calefacción, casi no
+      cambió (+0.85~°C).
+\item \textbf{La predicción de la madrugada vale para días parecidos a los
+      medidos.} Para heladas mucho más fuertes que las del ensayo, el modelo
+      estaría extrapolando.
+\end{itemize}
+
 \begin{idea}[Mensaje para la sustentación]
 ``Medimos la vivienda en tres etapas: sin nada, con aislante en el techo y con
 aislante más piso radiante. Usamos una regresión lineal con dos variables
-indicadoras, que descuenta el clima exterior y la hora. El aislante solo no
-mostró un efecto detectable. El piso radiante subió la temperatura operativa en
+indicadoras, que descuenta el clima exterior y la hora. No se detectó un efecto
+del aislante solo. El piso radiante subió la temperatura operativa en
 3.30~°C, con un intervalo de confianza de [2.79;\ 3.81], y es la variable que más
 influye. El sistema funciona, pero tal como se operó no alcanza los 18~°C en la
 madrugada.''

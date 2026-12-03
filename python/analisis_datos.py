@@ -454,6 +454,20 @@ def etapas_cap(d, b, ctx):
     tc_ = m.t_test("Aislante + Piso = 0")
     ctx.update(E_tComb=f(float(tc_.tvalue.squeeze()), 2), E_pComb=p(float(tc_.pvalue)),
                E_icComb=ic(*np.asarray(tc_.conf_int()).ravel(), 2))
+    # capítulo de interpretación: clima medio de cada etapa y ejemplo trabajado con la ecuación
+    for e in ETAPAS:
+        ctx[f"Z_text{e}"] = f(b.loc[b.Etapa == e, "T_aire_ext"].mean(), 1)
+    ctx["Z_dif32"] = f(b.loc[b.Etapa == "E3", "T_op_int"].mean() - b.loc[b.Etapa == "E2", "T_op_int"].mean(), 2)
+    # E3 - E2 sin controlar = efecto del piso + beta_Text * (diferencia de T_ext); exacto porque los horarios están balanceados
+    ctx["Z_dT32"] = f(b.loc[b.Etapa == "E3", "T_aire_ext"].mean() - b.loc[b.Etapa == "E2", "T_aire_ext"].mean(), 2)
+    ctx["Z_clima"] = f(m.params["T_aire_ext"]*(b.loc[b.Etapa == "E3", "T_aire_ext"].mean()
+                                               - b.loc[b.Etapa == "E2", "T_aire_ext"].mean()), 2)
+    zt = 10.0                                   # tarde con 10 °C afuera
+    z1 = m.params["Intercept"] + m.params["T_aire_ext"]*zt + m.params["C(Horario)[T.Tarde]"]
+    z2 = z1 + m.params["Aislante"]; z3 = z2 + m.params["Piso"]
+    ctx.update(Z_t=f(zt, 0), Z_bTt=f(m.params["T_aire_ext"]*zt, 2), Z_E1=f(z1, 2), Z_E2=f(z2, 2), Z_E3=f(z3, 2),
+               Z_bT10=f(m.params["T_aire_ext"]*10, 1), Z_R2pct=f(100*m.rsquared_adj, 1),
+               Z_noexp=f(100*(1 - m.rsquared_adj), 1), Z_sd=f(np.sqrt(m.mse_resid), 2))
     # tabla de codificación (las 3 etapas en la ecuación)
     ctx["E_eqE1"] = f(m.params["Intercept"], 2)
     ctx["E_eqE2"] = f(m.params["Intercept"] + m.params["Aislante"], 2)

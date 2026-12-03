@@ -1,0 +1,149 @@
+% Capítulo II del informe: marco teórico. Plantilla: los @@...@@ los llena python/analisis_datos.py
+
+\section{Antecedentes}
+En el altiplano peruano hay estudios experimentales sobre el acondicionamiento
+térmico de viviendas. Casi todos miden la temperatura del aire y la comparan con
+la exterior, y pocos evalúan sistemas activos como el piso radiante. La
+tabla~\ref{tab:antecedentes} resume los más cercanos a este trabajo.
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\caption{Antecedentes de la investigación.}
+\label{tab:antecedentes}
+\begin{tabular}{>{\raggedright}p{3.0cm} >{\raggedright}p{3.0cm} >{\raggedright}p{3.6cm} >{\raggedright\arraybackslash}p{5.0cm}}
+\toprule
+Autor (año) & Lugar & Intervención & Resultado principal\\
+\midrule
+\multicolumn{4}{l}{\textit{Locales (región Puno)}}\\
+\citet{qquelcca2022} & Juliaca, 3833~msnm & Piso radiante solar con tubería de cobre y de PEX; agua a unos 73~°C & Interior de 16.1~°C (cobre) y 15.9~°C (PEX), unos 5~°C sobre el exterior\\
+\citet{linares2022} & Santa Rosa, unos 3800~msnm & Mejoras de la envolvente de una vivienda de adobe & Los muros explican el 77\,\% de las pérdidas de calor; las mejoras suben 1.87~°C el interior en las horas más frías\\
+\citet{wieser2021} & Orduña, Puno & Prototipo bioclimático con materiales locales y aislamiento & Mínimas interiores de unos 10~°C, unos 15~°C sobre el exterior\\
+\midrule
+\multicolumn{4}{l}{\textit{Nacionales}}\\
+\citet{ponce2021} & Imata, Arequipa, 4519~msnm & Cielo raso aislado, claraboyas, revoque e invernadero adosado & El interior pasó de 3.1 a 10~°C; con invernadero, 14.6~°C\\
+\midrule
+\multicolumn{4}{l}{\textit{Internacionales}}\\
+\citet{olesen2002} & Revisión técnica & Piso radiante & Calienta por radiación y convección; eleva más la temperatura radiante que un sistema de aire\\
+\citet{teitelbaum} & Laboratorio & Termómetros de globo & Con globos pequeños (tamaño de pelota de ping-pong), la temperatura radiante es poco confiable\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Estos antecedentes muestran dos vacíos que este estudio cubre:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item Casi todos comparan el interior con el exterior, y no separan el efecto de
+      la intervención del efecto del clima.
+\item Pocos usan la temperatura operativa, que es la que siente una persona.
+\end{enumerate}
+
+\section{Bases teóricas}
+\subsection{Confort térmico y temperatura operativa}
+El confort térmico depende de la temperatura del aire, de la temperatura de las
+superficies que rodean a la persona, de la humedad y de la velocidad del aire
+\citep{iso7730,ashrae55}. La \textbf{temperatura operativa} combina las dos
+primeras en un solo valor. Cuando el aire casi no se mueve, es el promedio
+simple:
+\[
+T_{op}=\frac{T_a+T_r}{2}
+\]
+donde $T_a$ es la temperatura del aire y $T_r$ la temperatura radiante media.
+Por eso $T_{op}$ es la variable dependiente de este estudio.
+
+\subsection{Temperatura radiante media y termómetro de globo}
+La temperatura radiante media no se mide directamente. Se calcula con la
+temperatura de un \textbf{globo negro} y la del aire, con la ecuación de la
+ISO~7726 \citep{iso7726}. Para convección natural, que es la ecuación~7 de
+\citet{evren}:
+\[
+T_r=\left[(T_g+273.15)^4+\frac{0.25\times10^{8}}{\varepsilon}\left(\frac{|T_g-T_a|}{D}\right)^{1/4}(T_g-T_a)\right]^{1/4}-273.15
+\]
+donde $D$ es el diámetro del globo y $\varepsilon$ su emisividad. La norma
+recomienda un globo de 150~mm. Con globos más pequeños, la convección pesa más y
+el resultado es menos confiable \citep{teitelbaum}.
+
+\subsection{Calefacción por piso radiante}
+En un piso radiante, el agua caliente circula por un serpentín bajo el piso. El
+piso caliente entrega calor a la habitación por radiación hacia las personas y
+las superficies, y por convección hacia el aire. Por eso eleva más la
+temperatura radiante que un sistema de aire caliente, y con un aire algo más
+frío se logra el mismo confort \citep{olesen2002}.
+
+\subsection{Aislamiento térmico}
+El aislamiento reduce el paso de calor por la envolvente de la vivienda: techo,
+muros, ventanas y piso. La OMS recomienda instalarlo en climas con temporada
+fría \citep{who2018}. Su efecto depende de por dónde se pierde el calor: en
+viviendas de adobe del altiplano, los muros concentran la mayor parte de las
+pérdidas \citep{linares2022}.
+
+\subsection{Herramientas estadísticas}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{ANOVA de un factor y prueba de Tukey.} Comparan las medias de
+      varios grupos y señalan cuáles difieren \citep{montgomery}.
+\item \textbf{Regresión lineal múltiple con variables indicadoras.} Estima el
+      efecto de cada intervención descontando otras variables, como la
+      temperatura exterior y el horario \citep{montgomery,mpv}.
+\item \textbf{Durbin--Watson y errores de Newey--West.} El primero detecta la
+      dependencia entre observaciones seguidas \citep{dw}. Los segundos corrigen
+      los errores estándar cuando esa dependencia existe \citep{nw}.
+\item \textbf{$\eta^2$ parcial y $\beta$ estandarizado.} Comparan la importancia
+      de variables con unidades distintas.
+\end{itemize}
+
+\section{Definición de términos básicos}
+\begin{description}[leftmargin=0.5cm,style=nextline,itemsep=1pt]
+\item[Bloque] Promedio de las lecturas de una zona en una sesión. Es la unidad de
+      análisis.
+\item[Etapa] Periodo de medición con una configuración fija de la vivienda: E1,
+      E2 o E3.
+\item[Helada] Descenso de la temperatura del aire por debajo de 0~°C.
+\item[Temperatura operativa ($T_{op}$)] Promedio de la temperatura del aire y la
+      radiante media. Representa la sensación térmica.
+\item[Temperatura radiante media ($T_r$)] Temperatura uniforme de un recinto
+      imaginario que intercambiaría con la persona el mismo calor por radiación
+      que el recinto real.
+\item[Variable indicadora] Variable que vale 0 o 1 y representa una
+      característica cualitativa, como tener o no piso radiante.
+\end{description}
+
+\section{Hipótesis}
+\subsection{Hipótesis general}
+El sistema de calefacción por piso radiante, con aislamiento en el techo, eleva
+de forma significativa la temperatura operativa interior de la vivienda.
+
+\subsection{Hipótesis específicas}
+\begin{enumerate}[label=HE\arabic*:,leftmargin=*,itemsep=2pt]
+\item El aislamiento térmico en el techo, sin calefacción, eleva de forma
+      significativa la temperatura operativa interior.
+      ($H_0:\beta_{\text{Aislante}}=0$; $H_1:\beta_{\text{Aislante}}\neq0$.)
+\item El piso radiante eleva de forma significativa la temperatura operativa
+      interior, a igual temperatura exterior y horario.
+      ($H_0:\beta_{\text{Piso}}=0$; $H_1:\beta_{\text{Piso}}\neq0$.)
+\item El piso radiante es el factor de mayor influencia sobre la temperatura
+      operativa interior.
+\end{enumerate}
+El objetivo OE4 es descriptivo y no lleva hipótesis.
+
+\section{Variables y operacionalización}
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\caption{Operacionalización de las variables.}
+\label{tab:operacionalizacion}
+\begin{tabular}{>{\raggedright}p{2.6cm} >{\raggedright}p{3.6cm} >{\raggedright}p{3.4cm} >{\raggedright}p{3.0cm} >{\raggedright\arraybackslash}p{1.8cm}}
+\toprule
+Variable & Definición operacional & Dimensión & Indicador & Escala\\
+\midrule
+\textbf{Independiente:} sistema de acondicionamiento térmico & Configuración de la vivienda en cada etapa & Aislamiento en el techo & Aislante (0 = E1; 1 = E2, E3) & Nominal\\
+ & & Piso radiante & Piso (0 = E1, E2; 1 = E3) & Nominal\\
+ & & Funcionamiento del sistema & $T$ del caldero, del agua de ingreso y de salida (°C) & Razón\\
+\midrule
+\textbf{Dependiente:} ambiente térmico interior & Condiciones térmicas que percibe una persona en la habitación & Sensación térmica & $T_{op}$ (°C) & Razón\\
+ & & Componentes & $T_a$ y $T_r$ (°C); humedad relativa (\%) & Razón\\
+ & & Superficie del piso & $T$ del piso A, AB y B (°C) & Razón\\
+\midrule
+\textbf{De control} & Condiciones que cambian solas y se descuentan en el modelo & Clima exterior & $T_{ext}$ (°C) & Razón\\
+ & & Momento del día & Horario: mañana, tarde, noche & Nominal\\
+\bottomrule
+\end{tabular}
+\end{table}

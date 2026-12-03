@@ -4,7 +4,7 @@ Análisis de datos · Metodología de la Investigación · UNA Puno · 3 de dici
 
 ## Resumen
 
-> **Informes:** versión completa en [`documento/main.pdf`](documento/main.pdf) (con el capítulo "Interpretación de los resultados" al final) y versión breve en [`documento/breve.pdf`](documento/breve.pdf).
+> **Trabajo de investigación del curso:** [`documento/informe.pdf`](documento/informe.pdf). **Material de apoyo:** versión completa en [`documento/main.pdf`](documento/main.pdf) (con el capítulo "Interpretación de los resultados" al final) y versión breve en [`documento/breve.pdf`](documento/breve.pdf).
 
 El ensayo no tiene dos fases (basal y activa), sino **tres etapas**: en cada una se agregó algo a la vivienda. Descontando la temperatura exterior y el horario:
 
@@ -267,6 +267,7 @@ El piso (A, AB y B), el caldero y las tuberías se midieron con otros sensores. 
 | Sensor piso B | Confirmado en campo | Piso de afuera, sin calefacción; sirve de control |
 | Fórmulas de T_r y T_op | Comprobado con los datos | ISO 7726, iguales en las 1884 filas |
 | Globo de 40 mm | Comprobado con el fabricante | Es el diámetro del globo del TM-288 |
+| **Ubicación y altitud de la vivienda** | **Por precisar** | Vivienda de la región Puno; anotar distrito, coordenadas y altitud |
 | **Ubicación del sensor piso AB** | **Deducido de los datos** | Dentro de la habitación, lejos de la tubería. Confirmarlo en campo |
 | **Caída del piso B al arrancar la bomba** | **Por explicar** | Baja unos 2 °C a las 05:25. ¿Agua fría en la tubería, una puerta abierta o interferencia eléctrica de la bomba? |
 | **Encendido y apagado del sistema** | **Deducido de los datos** | Ciclos de 25 min desde el inicio de cada sesión. Anotar las horas reales |

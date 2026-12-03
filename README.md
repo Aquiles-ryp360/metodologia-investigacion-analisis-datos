@@ -3,7 +3,9 @@
 Curso de Metodología de la Investigación (Grupo A), Ing. Mateo Alejandro Salinas Mena.
 Universidad Nacional del Altiplano — Puno, Escuela Profesional de Ingeniería Mecánica Eléctrica, IX semestre.
 
-**Documentos:** versión completa en [`documento/main.pdf`](documento/main.pdf) y versión breve, con lo esencial para presentar, en [`documento/breve.pdf`](documento/breve.pdf). Es un solucionario y guía de estudio de **regresión lineal y ANOVA**, basado en Montgomery, *Diseño y análisis de experimentos* (2.ª ed., cap. 3 y 10).
+**Trabajo de investigación (para la sustentación del curso):** [`documento/informe.pdf`](documento/informe.pdf). Sigue la estructura de un informe de investigación: problema, objetivos, hipótesis, marco teórico, metodología, resultados, discusión, conclusiones, recomendaciones, referencias APA y matriz de consistencia.
+
+**Material de apoyo:** guía de estudio completa en [`documento/main.pdf`](documento/main.pdf) (con el solucionario de Montgomery) y resumen de 4 páginas en [`documento/breve.pdf`](documento/breve.pdf). Es un solucionario y guía de estudio de **regresión lineal y ANOVA**, basado en Montgomery, *Diseño y análisis de experimentos* (2.ª ed., cap. 3 y 10).
 
 ## Contenido
 

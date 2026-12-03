@@ -1,0 +1,38 @@
+% Anexo: matriz de consistencia. Plantilla: los @@...@@ los llena python/analisis_datos.py
+\chapter{Matriz de consistencia}
+\label{ap:matriz}
+\begin{landscape}
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright}p{4.1cm} >{\raggedright}p{4.1cm} >{\raggedright}p{4.1cm} >{\raggedright}p{4.0cm} >{\raggedright\arraybackslash}p{5.0cm}}
+\toprule
+Problemas & Objetivos & Hipótesis & Variables e indicadores & Metodología\\
+\midrule
+\textbf{General:} ¿Cuál es el efecto de un sistema de calefacción por piso radiante, con aislamiento en el techo, sobre la temperatura operativa interior de una vivienda de la región Puno? &
+\textbf{General:} Determinar el efecto del sistema sobre la temperatura operativa interior. &
+\textbf{General:} El sistema eleva de forma significativa la temperatura operativa interior. &
+\textbf{VI:} sistema de acondicionamiento térmico (Aislante: 0/1; Piso: 0/1; $T$ del caldero y del agua). &
+\textbf{Tipo:} aplicada. \textbf{Enfoque:} cuantitativo. \textbf{Nivel:} explicativo.\\[4pt]
+\textbf{PE1:} ¿Cuál es el efecto del aislamiento en el techo, sin calefacción? &
+\textbf{OE1:} Estimar el efecto del aislamiento en el techo, sin calefacción. &
+\textbf{HE1:} El aislamiento en el techo eleva de forma significativa $T_{op}$. &
+\textbf{VD:} ambiente térmico interior ($T_{op}$; $T_a$; $T_r$; humedad relativa; $T$ del piso). &
+\textbf{Diseño:} cuasiexperimental de series de tiempo con intervenciones sucesivas (E1 $\to$ E2 $\to$ E3).\\[4pt]
+\textbf{PE2:} ¿Cuál es el efecto del piso radiante, a igual temperatura exterior y horario? &
+\textbf{OE2:} Estimar el efecto del piso radiante, descontando la temperatura exterior y el horario. &
+\textbf{HE2:} El piso radiante eleva de forma significativa $T_{op}$. &
+\textbf{De control:} temperatura exterior ($T_{ext}$, °C); horario (mañana, tarde, noche). &
+\textbf{Muestra:} 1800 lecturas en 216 bloques; muestreo no probabilístico.\\[4pt]
+\textbf{PE3:} ¿Qué factor influye más sobre $T_{op}$? &
+\textbf{OE3:} Identificar el factor de mayor influencia. &
+\textbf{HE3:} El piso radiante es el factor de mayor influencia. &
+ &
+\textbf{Instrumento:} medidor TM-288 y sensores de temperatura; fichas en Excel.\\[4pt]
+\textbf{PE4:} ¿En qué medida se alcanza la temperatura mínima de 18~°C? &
+\textbf{OE4:} Evaluar en qué proporción del tiempo se alcanza 18~°C. &
+(Descriptivo, sin hipótesis.) &
+ &
+\textbf{Análisis:} ANOVA, Tukey, regresión lineal múltiple con indicadoras, Newey--West; $\alpha=0.05$.\\
+\bottomrule
+\end{tabular}
+\end{landscape}

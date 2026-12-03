@@ -1,0 +1,49 @@
+% Sección 'Ojo' (compartida por main.pdf y el informe). Plantilla: los @@...@@ los llena python/analisis_datos.py
+\section{Ojo: lo confirmado y lo que falta aclarar}
+\label{sec:ojo}
+Antes de la sustentación conviene tener claro qué está confirmado por el equipo
+de campo, qué se comprobó con los datos y qué es un supuesto o una deducción que
+todavía hay que verificar.
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\caption{Estado de cada punto del ensayo.}
+\label{tab:ojo}
+\begin{tabular}{>{\raggedright}p{4.3cm} >{\raggedright}p{2.5cm} >{\raggedright\arraybackslash}p{7.2cm}}
+\toprule
+Punto & Estado & Detalle\\
+\midrule
+\multicolumn{3}{l}{\textit{Confirmado o comprobado}}\\
+Tres etapas (E1, E2, E3) & Confirmado en campo & E1 sin aislante ni piso; E2 con aislante; E3 con aislante y piso\\
+Aislante en el techo & Confirmado en campo & Muros, ventanas y piso sin aislar\\
+Sensor piso A & Confirmado en campo & Sobre el piso radiante, dentro de la habitación\\
+Sensor piso B & Confirmado en campo & Piso de afuera, sin calefacción; sirve de control\\
+Fórmulas de $T_r$ y $T_{op}$ & Comprobado con los datos & ISO~7726, iguales en las @@nLectOrig@@ filas\\
+Globo de 40~mm & Comprobado (fabricante) & Diámetro del globo del TM-288\\
+\midrule
+\multicolumn{3}{l}{\textit{Ojo: por aclarar}}\\
+Ubicación y altitud de la vivienda & Por precisar & Vivienda de la región Puno; anotar distrito, coordenadas y altitud\\
+Ubicación del sensor piso AB & Deducido de los datos & Parece estar dentro de la habitación, lejos de la tubería (sec.~\ref{sec:sensores}). Confirmarlo en campo\\
+Caída del piso B al arrancar la bomba & Por explicar & Baja unos 2~°C a las 05:25. ¿Agua fría en la tubería, puerta abierta o interferencia eléctrica de la bomba?\\
+Encendido y apagado del sistema & Deducido de los datos & Ciclos de 25~min desde el inicio de cada sesión; faltan los datos del caldero al final. Anotar las horas reales\\
+Instrumento del piso, caldero y tuberías & Por identificar & El TM-288 no mide superficies ni agua. Indicar marca, modelo y tipo de sensor\\
+¿Uno o dos TM-288? & Por aclarar & Hay datos interiores y exteriores a la misma hora, así que tuvo que haber dos equipos (u otro instrumento afuera)\\
+Emisividad del globo ($\varepsilon=0.95$) & Supuesto & No figura en el manual; es el valor típico de un globo negro mate\\
+Tamaño del globo (40~mm) & Limitación del equipo & La ISO~7726 recomienda 150~mm; con 40~mm la $T_r$ es menos confiable \citep{teitelbaum}. Usarla para comparar etapas\\
+Velocidad del aire & No medida & Se supone aire quieto (menos de unos @@iVlim@@~m/s). Si fuera 0.2~m/s, $T_r$ subiría de @@iTrNat@@ a @@iTr20@@~°C\\
+Lecturas fuera de rango & Limitación del equipo & El @@iExtNeg@@\,\% del aire exterior está bajo 0~°C, fuera del rango del TM-288 (0--50~°C)\\
+Equipo exterior & Por aclarar & El globo exterior marca solo @@iGexTar@@~°C más que el aire en la tarde: ¿estaba a la sombra?\\
+Pico de la tubería en E2 & Por revisar & @@spikeVal@@~°C el @@spikeFecha@@ a las @@spikeHora@@, con el sistema apagado\\
+Piso A del @@pisoRaroFecha@@ & Por revisar & Promedió @@pisoRaroVal@@~°C, frente a @@pisoOtrosMin@@--@@pisoOtrosMax@@~°C en los demás días\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{cuidado}[Ojo en la sustentación]
+Al hablar de un punto ``deducido'' o ``supuesto'', hay que decirlo así, sin
+presentarlo como un hecho medido. Ninguno de estos puntos cambia el resultado
+principal (+@@E_bP@@~°C por el piso radiante), porque afectan a todas las etapas
+por igual o solo a variables secundarias.
+\end{cuidado}
+

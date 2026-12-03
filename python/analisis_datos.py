@@ -780,6 +780,22 @@ def conciliacion(b, ctx):
     ctx["concMin"] = f(min(vals), 1); ctx["concMax"] = f(max(vals), 1)
 
 
+def informe_claves(d, b, ctx):
+    """Números que usa el informe de investigación (capítulos I, III y V)."""
+    cel = b.groupby(["Etapa", "Horario"], observed=True)[["T_op_int", "T_aire_ext"]].mean()
+    for e in ETAPAS:
+        for h, k in [("Mañana", "Man"), ("Tarde", "Tar"), ("Noche", "Noc")]:
+            ctx[f"W_{e}{k}"] = f(cel.loc[(e, h), "T_op_int"], 1)
+            ctx[f"W_{e}{k}ext"] = f(cel.loc[(e, h), "T_aire_ext"], 1)
+    ctx["W_extMin"] = f(d.T_aire_ext.min(), 1)
+    ctx["W_nDias"] = int(d.Fecha.nunique())
+    ctx["W_nLect"] = len(d)
+    ctx["W_nSes"] = int(d.groupby(["Fecha", "Horario"]).ngroups)
+    mr = smf.ols("T_op_int ~ Aislante + Piso + T_aire_ext + C(Horario)", b).fit()
+    ctx["W_R2apct"] = f(100*mr.rsquared_adj, 1)
+    ctx["W_E3mean"] = f(b[b.Etapa == "E3"].T_op_int.mean(), 1)
+
+
 def main():
     d = lecturas(); b = bloques(d)
     ctx = {}
@@ -789,8 +805,11 @@ def main():
     regresion_cap(d, b, ctx)
     anova_cap(d, b, ctx)
     conciliacion(b, ctx)
+    informe_claves(d, b, ctx)
     for nombre in ["recoleccion.tex", "comportamiento.tex", "etapas.tex", "regresion.tex", "anova.tex",
-                   "conclusiones.tex", "interpretacion.tex", "anexo_software.tex", "breve_cuerpo.tex"]:
+                   "conclusiones.tex", "interpretacion.tex", "anexo_software.tex", "breve_cuerpo.tex",
+                   "ojo.tex", "inf_resumen.tex", "inf_cap1.tex", "inf_cap2.tex", "inf_cap3.tex", "inf_cap4.tex",
+                   "inf_cap4h.tex", "inf_cap5.tex", "inf_conclusiones.tex", "inf_matriz.tex"]:
         render(nombre, ctx)
     return ctx
 

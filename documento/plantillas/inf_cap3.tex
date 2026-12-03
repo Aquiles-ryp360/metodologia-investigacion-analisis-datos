@@ -1,0 +1,94 @@
+% Capítulo III del informe: metodología. Plantilla: los @@...@@ los llena python/analisis_datos.py
+
+\section{Tipo, enfoque, nivel y diseño de la investigación}
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\caption{Caracterización metodológica \citep{sampieri}.}
+\begin{tabular}{>{\raggedright}p{3.2cm} >{\raggedright}p{3.4cm} >{\raggedright\arraybackslash}p{7.6cm}}
+\toprule
+Aspecto & Clasificación & Por qué\\
+\midrule
+Tipo & Aplicada & Busca resolver un problema concreto: el frío dentro de una vivienda altoandina.\\
+Enfoque & Cuantitativo & Mide temperaturas y prueba hipótesis con estadística.\\
+Nivel & Explicativo & Busca la causa de los cambios de temperatura: el aislamiento y el piso radiante.\\
+Método & Hipotético-deductivo & Plantea hipótesis a partir de la teoría y las contrasta con los datos.\\
+Diseño & Cuasiexperimental de series de tiempo, con intervenciones sucesivas en una sola unidad (A--B--C) & Las intervenciones se introdujeron una tras otra (E1 $\to$ E2 $\to$ E3), sin asignación al azar ni grupo de control simultáneo.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El diseño se puede esquematizar así:
+\[
+\underbrace{O_1\,O_2\cdots O_k}_{\text{E1: sin aislante ni piso}}\quad
+X_1\quad
+\underbrace{O_{k+1}\cdots O_m}_{\text{E2: aislante}}\quad
+X_2\quad
+\underbrace{O_{m+1}\cdots O_n}_{\text{E3: aislante + piso radiante}}
+\]
+donde $O$ son las mediciones repetidas y $X_1$, $X_2$ son las intervenciones
+(colocar el aislante y encender el piso radiante). Como no hay grupo de control
+simultáneo, el efecto del clima se controla con la temperatura exterior en la
+regresión. El piso B, que está afuera y sin calefacción, sirve como control
+físico.
+
+\section{Población y muestra}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Unidad de estudio:} una habitación de una vivienda de la región
+      Puno.
+\item \textbf{Población:} todas las condiciones térmicas de la habitación durante
+      el periodo de estudio.
+\item \textbf{Muestra:} @@W_nLect@@ lecturas tomadas cada 5~min en @@W_nSes@@
+      sesiones de @@W_nDias@@ días. Para el análisis se agruparon en
+      \textbf{@@nBloq@@ bloques}: @@blE1@@ de E1, @@blE2@@ de E2 y @@blE3@@ de
+      E3.
+\item \textbf{Muestreo:} no probabilístico, por conveniencia. Las fechas y las
+      sesiones se fijaron según la disponibilidad del equipo de campo.
+\end{itemize}
+
+\section{Técnicas e instrumentos de recolección}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Técnica:} observación sistemática por medición directa.
+\item \textbf{Instrumento principal:} medidor de estrés térmico Tenmars TM-288
+      \citep{tenmars}, que mide la temperatura del aire, la del globo negro y la
+      humedad relativa.
+\item \textbf{Otros sensores:} temperatura del piso, del caldero y de las
+      tuberías. Falta identificarlos (anexo~\ref{ap:ojo}).
+\item \textbf{Registro:} fichas digitales en Excel, una por etapa.
+\end{itemize}
+La sección~\ref{sec:instrumento} detalla el instrumento, sus rangos y cómo se
+calcula la radiación.
+
+\section{Procesamiento y análisis de datos}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Depuración:} unir los tres archivos; recortar E3 a la ventana
+      horaria común; verificar las fórmulas de $T_r$ y $T_{op}$.
+\item \textbf{Bloques:} promediar cada zona en cada sesión, para reducir la
+      dependencia entre lecturas seguidas.
+\item \textbf{Análisis descriptivo:} tablas y gráficos por etapa, horario y
+      minuto de la sesión.
+\item \textbf{ANOVA de un factor (etapa) y prueba de Tukey.}
+\item \textbf{Regresión lineal múltiple} (modelo principal):
+\[
+T_{op}=\beta_0+\beta_1\,\text{Aislante}+\beta_2\,\text{Piso}+\beta_3\,T_{ext}+\beta_4\,\text{Tarde}+\beta_5\,\text{Noche}+\varepsilon
+\]
+      Así, $\beta_1$ mide E2 $-$ E1 (efecto del aislante) y $\beta_2$ mide E3 $-$
+      E2 (efecto del piso radiante).
+\item \textbf{Verificación de supuestos:}
+      \begin{itemize}[itemsep=1pt]
+      \item normalidad (Shapiro--Wilk);
+      \item varianza constante (Breusch--Pagan);
+      \item multicolinealidad (VIF);
+      \item puntos influyentes (distancia de Cook);
+      \item independencia (Durbin--Watson).
+      \end{itemize}
+      Si algún supuesto falla, se reportan también los errores de Newey--West.
+\item \textbf{Nivel de significancia:} $\alpha=0.05$.
+\end{enumerate}
+El análisis se hizo en Python con \texttt{pandas} y \texttt{statsmodels}
+\citep{sm}. El código está en el anexo~\ref{ap:codigo}.
+
+\section{Aspectos éticos}
+La medición solo registró variables físicas del ambiente y no recogió datos
+personales de los ocupantes de la vivienda. Los datos se presentan completos, sin omitir
+lecturas atípicas. Las lecturas raras se señalan y se discuten.

@@ -1,0 +1,73 @@
+% Resumen y abstract del informe. Plantilla: los @@...@@ los llena python/analisis_datos.py
+\chapter*{Resumen}
+\addcontentsline{toc}{chapter}{Resumen}
+\begin{sloppypar}
+\textbf{Objetivo.} Determinar el efecto de un sistema de calefacción por piso
+radiante, con aislamiento térmico en el techo, sobre la temperatura operativa
+interior de una vivienda de la región Puno.
+
+\textbf{Método.} Investigación aplicada, cuantitativa, de nivel explicativo y
+diseño cuasiexperimental de series de tiempo con intervenciones sucesivas en una
+sola vivienda. Se midió en tres etapas:
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=2pt]
+\item E1: sin aislante ni calefacción, 7 días;
+\item E2: con aislante en el techo, 3 días;
+\item E3: con aislante y piso radiante, 14 días.
+\end{itemize}
+Hubo tres sesiones diarias de 2~h, con una lectura cada 5~min (1800
+lecturas). Las lecturas se agruparon en 216 bloques (zona $\times$ sesión)
+para evitar la dependencia entre lecturas seguidas. Se aplicaron ANOVA con
+prueba de Tukey y una regresión lineal múltiple con variables indicadoras, que
+controla la temperatura exterior y el horario ($\alpha=0.05$).
+
+\textbf{Resultados.} A igual temperatura exterior y horario, el piso radiante
+elevó la temperatura operativa en 3.30~°C (IC~95\,\%: [2.79;\ 3.81]; $P<0.0001$).
+Fue el factor de mayor influencia ($\eta^2$ parcial $=0.44$). Con el
+aislante en el techo y sin calefacción, no se detectó un efecto (\ensuremath{-}0.07~°C,
+$P=0.8120$). El modelo explica el 86.3\,\% de la variación ($R^2$ ajustado).
+Con el sistema, el 24.0\,\% de las lecturas alcanzó 18~°C, frente al
+1.7\,\% sin él.
+
+\textbf{Conclusión.} El piso radiante mejora de forma significativa el ambiente
+térmico de la vivienda. Sin embargo, operado solo durante las sesiones, no
+alcanza la temperatura mínima recomendada en la madrugada.
+\end{sloppypar}
+
+\noindent\textbf{Palabras clave:} piso radiante, temperatura operativa, confort
+térmico, vivienda altoandina, regresión lineal, ANOVA.
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\begin{sloppypar}
+\textbf{Objective.} To determine the effect of a radiant floor heating system,
+with roof insulation, on the indoor operative temperature of a dwelling in the
+Puno region (Peru).
+
+\textbf{Method.} Applied, quantitative, explanatory research with a
+quasi-experimental time-series design and successive interventions in a single
+dwelling. Three stages were measured:
+\begin{itemize}[leftmargin=*,itemsep=0pt,topsep=2pt]
+\item E1: no insulation and no heating, 7 days;
+\item E2: roof insulation, 3 days;
+\item E3: insulation and radiant floor, 14 days.
+\end{itemize}
+There were three 2-hour sessions per day, with one reading every 5~min
+(1800 readings). The readings were averaged into 216 blocks (zone
+$\times$ session) to avoid serial dependence. One-way ANOVA with Tukey's test
+and a multiple linear regression with indicator variables, controlling for
+outdoor temperature and time of day, were applied ($\alpha=0.05$).
+
+\textbf{Results.} At equal outdoor temperature and time of day, the radiant floor
+raised the operative temperature by 3.30~°C (95\,\% CI: [2.79;\ 3.81];
+$P<0.0001$). It was the most influential factor (partial $\eta^2=0.44$).
+No effect of the roof insulation alone was detected (\ensuremath{-}0.07~°C,
+$P=0.8120$). With the system, 24.0\,\% of the readings reached 18~°C,
+compared with 1.7\,\% without it.
+
+\textbf{Conclusion.} The radiant floor significantly improves the indoor thermal
+environment. Operated only during the measurement sessions, however, it does
+not reach the recommended minimum temperature at dawn.
+\end{sloppypar}
+
+\noindent\textbf{Keywords:} radiant floor heating, operative temperature, thermal
+comfort, high-Andean housing, linear regression, ANOVA.

@@ -1,0 +1,54 @@
+% =====================================================================
+\chapter{Procedimiento para el examen}
+\label{cap:receta}
+% =====================================================================
+\begin{enumerate}[leftmargin=*,label=\textbf{Paso \arabic*.},itemsep=6pt]
+\item \textbf{Identificar las variables.} ¿Cuál es la respuesta $y$? ¿Los
+      factores son cuantitativos o cualitativos? Elegir el método con la
+      Tabla~\ref{tab:decision}.
+\item \textbf{Graficar.} Diagrama de dispersión de $y$ contra cada $x$, con
+      colores por grupo si hay factores cualitativos. Se ve si la relación es
+      lineal y si hay grupos o puntos raros.
+\item \textbf{Plantear el modelo y armar las matrices.} Columna de unos en
+      $\mathbf X$, una columna por regresor (y por indicadora o término
+      cuadrático si corresponde). Calcular $\mathbf X'\mathbf X$ y
+      $\mathbf X'\mathbf y$.
+\item \textbf{Estimar.} Con $k=1$: $S_{xx}$, $S_{xy}$, $\hat\beta_1=S_{xy}/S_{xx}$
+      y $\hat\beta_0=\bar y-\hat\beta_1\bar x$. Con $k\ge2$:
+      $\hat{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y$.
+      Escribir la ecuación ajustada.
+\item \textbf{Tabla ANOVA.} $SS_T$, $SS_R$, $SS_E$, $MS_E=\hat\sigma^2$, $F_0$.
+      Comparar con $F_{\alpha,k,n-p}$. Calcular $R^2$ y $R^2_{aj}$.
+\item \textbf{Pruebas $t$ e intervalos.} $se(\hat\beta_j)=\sqrt{MS_E\,C_{jj}}$,
+      $t_0=\hat\beta_j/se$, IC $\hat\beta_j\pm t_{\alpha/2,n-p}se$. Para grupos
+      de términos, suma de cuadrados extra.
+\item \textbf{Residuos.} Gráfica normal, $e_i$ contra $\hat y_i$, $e_i$ contra
+      cada $x$ y contra el orden. Revisar $h_{ii}$, $D_i$ y, si hay réplicas,
+      la falta de ajuste.
+\item \textbf{Concluir en el lenguaje del problema.} No basta con ``se rechaza
+      $H_0$'': hay que decir cuánto cambia $y$, en qué unidades y con qué
+      intervalo de confianza.
+\end{enumerate}
+
+\begin{cuidado}[Errores frecuentes]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Olvidar la columna de unos en $\mathbf X$.
+\item Usar $n-1$ en vez de $n-p$ en $MS_E$.
+\item Concluir que una variable ``no influye'' porque su $t$ no es
+      significativa en un modelo con regresores correlacionados
+      (problema~10-6): la prueba es parcial.
+\item Comparar modelos con $R^2$ en vez de $R^2_{aj}$ o $PRESS$.
+\item Tratar lecturas seguidas en el tiempo como independientes.
+\item Extrapolar fuera del rango de los datos.
+\end{itemize}
+\end{cuidado}
+
+\begin{idea}[Fórmulas mínimas para memorizar]
+\[
+\hat{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y,\quad
+SS_E=\mathbf y'\mathbf y-\hat{\boldsymbol\beta}'\mathbf X'\mathbf y,\quad
+SS_T=\mathbf y'\mathbf y-\tfrac{(\sum y)^2}{n},\quad
+F_0=\tfrac{SS_R/k}{SS_E/(n-p)},\quad
+t_0=\tfrac{\hat\beta_j}{\sqrt{MS_E\,C_{jj}}}
+\]
+\end{idea}

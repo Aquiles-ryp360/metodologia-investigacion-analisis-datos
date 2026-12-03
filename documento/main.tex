@@ -1,0 +1,157 @@
+% =====================================================================
+% Análisis de datos: regresión lineal y ANOVA
+% Metodología de la Investigación — UNA Puno
+% Compilar con:  cd documento && latexmk -pdf main.tex
+% Antes, regenerar números y figuras con:  python3 python/generar_todo.py
+% =====================================================================
+\documentclass[11pt,a4paper,openany]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage[margin=2.4cm,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{graphicx,float,booktabs,array,multirow}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+% --- Español sin babel (no está instalado babel-spanish)
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\contentsname}{Contenido}
+\renewcommand{\bibname}{Referencias}
+\renewcommand{\chaptername}{Capítulo}
+\renewcommand{\appendixname}{Apéndice}
+\renewcommand{\listfigurename}{Figuras}
+
+% --- Colores y estilo
+\definecolor{unap}{HTML}{1F4E79}
+\definecolor{acento}{HTML}{B03A2E}
+\definecolor{verde}{HTML}{2E8B57}
+\definecolor{naranja}{HTML}{D9822B}
+\captionsetup{font=small,labelfont={bf,color=unap}}
+\titleformat{\chapter}[display]{\normalfont\bfseries\color{unap}}{\large\MakeUppercase{\chaptertitlename}\ \thechapter}{4pt}{\LARGE}[{\color{acento}\titlerule[1pt]}]
+\titlespacing*{\chapter}{0pt}{-10pt}{18pt}
+\titleformat{\section}{\Large\bfseries\color{unap}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{unap} Análisis de datos: regresión lineal y ANOVA}
+\fancyhead[R]{\small Metodología de la Investigación}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% --- Cuadros
+\tcbset{enhanced,breakable,sharp corners,boxrule=0pt,left=8pt,right=8pt,top=4pt,bottom=4pt,
+  fonttitle=\bfseries,coltitle=black,attach title to upper,after title={.\ }}
+\newtcolorbox{idea}[1][Idea clave]{colback=unap!6,borderline west={3pt}{0pt}{unap},title={#1}}
+\newtcolorbox{resultado}{colback=verde!7,borderline west={3pt}{0pt}{verde},title={Resultado}}
+\newtcolorbox{cuidado}[1][Cuidado]{colback=naranja!9,borderline west={3pt}{0pt}{naranja},title={#1}}
+\newtcolorbox{nota}[1][Nota]{colback=black!4,borderline west={3pt}{0pt}{black!45},title={#1}}
+\newtcolorbox{enunciado}{colback=black!3,boxrule=0.4pt,colframe=black!25,title={Enunciado}}
+\newcommand{\paso}[1]{\par\smallskip\noindent{\color{unap}\textbf{#1}}\par\nobreak\smallskip}
+
+\lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{black!3},frame=leftline,
+  rulecolor=\color{unap},framerule=2pt,breaklines=true,columns=flexible,keepspaces=true,
+  keywordstyle=\color{unap}\bfseries,commentstyle=\color{gray}\itshape,showstringspaces=false,
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1
+           {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1
+           {°}{{$^\circ$}}1 {×}{{$\times$}}1 {β}{{$\beta$}}1 {≈}{{$\approx$}}1}
+
+\graphicspath{{./}}
+
+\begin{document}
+
+% ======================= CARÁTULA =======================
+\begin{titlepage}
+\centering
+{\large\bfseries UNIVERSIDAD NACIONAL DEL ALTIPLANO -- PUNO\par}
+\vspace{3pt}
+{FACULTAD DE INGENIERÍA MECÁNICA ELÉCTRICA, ELECTRÓNICA Y SISTEMAS\par}
+\vspace{3pt}
+{\bfseries ESCUELA PROFESIONAL DE INGENIERÍA MECÁNICA ELÉCTRICA\par}
+\vspace{1.2cm}
+\IfFileExists{figuras/logo.png}{\includegraphics[height=4.6cm]{figuras/logo.png}}%
+{\fcolorbox{black!30}{white}{\parbox[c][4.2cm][c]{4.2cm}{\centering\color{black!40}\small LOGO UNA\\(figuras/logo.png)}}}
+\par\vspace{1.2cm}
+{\color{acento}\rule{\linewidth}{1.2pt}}\par\vspace{8pt}
+{\Huge\bfseries\color{unap} Análisis de datos:\\[4pt] regresión lineal y ANOVA\par}
+\vspace{8pt}
+{\large Solucionario y guía de estudio, con aplicación a los datos de campo\\
+de un sistema de calefacción por piso radiante\par}
+\vspace{6pt}
+{\color{acento}\rule{\linewidth}{1.2pt}}\par
+\vspace{1.3cm}
+\begin{tabular}{>{\bfseries}r l}
+Curso: & Metodología de la Investigación -- Grupo A\\
+Docente: & Ing.\ Mateo Alejandro Salinas Mena\\
+Estudiantes: & Ramos Yapo, Aquiles Taylor \quad (227368)\\
+ & Mamani Galindo, Renzo Gabriel \quad (228447)\\
+Semestre: & IX\\
+Libro base: & Montgomery, D.\,C. \emph{Diseño y análisis de experimentos}, 2.ª ed.\\
+\end{tabular}
+\vfill
+{\large Puno -- Perú\\ Diciembre de 2026\par}
+\end{titlepage}
+
+\tableofcontents
+
+% ======================= RESUMEN =======================
+\chapter*{Resumen}
+\addcontentsline{toc}{chapter}{Resumen}
+Este documento reúne el análisis de datos del curso de Metodología de la
+Investigación con un solo hilo: \textbf{la regresión lineal por mínimos
+cuadrados} del capítulo~10 de Montgomery y su relación con el
+\textbf{análisis de varianza}.
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Capítulo~\ref{cap:metodo}}: cómo elegir el método (la pregunta del
+      docente) y cómo justificarlo.
+\item \textbf{Capítulo~\ref{cap:teoria}}: la teoría del capítulo~10 en notación
+      matricial, con los números de ecuación del libro.
+\item \textbf{Capítulo~\ref{cap:caso}}: aplicación a los datos de campo del piso
+      radiante (1884 lecturas en 24 días). Con regresión múltiple y una
+      variable indicadora se estima que, a igual temperatura exterior, el
+      sistema eleva la temperatura operativa interior en unos \textbf{3.1~°C}.
+\item \textbf{Capítulo~\ref{cap:solucionario}}: solucionario del Ejemplo~10-1 y
+      de los problemas 10-1 a 10-9 y 10-12 a 10-14.
+\item \textbf{Capítulo~\ref{cap:anova}}: el Ejemplo~3-1 (ANOVA de un factor) y su
+      modelo de regresión polinomial.
+\item \textbf{Capítulo~\ref{cap:receta}}: procedimiento paso a paso para el examen.
+\end{itemize}
+
+Todos los cálculos se hicieron con Python, y cada número del documento lo
+escribe un programa, así que se puede reproducir y verificar
+(Apéndice~\ref{ap:repo}).
+
+% ======================= CAPÍTULOS =======================
+\input{capitulos/metodo}
+\input{capitulos/teoria}
+\input{generado/caso_piso_radiante}
+\input{generado/solucionario_cap10}
+\input{generado/anova_cap3}
+\input{capitulos/receta}
+
+\appendix
+\input{capitulos/apendice}
+
+\begin{thebibliography}{9}
+\addcontentsline{toc}{chapter}{Referencias}
+\bibitem{montgomery} Montgomery, D.\,C. (2004). \emph{Diseño y análisis de experimentos} (2.ª ed.). Limusa Wiley.
+\bibitem{mpv} Montgomery, D.\,C., Peck, E.\,A. y Vining, G.\,G. (2012). \emph{Introduction to Linear Regression Analysis} (5.ª ed.). Wiley.
+\bibitem{dw} Durbin, J. y Watson, G.\,S. (1951). Testing for serial correlation in least squares regression~II. \emph{Biometrika}, 38(1/2), 159--178.
+\bibitem{nw} Newey, W.\,K. y West, K.\,D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. \emph{Econometrica}, 55(3), 703--708.
+\bibitem{sm} Seabold, S. y Perktold, J. (2010). statsmodels: Econometric and statistical modeling with Python. \emph{Proceedings of the 9th Python in Science Conference}, 92--96.
+\end{thebibliography}
+
+\end{document}

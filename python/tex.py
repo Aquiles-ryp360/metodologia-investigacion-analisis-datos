@@ -22,9 +22,9 @@ def f(x, d=4):
     x = float(x)
     if x != 0 and (abs(x) < 10**(-d) or abs(x) >= 1e7):
         m, e = f"{x:.{max(d-1, 2)}e}".split("e")
-        return rf"{m}\times10^{{{int(e)}}}"
+        return rf"\ensuremath{{{m}\times10^{{{int(e)}}}}}"
     s = f"{x:,.{d}f}".replace(",", r"\,")
-    return s.replace("-", "-")
+    return s.replace("-", r"\ensuremath{-}")
 
 
 def p(x):
@@ -74,7 +74,7 @@ def tabla_residuos(R, d=3, max_filas=None):
     y = np.asarray(R.y, float)
     idx = range(n) if max_filas is None else range(min(n, max_filas))
     filas = [rf"{i+1} & {f(y[i], 2)} & {f(R['yhat'][i], d)} & "
-             rf"{f(R['e'][i], d)} & {f(R['h'][i], 3)} & {f(R['rstud'][i], 3)} & {f(R['D'][i], 3)} & {f(R['tR'][i], 3)}\\"
+             rf"{f(R['e'][i], d)} & {f(R['h'][i], 3)} & {f(R['rstud'][i], 3)} & {R['D'][i]:.4f} & {f(R['tR'][i], 3)}\\"
              for i in idx]
     return (r"""\begin{tabular}{rrrrrrrr}
 \toprule
@@ -92,5 +92,7 @@ def render(nombre, ctx):
             raise KeyError(f"{nombre}: falta @@{clave}@@")
         return str(ctx[clave])
     salida = re.sub(r"@@([A-Za-z0-9_]+)@@", sub, texto)
+    # "P=<0.0001" -> "P<0.0001"
+    salida = re.sub(r"=\s*<0\.0001", "<0.0001", salida)
     (GEN / nombre).write_text(salida, encoding="utf-8")
     return salida

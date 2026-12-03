@@ -1,0 +1,68 @@
+% =====================================================================
+\chapter{¿Qué método de análisis usar?}
+\label{cap:metodo}
+% =====================================================================
+En clase, con los datos de campo, el docente preguntó \emph{qué método se
+usaría} para analizarlos. La respuesta se decide con dos preguntas sobre los
+datos: \textbf{qué tipo de variables} hay y \textbf{qué se quiere saber}.
+
+\section{Tipos de variables}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Respuesta} $y$: lo que se mide y se quiere explicar (en el caso,
+      la temperatura operativa interior). Para regresión y ANOVA debe ser
+      \emph{cuantitativa continua}.
+\item \textbf{Factores o regresores} $x$: lo que puede influir en $y$.
+      \begin{itemize}
+      \item \emph{Cuantitativos}: se miden en una escala (temperatura exterior,
+            temperatura del piso, \% de algodón).
+      \item \emph{Cualitativos}: son categorías (fase basal o activa, zona P1--P3,
+            horario).
+      \end{itemize}
+\end{itemize}
+
+\section{Tabla de decisión}
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\raggedright}p{4.2cm} >{\raggedright}p{4.2cm} >{\raggedright\arraybackslash}p{5.6cm}}
+\toprule
+Factores & Pregunta & Método (Montgomery)\\
+\midrule
+Uno, cualitativo & ¿Las medias de los grupos son iguales? & ANOVA de un factor y comparaciones múltiples (cap.~3)\\
+Dos o más, cualitativos & ¿Influye cada factor? ¿Hay interacción? & ANOVA factorial (cap.~5)\\
+Uno, cuantitativo & ¿Cómo cambia $y$ con $x$? ¿Cuánto? & \textbf{Regresión lineal simple} (cap.~10)\\
+Varios, cuantitativos & ¿Cuánto aporta cada uno, con los demás fijos? & \textbf{Regresión lineal múltiple} (cap.~10)\\
+Cuantitativos y cualitativos & Efecto de un tratamiento \emph{descontando} otra variable & \textbf{Regresión con variables indicadoras} (análisis de covarianza)\\
+Cuantitativos, con curvatura & ¿Dónde está el óptimo? & Regresión de 2.º orden y superficie de respuesta (cap.~11)\\
+\bottomrule
+\end{tabular}
+\caption{Cómo elegir el método.}
+\label{tab:decision}
+\end{table}
+
+\section{Respuesta para los datos del piso radiante}
+\begin{idea}[Respuesta corta para el examen]
+Se usa \textbf{regresión lineal múltiple por mínimos cuadrados}, con la
+temperatura operativa interior como respuesta, la temperatura exterior como
+regresor cuantitativo y la fase (basal o activa) como variable indicadora.
+El coeficiente de la indicadora mide cuánto sube la temperatura por el sistema
+\emph{a igual clima}. El modelo se valida con el ANOVA de la regresión (prueba
+$F$), las pruebas $t$ de los coeficientes, $R^2$ y el análisis de residuos.
+Como apoyo, un ANOVA de uno o dos factores (fase, horario, zona).
+\end{idea}
+
+\textbf{¿Por qué no basta con el ANOVA?} El ANOVA compara medias de grupos.
+Diría que la fase activa es más caliente, pero no puede separar el efecto del
+sistema del efecto del clima, porque las fases se midieron en semanas
+distintas. La regresión sí lo hace: el término $\beta_1T_{ext}$ absorbe el
+efecto del clima y $\beta_2$ queda como el efecto neto del sistema.
+
+\textbf{¿Por qué es ``lineal''?} El modelo es lineal \emph{en los parámetros}
+$\beta$. Puede incluir $x^2$, $x_1x_2$ o variables indicadoras, y se sigue
+resolviendo con $\hat{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y$.
+
+\textbf{Regresión y ANOVA no compiten.} Todo ANOVA es una regresión con
+variables indicadoras (problema~10-14), y toda regresión se evalúa con una
+tabla ANOVA (Tabla~10-6). En el documento se comprueba con los dos casos: el
+piso radiante (sec.~\ref{sec:anovacaso}) y el Ejemplo~3-1 (cap.~\ref{cap:anova}).

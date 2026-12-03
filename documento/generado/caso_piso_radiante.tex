@@ -101,7 +101,7 @@ Se promedia cada zona en cada horario de cada día. A ese promedio se le llama
 \centering
 \caption{Promedios de los bloques por fase y horario (°C, salvo $HR$ en \%).}
 \label{tab:desc}
-\small
+\footnotesize\setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{llrrrrrr}
 \toprule
 Fase & Horario & $T_{ext}$ & $T_{aire,int}$ & $T_{op}$ & $HR_{int}$ & $T_{piso,A}$ & $T_{piso,B}$\\
@@ -138,18 +138,18 @@ $x=T_{ext}$, sin distinguir fases. Así se ve qué explica el clima por sí solo
 
 \paso{Sumas}
 Con los $n=216$ bloques:
-\[
-\textstyle\sum x_i=1\,331.610,\quad \sum y_i=3\,055.085,\quad
-\sum x_i^2=13\,378.419,\quad \sum x_iy_i=21\,487.290,\quad \sum y_i^2=45\,451.950
-\]
+\begin{gather*}
+\textstyle\sum x_i=1\,331.610,\qquad \sum y_i=3\,055.085,\qquad \sum x_i^2=13\,378.419,\\
+\textstyle\sum x_iy_i=21\,487.290,\qquad \sum y_i^2=45\,451.950
+\end{gather*}
 \[
 \bar x=6.1649,\qquad \bar y=14.1439
 \]
-\[
+\begin{gather*}
 S_{xx}=\sum x_i^2-\frac{(\sum x_i)^2}{n}=5\,169.2286,\qquad
-S_{xy}=\sum x_iy_i-\frac{(\sum x_i)(\sum y_i)}{n}=2\,653.1135,\qquad
+S_{xy}=\sum x_iy_i-\frac{(\sum x_i)(\sum y_i)}{n}=2\,653.1135,\\
 S_{yy}=SS_T=2\,241.0878
-\]
+\end{gather*}
 
 \paso{Mínimos cuadrados}
 \[
@@ -213,7 +213,7 @@ columna de $z$ ($n=216$ filas, $p=3$ columnas). Con los datos:
 \mathbf X'\mathbf y=\begin{bmatrix}3\,055.085\\ 21\,487.290\\ 1\,958.022\end{bmatrix}
 \]
 \[
-(\mathbf X'\mathbf X)^{-1}=\begin{bmatrix}0.017876 & -0.001145 & -0.010606\\ -0.001145 & 0.000194 & -0.000085\\ -0.010606 & -0.000085 & 0.019085\end{bmatrix}
+(\mathbf X'\mathbf X)^{-1}=\begin{bmatrix}0.017876 & \ensuremath{-}0.001145 & \ensuremath{-}0.010606\\ \ensuremath{-}0.001145 & 0.000194 & \ensuremath{-}0.000085\\ \ensuremath{-}0.010606 & \ensuremath{-}0.000085 & 0.019085\end{bmatrix}
 \]
 \[
 \hat{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y=\begin{bmatrix}9.2403\\ 0.4992\\ 3.1301\end{bmatrix}
@@ -307,7 +307,7 @@ SS_R(\beta_3\mid\beta_0,\beta_1,\beta_2)=1\,877.9755-1\,875.0665=2.9090,
 F_0=\frac{2.9090/1}{1.7128}=1.698
 \]
 Como $F_0=1.698<F_{0.05,1,216-4}=3.886$ (valor $P=0.1939$), no se
-rechaza $H_0$: $\hat\beta_3=-0.0488$ no es significativo. Las rectas pueden
+rechaza $H_0$: $\hat\beta_3=\ensuremath{-}0.0488$ no es significativo. Las rectas pueden
 considerarse paralelas y se mantiene el modelo~2.
 
 De la misma forma, el aporte de la fase cuando $T_{ext}$ ya está en el modelo
@@ -367,7 +367,7 @@ ec.~10-42).
 \end{itemize}
 
 \begin{nota}[Sensibilidad: agregar el horario]
-En promedio, los residuos de la mañana salen negativos (-0.52~°C) y los de
+En promedio, los residuos de la mañana salen negativos (\ensuremath{-}0.52~°C) y los de
 la noche positivos (0.39~°C); la tarde queda en 0.13~°C. Es la
 inercia térmica de la vivienda: en la madrugada el interior ya se enfrió más de
 lo que indica la temperatura exterior del momento, y en la noche aún conserva
@@ -526,16 +526,16 @@ Las medias son P1~=~14.72, P2~=~15.59 y P3~=~16.31~°C
 \toprule
 Par & Diferencia & IC 95\,\% & $P$ ajustado & ¿Difieren?\\
 \midrule
-P1 -- P2 & 0.875 & [-0.569;\ 2.319] & 0.3250 & No\\
+P1 -- P2 & 0.875 & [\ensuremath{-}0.569;\ 2.319] & 0.3250 & No\\
 P1 -- P3 & 1.589 & [0.145;\ 3.034] & 0.0272 & Sí\\
-P2 -- P3 & 0.714 & [-0.730;\ 2.159] & 0.4712 & No\\
+P2 -- P3 & 0.714 & [\ensuremath{-}0.730;\ 2.159] & 0.4712 & No\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 El piso también está más caliente en P3 (P1~=~13.41, P2~=~16.61 y
 P3~=~18.97~°C). Si además se controla por $T_{ext}$ (análisis de
-covarianza), la zona da $F_0=38.40$ ($P=<0.0001$).
+covarianza), la zona da $F_0=38.40$ ($P<0.0001$).
 
 % ---------------------------------------------------------------------
 \section{Conclusiones del caso}

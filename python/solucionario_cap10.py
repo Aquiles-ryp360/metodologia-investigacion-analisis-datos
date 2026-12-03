@@ -51,12 +51,15 @@ def comunes(ctx, pre, R, nombres, d=4):
 def sumas_simple(ctx, pre, x, y):
     x, y = np.asarray(x, float), np.asarray(y, float)
     n = len(x)
+    dx = 0 if np.all(x == np.round(x)) else 4
+    dy = 0 if np.all(y == np.round(y)) else 4
+    dxy = 0 if dx == dy == 0 else 4
     Sx, Sy = x.sum(), y.sum()
     Sxx = (x**2).sum() - Sx**2 / n
     Sxy = (x*y).sum() - Sx*Sy / n
     Syy = (y**2).sum() - Sy**2 / n
-    ctx.update({pre + "Sx": f(Sx, 4), pre + "Sy": f(Sy, 4), pre + "Sxx_r": f((x**2).sum(), 4),
-                pre + "Sxy_r": f((x*y).sum(), 4), pre + "Syy_r": f((y**2).sum(), 4),
+    ctx.update({pre + "Sx": f(Sx, dx), pre + "Sy": f(Sy, dy), pre + "Sxx_r": f((x**2).sum(), dx),
+                pre + "Sxy_r": f((x*y).sum(), dxy), pre + "Syy_r": f((y**2).sum(), dy),
                 pre + "xb": f(Sx/n, 4), pre + "yb": f(Sy/n, 4), pre + "Sxx": f(Sxx, 4),
                 pre + "Sxy": f(Sxy, 4), pre + "Syy": f(Syy, 4), pre + "b1h": f(Sxy/Sxx, 5),
                 pre + "b0h": f(Sy/n - Sxy/Sxx*Sx/n, 4), pre + "SSRh": f(Sxy**2/Sxx, 4)})

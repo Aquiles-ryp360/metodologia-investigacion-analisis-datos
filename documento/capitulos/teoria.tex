@@ -1,0 +1,215 @@
+% =====================================================================
+\chapter{Regresión lineal: teoría del capítulo 10}
+\label{cap:teoria}
+% =====================================================================
+Se sigue la notación y la numeración de ecuaciones de Montgomery (2004),
+capítulo~10.
+
+\section{El modelo (sec.~10-2)}
+Con $k$ regresores:
+\begin{equation}
+y=\beta_0+\beta_1x_1+\beta_2x_2+\cdots+\beta_kx_k+\varepsilon
+\tag{10-2}
+\end{equation}
+$\beta_0$ es el intercepto; $\beta_j$ es el cambio esperado en $y$ por unidad
+de $x_j$ \emph{con los demás regresores constantes}; $\varepsilon$ es el error
+aleatorio, con media~0 y varianza $\sigma^2$. Hay $p=k+1$ parámetros.
+
+Para $n$ observaciones, en forma matricial:
+\[
+\mathbf y=\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon,\qquad
+\mathbf y=\begin{bmatrix}y_1\\ \vdots\\ y_n\end{bmatrix},\quad
+\mathbf X=\begin{bmatrix}1&x_{11}&\cdots&x_{1k}\\ \vdots&\vdots&&\vdots\\ 1&x_{n1}&\cdots&x_{nk}\end{bmatrix},\quad
+\boldsymbol\beta=\begin{bmatrix}\beta_0\\ \vdots\\ \beta_k\end{bmatrix}
+\]
+
+\begin{nota}[Casos especiales que siguen siendo lineales]
+\begin{itemize}[leftmargin=*,itemsep=0pt]
+\item Interacción: $x_3=x_1x_2$ (ec.~10-3 y~10-4).
+\item Segundo orden: $x_3=x_1^2$, $x_4=x_2^2$, $x_5=x_1x_2$ (problema~10-12).
+\item Variable cualitativa: $z\in\{0,1\}$ (caso del piso radiante).
+\end{itemize}
+\end{nota}
+
+\section{Estimación por mínimos cuadrados (sec.~10-3)}
+Se eligen los $\beta$ que minimizan la suma de cuadrados de los errores
+$L=\sum\varepsilon_i^2=(\mathbf y-\mathbf X\boldsymbol\beta)'(\mathbf y-\mathbf X\boldsymbol\beta)$.
+Al derivar e igualar a cero salen las \textbf{ecuaciones normales}:
+\begin{equation}
+\mathbf X'\mathbf X\hat{\boldsymbol\beta}=\mathbf X'\mathbf y
+\tag{10-12}
+\end{equation}
+\begin{equation}
+\hat{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y
+\tag{10-13}
+\end{equation}
+Valores ajustados y residuos:
+$\hat{\mathbf y}=\mathbf X\hat{\boldsymbol\beta}$ (10-14) y
+$\mathbf e=\mathbf y-\hat{\mathbf y}$ (10-15).
+
+\paso{Caso simple ($k=1$): fórmulas a mano}
+\[
+S_{xx}=\sum x_i^2-\frac{(\sum x_i)^2}{n},\quad
+S_{xy}=\sum x_iy_i-\frac{(\sum x_i)(\sum y_i)}{n},\quad
+\hat\beta_1=\frac{S_{xy}}{S_{xx}},\quad
+\hat\beta_0=\bar y-\hat\beta_1\bar x
+\]
+Son las mismas ecuaciones normales con $p=2$.
+
+\paso{Estimación de $\sigma^2$}
+\begin{equation}
+SS_E=\mathbf y'\mathbf y-\hat{\boldsymbol\beta}'\mathbf X'\mathbf y
+\tag{10-16}
+\end{equation}
+\begin{equation}
+\hat\sigma^2=\frac{SS_E}{n-p}=MS_E
+\tag{10-17}
+\end{equation}
+
+\paso{Propiedades}
+$\hat{\boldsymbol\beta}$ es insesgado, $E(\hat{\boldsymbol\beta})=\boldsymbol\beta$, y
+\begin{equation}
+\operatorname{Cov}(\hat{\boldsymbol\beta})=\sigma^2(\mathbf X'\mathbf X)^{-1}=\sigma^2\mathbf C
+\tag{10-19}
+\end{equation}
+Así, $V(\hat\beta_j)=\sigma^2C_{jj}$, donde $C_{jj}$ es el elemento $j$ de la
+diagonal de $(\mathbf X'\mathbf X)^{-1}$. Si $\mathbf X'\mathbf X$ es diagonal
+(diseño ortogonal, problema~10-9), los coeficientes no están correlacionados.
+
+\section{Prueba de significación de la regresión (sec.~10-4.1)}
+$H_0:\beta_1=\beta_2=\cdots=\beta_k=0$ contra $H_1:\beta_j\neq0$ para al menos
+una $j$. Se descompone la variabilidad total:
+\begin{equation}
+SS_T=SS_R+SS_E
+\tag{10-21}
+\end{equation}
+\[
+SS_T=\mathbf y'\mathbf y-\frac{(\sum y_i)^2}{n}\ \text{(10-25)},\qquad
+SS_R=\hat{\boldsymbol\beta}'\mathbf X'\mathbf y-\frac{(\sum y_i)^2}{n}\ \text{(10-23)}
+\]
+\begin{equation}
+F_0=\frac{SS_R/k}{SS_E/(n-k-1)}=\frac{MS_R}{MS_E}
+\tag{10-22}
+\end{equation}
+Se rechaza $H_0$ si $F_0>F_{\alpha,k,n-k-1}$ o si el valor $P<\alpha$.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+Fuente de variación & Suma de cuadrados & g.l. & Cuadrado medio & $F_0$\\
+\midrule
+Regresión & $SS_R$ & $k$ & $MS_R$ & $MS_R/MS_E$\\
+Error o residual & $SS_E$ & $n-k-1$ & $MS_E$ & \\
+Total & $SS_T$ & $n-1$ & & \\
+\bottomrule
+\end{tabular}
+\caption{Análisis de varianza de la regresión (Tabla~10-6).}
+\end{table}
+
+\paso{Coeficientes de determinación}
+\begin{equation}
+R^2=\frac{SS_R}{SS_T}=1-\frac{SS_E}{SS_T}
+\tag{10-26}
+\end{equation}
+\begin{equation}
+R^2_{\text{ajustada}}=1-\frac{SS_E/(n-p)}{SS_T/(n-1)}=1-\left(\frac{n-1}{n-p}\right)(1-R^2)
+\tag{10-27}
+\end{equation}
+$R^2$ siempre aumenta al agregar variables. $R^2_{aj}$ puede bajar si el
+término nuevo no aporta, y por eso sirve para comparar modelos.
+
+\section{Pruebas sobre coeficientes individuales (sec.~10-4.2)}
+$H_0:\beta_j=0$ contra $H_1:\beta_j\neq0$:
+\begin{equation}
+t_0=\frac{\hat\beta_j}{\sqrt{\hat\sigma^2C_{jj}}}=\frac{\hat\beta_j}{se(\hat\beta_j)}
+\tag{10-28, 10-30}
+\end{equation}
+Se rechaza si $|t_0|>t_{\alpha/2,\,n-k-1}$. Es una prueba \textbf{parcial}:
+mide el aporte de $x_j$ \emph{dado que los demás ya están en el modelo}.
+
+\paso{Suma de cuadrados extra (ec.~10-32 a 10-36)}
+Para probar un grupo de $r$ coeficientes $\boldsymbol\beta_1$ con los demás
+$\boldsymbol\beta_2$ en el modelo:
+\[
+SS_R(\boldsymbol\beta_1\mid\boldsymbol\beta_2)=SS_R(\boldsymbol\beta)-SS_R(\boldsymbol\beta_2),
+\qquad
+F_0=\frac{SS_R(\boldsymbol\beta_1\mid\boldsymbol\beta_2)/r}{MS_E}
+\]
+Con $r=1$ se cumple $F_0=t_0^2$.
+
+\section{Intervalos de confianza y predicción (sec.~10-5 y 10-6)}
+\begin{align}
+&\hat\beta_j-t_{\alpha/2,n-p}\sqrt{\hat\sigma^2C_{jj}}\le\beta_j\le\hat\beta_j+t_{\alpha/2,n-p}\sqrt{\hat\sigma^2C_{jj}}
+\tag{10-38}\\
+&\text{Respuesta media en }\mathbf x_0:\quad
+\hat y(\mathbf x_0)\pm t_{\alpha/2,n-p}\sqrt{\hat\sigma^2\,\mathbf x_0'(\mathbf X'\mathbf X)^{-1}\mathbf x_0}
+\notag\\
+&\text{Nueva observación en }\mathbf x_0:\quad
+\hat y(\mathbf x_0)\pm t_{\alpha/2,n-p}\sqrt{\hat\sigma^2\left(1+\mathbf x_0'(\mathbf X'\mathbf X)^{-1}\mathbf x_0\right)}
+\tag{10-42}
+\end{align}
+
+\section{Diagnóstico del modelo (sec.~10-7)}
+El modelo supone errores \textbf{independientes}, con \textbf{media cero},
+\textbf{varianza constante} y \textbf{distribución normal}. Se verifica con los
+residuos:
+
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{>{\raggedright}p{3.6cm} >{\raggedright}p{5.2cm} >{\raggedright\arraybackslash}p{5.2cm}}
+\toprule
+Herramienta & Fórmula & Cómo se lee\\
+\midrule
+Residuo estandarizado & $d_i=e_i/\sqrt{MS_E}$ (10-43) & $|d_i|>3$: posible atípico\\
+Matriz sombrero & $\mathbf H=\mathbf X(\mathbf X'\mathbf X)^{-1}\mathbf X'$ (10-44) & $h_{ii}>2p/n$: punto de palanca\\
+Residuo studentizado & $r_i=e_i/\sqrt{MS_E(1-h_{ii})}$ & Como $d_i$, corrigiendo por $h_{ii}$\\
+R-student & $t_i=e_i/\sqrt{S_{(i)}^2(1-h_{ii})}$ & Sigue una $t$; prueba formal de atípicos\\
+Distancia de Cook & $D_i=\dfrac{r_i^2}{p}\dfrac{h_{ii}}{1-h_{ii}}$ & $D_i>1$: punto influyente\\
+PRESS & $\sum[e_i/(1-h_{ii})]^2$ (10-48) & $R^2_{\text{pred}}=1-PRESS/SS_T$\\
+Gráfica normal & $e_i$ contra cuantiles normales & Recta: normalidad\\
+$e_i$ contra $\hat y_i$ y $x_j$ & -- & Banda horizontal: varianza constante y forma correcta\\
+$e_i$ contra el orden & Durbin--Watson $DW$ & $DW\approx2$: independencia\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Prueba de falta de ajuste (sec.~10-8)}
+Si hay réplicas (varias $y$ con el mismo $\mathbf x$), el error se divide en
+error puro y falta de ajuste:
+\[
+SS_E=SS_{PE}+SS_{LOF},\qquad
+SS_{PE}=\sum_i\sum_j(y_{ij}-\bar y_i)^2\ (n-m\ \text{g.l.}),\qquad
+F_0=\frac{SS_{LOF}/(m-p)}{SS_{PE}/(n-m)}
+\tag{10-61}
+\]
+donde $m$ es el número de niveles distintos de $\mathbf x$. Si
+$F_0>F_{\alpha,m-p,n-m}$, el modelo no tiene la forma correcta (por ejemplo,
+falta curvatura).
+
+\section{Variables indicadoras}
+Un factor cualitativo de $c$ niveles entra con $c-1$ variables 0/1. Con un
+regresor $x$ y un factor de dos niveles:
+\[
+y=\beta_0+\beta_1x+\beta_2z+\beta_3xz+\varepsilon
+\]
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $\beta_2$: diferencia de intercepto entre los grupos (el ``efecto del tratamiento'').
+\item $\beta_3$: diferencia de pendientes. Si no es significativo, las rectas
+      son paralelas y $\beta_2$ es la diferencia en \emph{cualquier} valor de $x$.
+\end{itemize}
+Esto es el \textbf{análisis de covarianza}: un ANOVA corregido por una covariable.
+
+\section{Independencia y datos medidos en el tiempo}
+Cuando los datos son lecturas seguidas en el tiempo, los residuos pueden estar
+autocorrelacionados. El estadístico de Durbin--Watson (Durbin y Watson, 1951)
+\[
+DW=\frac{\sum_{i=2}^n(e_i-e_{i-1})^2}{\sum_{i=1}^n e_i^2}\approx2(1-\hat\rho)
+\]
+vale cerca de~2 si no hay autocorrelación y cerca de~0 si es fuerte. Con
+autocorrelación, los coeficientes siguen siendo insesgados, pero los $se$
+salen demasiado pequeños. Hay dos soluciones prácticas: (1) promediar en
+bloques para tener observaciones casi independientes, o (2) usar errores
+estándar robustos (Newey y West, 1987). En el caso del piso radiante se usan
+las dos.

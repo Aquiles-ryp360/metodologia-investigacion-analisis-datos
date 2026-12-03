@@ -101,7 +101,7 @@ Se promedia cada zona en cada horario de cada día. A ese promedio se le llama
 \centering
 \caption{Promedios de los bloques por fase y horario (°C, salvo $HR$ en \%).}
 \label{tab:desc}
-\small
+\footnotesize\setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{llrrrrrr}
 \toprule
 Fase & Horario & $T_{ext}$ & $T_{aire,int}$ & $T_{op}$ & $HR_{int}$ & $T_{piso,A}$ & $T_{piso,B}$\\
@@ -131,18 +131,18 @@ $x=T_{ext}$, sin distinguir fases. Así se ve qué explica el clima por sí solo
 
 \paso{Sumas}
 Con los $n=@@M1n@@$ bloques:
-\[
-\textstyle\sum x_i=@@M1Sx@@,\quad \sum y_i=@@M1Sy@@,\quad
-\sum x_i^2=@@M1Sxx_r@@,\quad \sum x_iy_i=@@M1Sxy_r@@,\quad \sum y_i^2=@@M1Syy_r@@
-\]
+\begin{gather*}
+\textstyle\sum x_i=@@M1Sx@@,\qquad \sum y_i=@@M1Sy@@,\qquad \sum x_i^2=@@M1Sxx_r@@,\\
+\textstyle\sum x_iy_i=@@M1Sxy_r@@,\qquad \sum y_i^2=@@M1Syy_r@@
+\end{gather*}
 \[
 \bar x=@@M1xb@@,\qquad \bar y=@@M1yb@@
 \]
-\[
+\begin{gather*}
 S_{xx}=\sum x_i^2-\frac{(\sum x_i)^2}{n}=@@M1Sxx@@,\qquad
-S_{xy}=\sum x_iy_i-\frac{(\sum x_i)(\sum y_i)}{n}=@@M1Sxy@@,\qquad
+S_{xy}=\sum x_iy_i-\frac{(\sum x_i)(\sum y_i)}{n}=@@M1Sxy@@,\\
 S_{yy}=SS_T=@@M1Syy@@
-\]
+\end{gather*}
 
 \paso{Mínimos cuadrados}
 \[

@@ -1,0 +1,464 @@
+% =====================================================================
+% PARTE III. SOLUCIONARIO DEL CAPÍTULO 10 (Montgomery, 2.ª ed.)
+% Generado por python/solucionario_cap10.py. No editar documento/generado/.
+% =====================================================================
+\chapter{Solucionario del capítulo 10: ajuste de modelos de regresión}
+\label{cap:solucionario}
+
+Los enunciados se resumen; los datos son los de las tablas del libro
+(Montgomery, 2004, pp.~397--425) y están en \texttt{datos/}. Todos los números
+salen de \texttt{python/solucionario\_cap10.py}.
+
+% ---------------------------------------------------------------------
+\section{Ejemplo 10-1: viscosidad de un polímero}
+% ---------------------------------------------------------------------
+\begin{enunciado}
+Se tienen 16 observaciones de la viscosidad $y$ de un polímero, la temperatura
+de reacción $x_1$ (°C) y la velocidad de alimentación del catalizador $x_2$
+(lb/h) (Tabla~10-2 del libro). Ajustar $y=\beta_0+\beta_1x_1+\beta_2x_2+\varepsilon$.
+\end{enunciado}
+
+\paso{Matrices}
+\[
+\mathbf X'\mathbf X=@@EXtX@@,\qquad \mathbf X'\mathbf y=@@EXty@@
+\]
+\paso{Inversa y coeficientes}
+\[
+(\mathbf X'\mathbf X)^{-1}=@@EC@@,\qquad
+\hat{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y=@@Ebvec@@
+\]
+\begin{resultado}
+$\hat y=@@Eb0@@+@@Eb1@@\,x_1+@@Eb2@@\,x_2$ (igual que el libro).
+\end{resultado}
+
+\paso{ANOVA y pruebas individuales}
+\begin{center}\small @@Eanova@@\end{center}
+\begin{center}\small @@Ecoef@@\end{center}
+$R^2=@@ER2@@$, $R^2_{aj}=@@ER2a@@$ y $\hat\sigma=@@Esigma@@$, como en la salida
+de Minitab (Tabla~10-4). Las dos variables son significativas.
+
+\paso{Suma de cuadrados extra para $x_2$}
+Con solo $x_1$: $SS_R(\beta_1\mid\beta_0)=@@ESSR1@@$. Entonces
+$SS_R(\beta_2\mid\beta_1,\beta_0)=@@ESSR@@-@@ESSR1@@=@@ESSx@@$ y
+$F_0=@@ESSx@@/@@EMSE@@=@@EFx@@>F_{0.05,1,13}=@@EFxc@@$. Es la ``Seq SS'' de
+Minitab y coincide con $t_0^2=@@Et2@@^2$.
+
+\paso{Predicción en $x_1=95$~°C, $x_2=10$~lb/h}
+$\mathbf x_0'(\mathbf X'\mathbf X)^{-1}\mathbf x_0=@@Ev0@@$,
+$\hat y(\mathbf x_0)=@@Ey0@@$. IC~95\,\% de la media: @@Emed@@; intervalo
+de predicción: @@Epred@@.
+
+\paso{Diagnóstico (Tabla~10-3)}
+\begin{center}\scriptsize @@Eres@@\end{center}
+La observación @@EimaxD@@ tiene la mayor distancia de Cook ($D=@@EmaxD@@$), pero
+ningún $D_i$ se acerca a~1, ni ningún $h_{ii}$ pasa de $2p/n=@@Ehlim@@$. No hay
+puntos influyentes.
+
+% ---------------------------------------------------------------------
+\section{Problema 10-1: resistencia del papel}
+% ---------------------------------------------------------------------
+\begin{enunciado}
+La resistencia a la tensión $y$ de un papel se relaciona con el porcentaje de
+madera dura $x$ en la pulpa. Se tienen 10 muestras de una planta piloto:
+\begin{center}\small
+\begin{tabular}{l*{10}{c}}
+\toprule
+$y$ & 160 & 171 & 175 & 182 & 184 & 181 & 188 & 193 & 195 & 200\\
+$x$ & 10 & 15 & 15 & 20 & 20 & 20 & 25 & 25 & 28 & 30\\
+\bottomrule
+\end{tabular}
+\end{center}
+a) Ajustar un modelo lineal. b) Probar la significación de la regresión.
+c) IC de 95\,\% para $\beta_1$.
+\end{enunciado}
+
+\subsection*{a) Modelo}
+\paso{Sumas}
+$n=@@An@@$,\ $\sum x=@@ASx@@$,\ $\sum y=@@ASy@@$,\ $\sum x^2=@@ASxx_r@@$,\
+$\sum xy=@@ASxy_r@@$,\ $\sum y^2=@@ASyy_r@@$;\ $\bar x=@@Axb@@$,\ $\bar y=@@Ayb@@$.
+\[
+S_{xx}=@@ASxx_r@@-\frac{(@@ASx@@)^2}{@@An@@}=@@ASxx@@,\qquad
+S_{xy}=@@ASxy_r@@-\frac{(@@ASx@@)(@@ASy@@)}{@@An@@}=@@ASxy@@
+\]
+\paso{Coeficientes}
+\[
+\hat\beta_1=\frac{S_{xy}}{S_{xx}}=\frac{@@ASxy@@}{@@ASxx@@}=@@Ab1h@@,\qquad
+\hat\beta_0=\bar y-\hat\beta_1\bar x=@@Ayb@@-@@Ab1h@@(@@Axb@@)=@@Ab0h@@
+\]
+\begin{resultado}
+$\hat y=@@Ab0@@+@@Ab1@@\,x$. Cada punto porcentual de madera dura aumenta la
+resistencia en @@Ab1@@ unidades.
+\end{resultado}
+
+\subsection*{b) Significación de la regresión}
+$SS_T=S_{yy}=@@ASyy@@$,\ $SS_R=\hat\beta_1S_{xy}=@@ASSRh@@$,\
+$SS_E=SS_T-SS_R=@@ASSE@@$.
+\begin{center}\small @@Aanova@@\end{center}
+$F_0=@@AF@@>F_{0.05,1,8}=@@AFc@@$: se rechaza $H_0:\beta_1=0$. La regresión
+es significativa y $R^2=@@AR2@@$.
+
+\subsection*{c) Intervalo para \texorpdfstring{$\beta_1$}{beta1}}
+$se(\hat\beta_1)=\sqrt{\hat\sigma^2/S_{xx}}=\sqrt{@@AMSE@@/@@ASxx@@}=@@Ase1@@$ y
+$t_{0.025,8}=@@Atc@@$:
+\[
+@@Ab1@@\pm @@Atc@@(@@Ase1@@)\ \Rightarrow\ @@AicA1@@\le\beta_1\le @@AicB1@@
+\]
+El intervalo no contiene el cero, lo que confirma la conclusión de~b).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{figuras/p10_01_recta.png}
+\caption{Problema 10-1: recta ajustada con bandas de 95\,\%.}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Problema 10-2: pureza del oxígeno}
+% ---------------------------------------------------------------------
+\begin{enunciado}
+En una planta de destilación de aire se cree que la pureza del oxígeno $y$
+(\%) depende linealmente del conteo de contaminación del aire $x$ (ppm). Hay
+15 datos de operación (ver \texttt{datos/p10\_02\_oxigeno.csv}). Mismas
+preguntas a), b) y c) del problema 10-1.
+\end{enunciado}
+
+\subsection*{a) Modelo}
+$n=@@Bn@@$,\ $\sum x=@@BSx@@$,\ $\sum y=@@BSy@@$,\ $\sum x^2=@@BSxx_r@@$,\
+$\sum xy=@@BSxy_r@@$;\ $S_{xx}=@@BSxx@@$,\ $S_{xy}=@@BSxy@@$,\ $S_{yy}=@@BSyy@@$.
+\[
+\hat\beta_1=\frac{@@BSxy@@}{@@BSxx@@}=@@Bb1h@@,\qquad
+\hat\beta_0=@@Byb@@-(@@Bb1h@@)(@@Bxb@@)=@@Bb0h@@
+\]
+\begin{resultado}
+$\hat y=@@Bb0@@+(@@Bb1@@)\,x$.
+Cada ppm de contaminación baja la pureza en $|\hat\beta_1|$ puntos.
+\end{resultado}
+
+\subsection*{b) Significación}
+\begin{center}\small @@Banova@@\end{center}
+$F_0=@@BF@@>F_{0.05,1,13}=@@BFc@@$: la regresión es significativa,
+$R^2=@@BR2@@$.
+
+\subsection*{c) IC para \texorpdfstring{$\beta_1$}{beta1}}
+$se(\hat\beta_1)=@@Bse1@@$, $t_{0.025,13}=@@Btc@@$:
+$@@BicA1@@\le\beta_1\le @@BicB1@@$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{figuras/p10_02_recta.png}
+\caption{Problema 10-2: recta ajustada.}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Problemas 10-3 y 10-4: análisis de residuos}
+% ---------------------------------------------------------------------
+\begin{enunciado}
+Graficar los residuos de los problemas 10-1 y 10-2 y comentar la adecuación
+del modelo.
+\end{enunciado}
+
+\subsection*{Problema 10-3 (papel)}
+\begin{center}\scriptsize @@Ares@@\end{center}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figuras/p10_03_residuos.png}
+\end{figure}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item La gráfica normal es aproximadamente recta (Shapiro--Wilk $W=@@Asw@@$,
+      $P=@@Aswp@@$): no hay evidencia contra la normalidad.
+\item Los residuos contra $\hat y$ y contra $x$ no muestran embudo ni curvatura.
+\item La observación @@AimaxD@@ ($x=10$, el extremo) tiene el mayor $h_{ii}$ y la
+      mayor distancia de Cook ($D=@@AmaxD@@$). Está cerca de~1, así que es un
+      punto con bastante influencia en la pendiente: conviene confirmarlo,
+      porque es el único dato con 10\,\% de madera dura.
+\end{itemize}
+\textbf{Conclusión:} el modelo es adecuado.
+
+\subsection*{Problema 10-4 (oxígeno)}
+\begin{center}\scriptsize @@Bres@@\end{center}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figuras/p10_04_residuos.png}
+\end{figure}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Normalidad: $W=@@Bsw@@$, $P=@@Bswp@@$.
+\item Varianza constante: sin patrón contra $\hat y$ ni contra $x$.
+\item La observación @@BimaxtR@@ ($y=@@Bobs@@$, $x=@@Bxobs@@$) tiene el R-student
+      más grande, $|t_i|=@@BmaxtR@@$, y $D=@@BmaxD@@$. Con la corrección de
+      Bonferroni ($t_{0.05/(2n),\,n-p-1}=@@Btcrit@@$) no llega a ser un
+      atípico, pero es el punto a revisar.
+\end{itemize}
+\textbf{Conclusión:} el modelo es adecuado.
+
+% ---------------------------------------------------------------------
+\section{Problema 10-5: prueba de falta de ajuste}
+% ---------------------------------------------------------------------
+\begin{enunciado}
+Con los resultados del problema 10-1, probar la falta de ajuste del modelo.
+\end{enunciado}
+La prueba es posible porque hay réplicas: varias muestras tienen el mismo $x$.
+Hay $m=@@Lm@@$ niveles distintos de $x$.
+
+\begin{center}\small
+\begin{tabular}{rlrrr}
+\toprule
+$x$ & Observaciones $y$ & $n_i$ & $\bar y_i$ & $\sum(y_{ij}-\bar y_i)^2$\\
+\midrule
+@@Ltabla@@
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paso{Partición de $SS_E$ (ec.~10-57 a 10-60)}
+\[
+SS_{PE}=@@LSSPE@@\ (n-m=@@LglPE@@\ \text{g.l.}),\qquad
+SS_{LOF}=SS_E-SS_{PE}=@@ASSE@@-@@LSSPE@@=@@LSSLOF@@\ (m-p=@@LglLOF@@\ \text{g.l.})
+\]
+\paso{Estadístico (ec.~10-61)}
+\[
+F_0=\frac{SS_{LOF}/(m-p)}{SS_{PE}/(n-m)}=\frac{@@LMSLOF@@}{@@LMSPE@@}=@@LF@@
+\]
+$F_0=@@LF@@<F_{0.05,@@LglLOF@@,@@LglPE@@}=@@LFc@@$ ($P=@@LpF@@$): no hay
+evidencia de falta de ajuste. La relación lineal es adecuada.
+
+% ---------------------------------------------------------------------
+\section{Problema 10-6: desgaste de un cojinete}
+% ---------------------------------------------------------------------
+\begin{enunciado}
+Desgaste $y$ de un cojinete en función de la viscosidad del aceite $x_1$ y la
+carga $x_2$ (6 datos). a) Ajustar un modelo de regresión múltiple.
+b) Probar la significación. c) Calcular $t$ para cada parámetro y concluir.
+\end{enunciado}
+
+\subsection*{a) Modelo}
+\[
+\mathbf X'\mathbf X=@@CXtX@@,\qquad \mathbf X'\mathbf y=@@CXty@@,\qquad
+\hat{\boldsymbol\beta}=@@Cbvec@@
+\]
+\begin{resultado}
+$\hat y=@@Cb0@@+(@@Cb1@@)x_1+(@@Cb2@@)x_2$
+\end{resultado}
+
+\subsection*{b) Significación}
+\begin{center}\small @@Canova@@\end{center}
+$F_0=@@CF@@<F_{0.05,2,3}=@@CFc@@$ ($P=@@CpF@@$). Al 5\,\% \textbf{no} se rechaza
+$H_0:\beta_1=\beta_2=0$, aunque queda muy cerca del límite. $R^2=@@CR2@@$, pero
+$R^2_{aj}=@@CR2a@@$ y $R^2_{\text{pred}}=@@CR2pred@@$: con 6 datos y 3
+parámetros queda muy poca información para el error (3~g.l.).
+
+\subsection*{c) Pruebas \texorpdfstring{$t$}{t}}
+\begin{center}\small @@Ccoef@@\end{center}
+Ninguna pendiente es significativa por separado ($|t_0|<t_{0.025,3}=@@Ctc@@$).
+\begin{nota}[¿Por qué ninguna variable es significativa si $R^2$ es alto?]
+$x_1$ y $x_2$ están correlacionadas ($r=@@Cr12@@$, multicolinealidad). Cada una
+\emph{sola} sí es significativa: viscosidad, $t_0=@@Cvisct@@$ ($P=@@Cviscp@@$,
+$R^2=@@CviscR@@$); carga, $t_0=@@Ccargat@@$ ($P=@@Ccargap@@$,
+$R^2=@@CcargaR@@$). Cuando entran juntas, cada una aporta poco \emph{además}
+de la otra, porque las pruebas $t$ son parciales (sec.~10-4.2). Además, la
+observación @@CimaxD@@ tiene $D_i=@@CmaxD@@>1$ (muy influyente). Conclusión:
+hacen falta más datos, idealmente con $x_1$ y $x_2$ variando de forma
+independiente (un diseño experimental).
+\end{nota}
+
+% ---------------------------------------------------------------------
+\section{Problema 10-7: potencia al freno de un motor}
+% ---------------------------------------------------------------------
+\begin{enunciado}
+Potencia al freno $y$ en función de las rpm $x_1$, el octanaje $x_2$ y la
+compresión $x_3$ (12 corridas). a) Ajustar un modelo múltiple. b) Probar la
+significación. c) Con las pruebas $t$, ¿hacen falta los tres regresores?
+\end{enunciado}
+
+\subsection*{a) Modelo}
+\[
+\mathbf X'\mathbf X=@@DXtX@@,\qquad \mathbf X'\mathbf y=@@DXty@@
+\]
+\begin{resultado}
+$\hat y=@@Db0@@+@@Db1@@\,x_1+@@Db2@@\,x_2+@@Db3@@\,x_3$
+\end{resultado}
+
+\subsection*{b) Significación}
+\begin{center}\small @@Danova@@\end{center}
+$F_0=@@DF@@>F_{0.05,3,8}=@@DFc@@$ ($P=@@DpF@@$): la regresión es
+significativa. $R^2=@@DR2@@$, $R^2_{aj}=@@DR2a@@$.
+
+\subsection*{c) Pruebas \texorpdfstring{$t$}{t}}
+\begin{center}\small @@Dcoef@@\end{center}
+Con $t_{0.025,8}=@@Dtc@@$, los tres coeficientes son significativos
+($P=@@Dpt1@@$, $@@Dpt2@@$ y $@@Dpt3@@$). Los tres regresores hacen falta. El de
+rpm es el más débil; su coeficiente es pequeño porque está en otra escala
+(una rpm es muy poco), no porque importe poco.
+
+% ---------------------------------------------------------------------
+\section{Problema 10-8: residuos del problema 10-7}
+% ---------------------------------------------------------------------
+\begin{center}\scriptsize @@Dres@@\end{center}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\linewidth]{figuras/p10_08_residuos.png}\\
+\includegraphics[width=0.95\linewidth]{figuras/p10_08_regresores.png}
+\caption{Problema 10-8: residuos contra $\hat y$ y contra cada regresor.}
+\end{figure}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Normalidad aceptable ($W=@@Dsw@@$, $P=@@Dswp@@$).
+\item La corrida @@DimaxD@@ (potencia @@Dpotmax@@, la mayor) tiene
+      $D_i=@@DmaxD@@>1$ y R-student $@@DmaxtR@@$. Es un punto muy influyente:
+      conviene revisar la medición y reajustar el modelo sin ella para ver si
+      cambian las conclusiones.
+\item $R^2_{\text{pred}}=@@DR2pred@@$, mucho menor que $R^2=@@DR2@@$: el modelo
+      predice mal observaciones nuevas, en parte por ese punto.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{Problema 10-9: codificación de variables}
+% ---------------------------------------------------------------------
+\begin{enunciado}
+Rendimiento $y$ contra concentración $x_1$ y temperatura $x_2$ (8 corridas, un
+factorial $2^2$ con dos réplicas). a) Escribir $\mathbf X'\mathbf X$ con los
+datos tal como están. b) ¿Es diagonal? c) Ídem con las variables codificadas
+usuales $x_1=(\text{Conc}-1.5)/0.5$ y $x_2=(\text{Temp}-165)/15$. d) Ídem con
+$x_1=(\text{Conc}-1)/1$ y $x_2=(\text{Temp}-150)/30$. e) Resumir.
+\end{enunciado}
+
+\paso{a) Variables naturales}
+\[
+\mathbf X=@@GXa@@,\qquad \mathbf X'\mathbf X=@@GXtXa@@
+\]
+\paso{b)} \textbf{No es diagonal}: las columnas no son ortogonales porque las
+variables naturales no están centradas. La inversa tiene covarianzas
+distintas de cero:
+\[
+(\mathbf X'\mathbf X)^{-1}=@@GCa@@,\qquad \hat{\boldsymbol\beta}=@@Gba@@
+\]
+
+\paso{c) Codificación usual ($\pm1$)}
+\[
+\mathbf X=@@GXc@@,\qquad \mathbf X'\mathbf X=@@GXtXc@@
+\]
+\textbf{Sí es diagonal}: cada columna suma cero y sus productos también. Por
+eso $(\mathbf X'\mathbf X)^{-1}=\tfrac18\mathbf I$, los coeficientes no están
+correlacionados y cada uno se estima con la misma precisión:
+$\hat{\boldsymbol\beta}=@@Gbc@@$.
+
+\paso{d) Codificación 0/1}
+\[
+\mathbf X'\mathbf X=@@GXtXd@@,\qquad \hat{\boldsymbol\beta}=@@Gbd@@
+\]
+\textbf{No es diagonal}: las columnas valen 0 o~1, no están centradas en cero.
+
+\paso{e) Resumen}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Las tres codificaciones dan el \textbf{mismo ajuste}: los mismos
+      $\hat y_i$, $SS_E=@@GSSE@@$ y $R^2=@@GR2@@$. Solo cambian los
+      coeficientes y su interpretación.
+\item Con la codificación $\pm1$ el diseño es \textbf{ortogonal}:
+      $\mathbf X'\mathbf X$ es diagonal, los $\hat\beta_j$ son independientes y
+      cada uno es la mitad del efecto del factor (por ejemplo,
+      $\hat\beta_2=@@Gb2@@$ es la mitad del efecto de la temperatura).
+\item Los coeficientes en unidades naturales se recuperan sustituyendo:
+      $@@Gnat0@@+@@Gnat1@@\,\text{Conc}+@@Gnat2@@\,\text{Temp}$, que coincide
+      con a).
+\item Con la codificación usual el modelo es significativo ($F_0=@@GF@@$) y
+      las dos variables también ($t_0=@@Gt1@@$ y @@Gt2@@).
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{Problema 10-12: modelo de segundo orden}
+% ---------------------------------------------------------------------
+\begin{enunciado}
+Con los 12 datos del libro, ajustar
+$y=\beta_0+\beta_1x_1+\beta_2x_2+\beta_{11}x_1^2+\beta_{22}x_2^2+\beta_{12}x_1x_2+\varepsilon$
+y probar la significación de la regresión.
+\end{enunciado}
+El modelo de segundo orden sigue siendo \textbf{lineal en los parámetros}:
+basta agregar a $\mathbf X$ las columnas $x_1^2$, $x_2^2$ y $x_1x_2$.
+
+\begin{resultado}
+$\hat y=@@Qb0@@+(@@Qb1@@)x_1+(@@Qb2@@)x_2+@@Qb3@@\,x_1^2+@@Qb4@@\,x_2^2+(@@Qb5@@)x_1x_2$
+\end{resultado}
+\begin{center}\small @@Qanova@@\end{center}
+$F_0=@@QF@@>F_{0.05,5,6}=@@QFc@@$: la regresión es significativa,
+$R^2=@@QR2@@$ y $R^2_{aj}=@@QR2a@@$.
+
+Además, hay réplicas en tres puntos, así que se puede probar la falta de ajuste:
+$SS_{PE}=@@QLSSPE@@$ ($@@QLgl2@@$~g.l.), $SS_{LOF}=@@QLSSLOF@@$
+($@@QLgl1@@$~g.l.), $F_0=@@QLF@@<F_{0.05,@@QLgl1@@,@@QLgl2@@}=@@QLFc@@$. El
+modelo cuadrático no muestra falta de ajuste.
+
+% ---------------------------------------------------------------------
+\section{Problema 10-13: pruebas \texorpdfstring{$t$}{t} y suma de cuadrados extra}
+% ---------------------------------------------------------------------
+\begin{enunciado}
+a) Calcular los estadísticos $t$ de cada parámetro del modelo 10-12 y comentar.
+b) Usar la suma de cuadrados extra para evaluar los términos $x_1^2$, $x_2^2$ y
+$x_1x_2$.
+\end{enunciado}
+
+\subsection*{a) Pruebas \texorpdfstring{$t$}{t}}
+\begin{center}\small @@Qcoef@@\end{center}
+Con $t_{0.025,6}=@@Qtc@@$, \textbf{solo} $\beta_{22}$ es significativo. No quiere
+decir que lo demás sobre: cada prueba es parcial (mide el aporte de un término
+\emph{dado que} están todos los demás), y los términos de un polinomio están
+muy correlacionados entre sí. Además, el punto @@Qimaxh@@ tiene
+$h_{ii}=@@Qmaxh@@$ y una distancia de Cook muy alta ($D=@@QmaxD@@$): ese punto
+casi fija por sí solo parte del ajuste.
+
+\subsection*{b) Suma de cuadrados extra}
+Modelo reducido (solo términos lineales): $SS_R=@@QlSSR@@$, $R^2=@@QlR2@@$.
+\[
+SS_R(\beta_{11},\beta_{22},\beta_{12}\mid\beta_0,\beta_1,\beta_2)
+=@@QSSR@@-@@QlSSR@@=@@QxSS@@
+\]
+\[
+F_0=\frac{@@QxSS@@/3}{@@QMSE@@}=@@QxF@@>F_{0.05,3,6}=@@QxFc@@\quad(P=@@QxpF@@)
+\]
+En conjunto, los términos de segundo orden \textbf{sí} mejoran el modelo. Cada
+término por separado (dado todo lo demás):
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Término & $SS$ extra & $F_0$ & Valor $P$ & $t_0^2$\\
+\midrule
+@@Qxtabla@@
+\bottomrule
+\end{tabular}
+\end{center}
+
+La curvatura viene de $x_2^2$. Si se quitan $x_1^2$ y $x_1x_2$, el modelo
+$y\sim x_1+x_2+x_2^2$ da $R^2=@@QrR2@@$, $R^2_{aj}=@@QrR2a@@$ y
+$PRESS=@@QrPRESS@@$ (frente a @@QPRESS1@@ del modelo completo): es más simple
+y predice mejor.
+
+% ---------------------------------------------------------------------
+\section{Problema 10-14: relación entre ANOVA y regresión}
+% ---------------------------------------------------------------------
+\begin{enunciado}
+Mostrar que el modelo de un factor $y_{ij}=\mu+\tau_i+\varepsilon_{ij}$
+($i=1,\dots,3$; $j=1,\dots,4$) se puede escribir como
+$\mathbf y=\mathbf X\boldsymbol\beta+\boldsymbol\varepsilon$.
+\end{enunciado}
+Con $\boldsymbol\beta=[\mu,\tau_1,\tau_2,\tau_3]'$, $\mathbf X$ tiene una columna
+de unos y una columna indicadora por tratamiento:
+\[
+\mathbf X=\begin{bmatrix}
+\mathbf 1_4&\mathbf 1_4&\mathbf 0&\mathbf 0\\
+\mathbf 1_4&\mathbf 0&\mathbf 1_4&\mathbf 0\\
+\mathbf 1_4&\mathbf 0&\mathbf 0&\mathbf 1_4
+\end{bmatrix},\qquad
+\mathbf X'\mathbf X=\begin{bmatrix}12&4&4&4\\4&4&0&0\\4&0&4&0\\4&0&0&4\end{bmatrix},\qquad
+\mathbf X'\mathbf y=\begin{bmatrix}y_{\cdot\cdot}\\y_{1\cdot}\\y_{2\cdot}\\y_{3\cdot}\end{bmatrix}
+\]
+\begin{enumerate}[label=\alph*),leftmargin=*]
+\item Las ecuaciones normales $(\mathbf X'\mathbf X)\hat{\boldsymbol\beta}=\mathbf X'\mathbf y$ son
+      $12\hat\mu+4\sum\hat\tau_i=y_{\cdot\cdot}$ y $4\hat\mu+4\hat\tau_i=y_{i\cdot}$:
+      las mismas del capítulo~3.
+\item La primera columna es la suma de las otras tres, así que el rango de
+      $\mathbf X'\mathbf X$ es~3 y \textbf{no existe} $(\mathbf X'\mathbf X)^{-1}$.
+\item Con la restricción $\sum n\hat\tau_i=0$ el sistema tiene solución:
+      $\hat\mu=\bar y_{\cdot\cdot}$ y $\hat\tau_i=\bar y_{i\cdot}-\bar y_{\cdot\cdot}$.
+      Entonces
+      $SS_R(\boldsymbol\tau\mid\mu)=\hat{\boldsymbol\beta}'\mathbf X'\mathbf y-y_{\cdot\cdot}^2/N
+      =\sum_i y_{i\cdot}^2/n-y_{\cdot\cdot}^2/N=SS_{\text{Tratamientos}}$.
+\end{enumerate}
+El caso del piso radiante (sección~\ref{sec:anovacaso}) lo comprueba con datos
+reales.

@@ -1,0 +1,112 @@
+% =====================================================================
+% PARTE IV. ANOVA DE UN FACTOR Y SU MODELO DE REGRESIÓN (cap. 3)
+% Generado por python/anova_cap3.py. No editar documento/generado/.
+% =====================================================================
+\chapter{ANOVA de un factor y su modelo de regresión}
+\label{cap:anova}
+
+\section{Ejemplo 3-1: resistencia a la tensión}
+\begin{enunciado}
+Se quiere saber si el peso porcentual de algodón en una fibra sintética afecta
+su resistencia a la tensión. Se ensayaron 5 niveles (15 a 35\,\%) con 5
+réplicas en orden aleatorio (Montgomery, 2004, p.~71).
+\end{enunciado}
+
+\begin{center}\small
+\begin{tabular}{r*{5}{r}rr}
+\toprule
+\% algodón & \multicolumn{5}{c}{Resistencia (lb/pulg$^2$)} & $y_{i\cdot}$ & $\bar y_{i\cdot}$\\
+\midrule
+@@tabla@@
+\midrule
+\multicolumn{6}{r}{} & $y_{\cdot\cdot}=@@ytot@@$ & $\bar y_{\cdot\cdot}=@@ybar@@$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paso{Sumas de cuadrados}
+\[
+SS_T=\sum\sum y_{ij}^2-\frac{y_{\cdot\cdot}^2}{N}=@@sumy2@@-\frac{(@@ytot@@)^2}{@@N@@}=@@SST@@
+\]
+\[
+SS_{\text{Trat}}=\frac1n\sum y_{i\cdot}^2-\frac{y_{\cdot\cdot}^2}{N}=\frac{@@sumyi2@@}{@@n@@}-\frac{(@@ytot@@)^2}{@@N@@}=@@SStr@@,
+\qquad SS_E=SS_T-SS_{\text{Trat}}=@@SSE@@
+\]
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Fuente & $SS$ & g.l. & $MS$ & $F_0$ & Valor $P$\\
+\midrule
+\% de algodón & @@SStr@@ & 4 & @@MStr@@ & @@F0@@ & @@pF@@\\
+Error & @@SSE@@ & 20 & @@MSE@@ & & \\
+Total & @@SST@@ & 24 & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+$F_0=@@F0@@>F_{0.05,4,20}=@@Fc@@$: el porcentaje de algodón afecta la
+resistencia media. (Igual a la Tabla~3-4 del libro.)
+
+\paso{¿Qué niveles difieren? Tukey (sec.~3-5.7)}
+$q_{0.05}(5,20)=@@q@@$ y $T_{0.05}=q\sqrt{MS_E/n}=@@Tal@@$. Dos medias difieren
+si su diferencia pasa de @@Tal@@ (con LSD de Fisher el límite sería
+@@LSD@@).
+\begin{center}\small
+\begin{tabular}{lrrc}
+\toprule
+Par & Diferencia & $P$ ajustado & ¿Difieren?\\
+\midrule
+@@tukey@@
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paso{Supuestos}
+Residuos $e_{ij}=y_{ij}-\bar y_{i\cdot}$: Shapiro--Wilk $W=@@sw@@$
+($P=@@swp@@$); Bartlett para igualdad de varianzas $\chi^2_0=@@bart@@$
+($P=@@bartp@@$). Se cumplen los supuestos.
+
+\section{El factor es cuantitativo: modelo de regresión (sec.~3-5.1)}
+El ANOVA dice \emph{que} hay diferencias, pero no da una ecuación para
+interpolar (por ejemplo, para 27\,\% de algodón). Como el factor es
+cuantitativo, se ajustan polinomios por mínimos cuadrados, igual que en el
+capítulo~10.
+
+\begin{center}\small
+\begin{tabular}{crrrrr}
+\toprule
+Grado & $SS_R$ & Aumento de $SS_R$ & $F_0=\text{aumento}/MS_E$ & Valor $P$ & $R^2$\\
+\midrule
+@@poli@@
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{resultado}
+Cuadrático: $\hat y=@@b2_0@@+@@b2_1@@\,x+(@@b2_2@@)\,x^2$.\\
+Cúbico: $\hat y=@@b3_0@@+(@@b3_1@@)\,x+@@b3_2@@\,x^2+(@@b3_3@@)\,x^3$ (igual que el libro).
+\end{resultado}
+
+Con 5 niveles, el polinomio de grado~4 pasa exactamente por las 5 medias y su
+$SS_R$ es igual a $SS_{\text{Trat}}=@@SStr@@$: \textbf{el ANOVA es la
+regresión con el modelo más flexible posible}. Los aumentos de $SS_R$ son la
+partición de $SS_{\text{Trat}}$ en componentes lineal, cuadrático, cúbico y
+cuártico. El cúbico es significativo y su falta de ajuste no lo es
+($SS_{LOF}=@@L3SSLOF@@$, $F_0=@@L3F@@<F_{0.05,@@L3gl@@,20}=@@L3Fc@@$), así que
+basta con el modelo cúbico. Su máximo está en $x\approx @@xopt@@$\,\% de algodón,
+con $\hat y\approx @@yopt@@$~lb/pulg$^2$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\linewidth]{figuras/anova_algodon.png}
+\caption{Datos del Ejemplo 3-1 con los ajustes cuadrático y cúbico (como la Figura~3-10 del libro).}
+\end{figure}
+
+\begin{idea}[Qué método elegir]
+El factor es \textbf{cualitativo} (operador, marca, zona): se usa ANOVA y
+comparaciones múltiples. El factor es \textbf{cuantitativo} (temperatura,
+\%, tiempo): ANOVA para saber si influye y \textbf{regresión} para tener el
+modelo empírico. Se pueden mezclar los dos tipos: los cualitativos entran a la
+regresión como variables indicadoras (capítulo~\ref{cap:caso}).
+\end{idea}

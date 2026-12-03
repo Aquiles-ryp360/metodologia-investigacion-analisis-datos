@@ -140,6 +140,8 @@ def main():
             ctx[f"M2m{tag}{fase}"] = f"[{f(r['ic_media'][0], 2)};\\ {f(r['ic_media'][1], 2)}]"
             ctx[f"M2p{tag}{fase}"] = f"[{f(r['ic_pred'][0], 2)};\\ {f(r['ic_pred'][1], 2)}]"
 
+    rh = pd.Series(R2["e"]).groupby(b.Horario.to_numpy()).mean()
+    ctx.update(RhMan=f(rh["Mañana"], 2), RhTar=f(rh["Tarde"], 2), RhNoc=f(rh["Noche"], 2))
     # modelo con horario (sensibilidad)
     mh = smf.ols("T_op_int ~ T_aire_ext + Activo + C(Horario)", b).fit()
     ctx["MHb"] = f(mh.params["Activo"], 3); ctx["MHR"] = f(mh.rsquared, 4)
@@ -217,6 +219,7 @@ def main():
     cmp = sm.stats.anova_lm(mzr, mzc)
     ctx["A3cF"] = f(cmp["F"].iloc[1], 2); ctx["A3cp"] = p(cmp["Pr(>F)"].iloc[1])
 
+    ctx.update(M1Rpct=f(100*R1["R2"], 1), M2Rpct=f(100*R2["R2"], 1), M3Rpct=f(100*R3["R2"], 1))
     render("caso_piso_radiante.tex", ctx)
 
     # ------------------------------------------------------------- figuras

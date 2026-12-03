@@ -1,0 +1,484 @@
+% =====================================================================
+% PARTE I. CASO DE ESTUDIO: PISO RADIANTE
+% Archivo generado por python/caso_piso_radiante.py a partir de la plantilla
+% documento/plantillas/caso_piso_radiante.tex. No editar documento/generado/.
+% =====================================================================
+\chapter{Caso de estudio: datos de campo del piso radiante}
+\label{cap:caso}
+
+\section{Planteamiento}
+
+\subsection{La pregunta del docente}
+Con los datos de campo, el Ing.\ Salinas preguntó \emph{qué método de análisis
+se usaría}. La respuesta que se desarrolla aquí es la \textbf{regresión lineal}
+(Montgomery, cap.~10), complementada con un \textbf{análisis de varianza}
+(cap.~3 y~5) como verificación.
+
+\begin{idea}[Pregunta de investigación]
+¿Cuántos grados sube la temperatura operativa interior $T_{op}$ cuando el piso
+radiante está \textbf{activo}, comparado con la fase \textbf{basal} (sin
+calefacción), \emph{a igual temperatura exterior}?
+\end{idea}
+
+La frase ``a igual temperatura exterior'' es la razón por la que se usa
+regresión y no solo una comparación de medias: los días de la fase activa
+(setiembre) no tuvieron el mismo clima que los de la fase basal (agosto). La
+regresión separa el efecto del sistema del efecto del clima.
+
+\subsection{Datos}
+Los datos están en \texttt{datos/excel/} (archivos originales) y se resumen
+en la Tabla~\ref{tab:archivos}.
+
+\begin{table}[H]
+\centering
+\caption{Archivos de campo.}
+\label{tab:archivos}
+\small
+\begin{tabular}{llllr}
+\toprule
+Archivo & Fase & Fechas & Sensores del caldero & Lecturas\\
+\midrule
+\texttt{7\_dias\_oficial.xlsx}  & Basal  & 10--16 ago 2026 & no  & 525\\
+\texttt{3\_dias\_oficial.xlsx}  & Basal  & 24--26 ago 2026 & sí (apagado) & 225\\
+\texttt{14\_dias\_oficial.xlsx} & Activo & 11--24 set 2026 & sí & 1134\\
+\midrule
+\multicolumn{4}{l}{Total} & @@nLect@@\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Cada día se midió en tres horarios (mañana 05:00--07:10, tarde 12:30--14:40 y
+noche 20:00--22:10), con una lectura cada 5~min, recorriendo las zonas P1, P2 y
+P3. Las variables que se usan son:
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $T_{op}$ (\texttt{T\_op\_int}): temperatura operativa interior, °C. Es la
+      \textbf{respuesta} $y$. En los archivos cumple
+      $T_{op}=(T_{aire}+T_{rad})/2$ (diferencia máxima @@difTop@@~°C), es decir,
+      combina el aire y la radiación de las superficies; por eso es la mejor
+      medida del confort que siente una persona.
+\item $T_{ext}$ (\texttt{T\_aire\_ext}): temperatura del aire exterior, °C.
+      \textbf{Regresor} cuantitativo.
+\item Fase: Basal o Activo. Regresor \textbf{cualitativo}; entra al modelo
+      como variable indicadora $z=0$ (Basal) o $z=1$ (Activo).
+\item $T_{piso,A}$ (\texttt{T\_piso\_A}): temperatura superficial del piso en el
+      punto~A, °C (sube con el sistema activo).
+\item $T_{tub,ing}$ (\texttt{T\_tub\_ing}): temperatura del agua en la tubería
+      de ingreso al piso, °C (solo fase activa; faltan @@nSinCalderoActivo@@
+      lecturas de los sensores del caldero).
+\end{itemize}
+
+\begin{cuidado}[Interpretación de las columnas]
+Los nombres de las columnas se interpretaron por su contenido (por ejemplo,
+\texttt{T\_cald\_int} como temperatura del caldero y \texttt{T\_tub\_sal} /
+\texttt{T\_tub\_ing} como tubería de salida e ingreso). Si en el proyecto
+tienen otro significado, solo cambia la redacción: los cálculos no dependen de
+los nombres.
+\end{cuidado}
+
+\subsection{Unidad de análisis: el bloque}
+La regresión y el ANOVA suponen errores \textbf{independientes}
+(Montgomery, sec.~3-4 y~10-7). Las lecturas cada 5~minutos no lo son: una
+lectura se parece mucho a la anterior. Si se ajusta el modelo principal con
+las @@nLect@@ lecturas, el estadístico de Durbin--Watson es
+$DW=@@DWraw@@$ y la correlación entre residuos consecutivos es
+$\rho=@@rhoRaw@@$. Un $DW$ cercano a~2 indica independencia; un valor cercano
+a~0, autocorrelación fuerte. Con 1884 ``observaciones'' que en realidad no son
+independientes, los errores estándar saldrían muy pequeños y cualquier cosa
+parecería significativa.
+
+\begin{idea}[Decisión]
+Se promedia cada zona en cada horario de cada día. A ese promedio se le llama
+\textbf{bloque}. Resultan $n=@@nBloq@@$ bloques: @@nBasal@@ de la fase basal
+(10~días~$\times$~3~horarios~$\times$~3~zonas) y @@nActivo@@ de la fase activa
+(14~días~$\times$~3~$\times$~3). Este archivo se guarda en
+\texttt{datos/piso\_radiante\_bloques.csv}.
+\end{idea}
+
+\subsection{Descripción de los datos}
+
+\begin{table}[H]
+\centering
+\caption{Promedios de los bloques por fase y horario (°C, salvo $HR$ en \%).}
+\label{tab:desc}
+\small
+\begin{tabular}{llrrrrrr}
+\toprule
+Fase & Horario & $T_{ext}$ & $T_{aire,int}$ & $T_{op}$ & $HR_{int}$ & $T_{piso,A}$ & $T_{piso,B}$\\
+\midrule
+@@tablaDesc@@
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figuras/caso_serie.png}
+\caption{$T_{op}$ interior y temperatura exterior de cada horario (promedio de las tres zonas).}
+\label{fig:serie}
+\end{figure}
+
+La Tabla~\ref{tab:desc} ya sugiere el resultado: con el sistema activo el piso
+en el punto~A sube unos 8--10~°C y $T_{op}$ también sube. Pero la temperatura
+exterior también cambió entre agosto y setiembre, así que la diferencia de
+medias mezcla los dos efectos. Para separarlos se usa la regresión.
+
+% ---------------------------------------------------------------------
+\section{Modelo 1: regresión lineal simple}
+% ---------------------------------------------------------------------
+Primero se ajusta la recta $y=\beta_0+\beta_1x+\varepsilon$ con $y=T_{op}$ y
+$x=T_{ext}$, sin distinguir fases. Así se ve qué explica el clima por sí solo.
+
+\paso{Sumas}
+Con los $n=@@M1n@@$ bloques:
+\[
+\textstyle\sum x_i=@@M1Sx@@,\quad \sum y_i=@@M1Sy@@,\quad
+\sum x_i^2=@@M1Sxx_r@@,\quad \sum x_iy_i=@@M1Sxy_r@@,\quad \sum y_i^2=@@M1Syy_r@@
+\]
+\[
+\bar x=@@M1xb@@,\qquad \bar y=@@M1yb@@
+\]
+\[
+S_{xx}=\sum x_i^2-\frac{(\sum x_i)^2}{n}=@@M1Sxx@@,\qquad
+S_{xy}=\sum x_iy_i-\frac{(\sum x_i)(\sum y_i)}{n}=@@M1Sxy@@,\qquad
+S_{yy}=SS_T=@@M1Syy@@
+\]
+
+\paso{Mínimos cuadrados}
+\[
+\hat\beta_1=\frac{S_{xy}}{S_{xx}}=@@M1buno@@,\qquad
+\hat\beta_0=\bar y-\hat\beta_1\bar x=@@M1bcero@@
+\]
+\begin{resultado}
+$\hat y=@@M1bcero@@+@@M1buno@@\,T_{ext}$. Cada grado más de temperatura
+exterior sube $T_{op}$ en @@M1buno@@~°C.
+\end{resultado}
+
+\paso{Análisis de varianza}
+$SS_R=\hat\beta_1S_{xy}=@@M1SSR@@$ y $SS_E=SS_T-SS_R=@@M1SSE@@$.
+
+\begin{table}[H]
+\centering\small
+\caption{ANOVA del modelo 1 (Tabla~10-6 de Montgomery).}
+@@M1anova@@
+\end{table}
+
+Con $F_0=@@M1F@@ > F_{0.05,1,@@M1n@@-2}=@@M1Fc@@$, la regresión es
+significativa. Pero $R^2=@@M1R@@$: el clima solo explica el
+\textbf{@@M1Rpct@@\,\%} de la variabilidad, y $DW=@@M1DW@@$ todavía
+muestra residuos ordenados en el tiempo. La Figura~\ref{fig:rectas} (línea
+discontinua) muestra por qué: los puntos de la fase activa quedan
+sistemáticamente \emph{por encima} de la recta única y los de la basal por
+debajo. Falta una variable en el modelo: la fase.
+
+% ---------------------------------------------------------------------
+\section{Modelo 2: regresión múltiple con variable indicadora}
+\label{sec:modelo2}
+% ---------------------------------------------------------------------
+\subsection{Modelo}
+\begin{equation}
+T_{op}=\beta_0+\beta_1T_{ext}+\beta_2 z+\varepsilon,\qquad
+z=\begin{cases}0 & \text{fase basal}\\ 1 & \text{fase activa}\end{cases}
+\label{eq:m2}
+\end{equation}
+Al reemplazar $z$ se obtienen dos rectas con la \textbf{misma pendiente}:
+\begin{align*}
+\text{Basal } (z=0):&\quad T_{op}=\beta_0+\beta_1T_{ext}\\
+\text{Activo } (z=1):&\quad T_{op}=(\beta_0+\beta_2)+\beta_1T_{ext}
+\end{align*}
+Entonces $\beta_2$ es la distancia vertical entre las dos rectas: \textbf{el
+aumento de $T_{op}$ que produce el sistema a igual $T_{ext}$}. Es exactamente
+lo que pregunta la investigación.
+
+\subsection{Estimación por mínimos cuadrados (ec.~10-12 y~10-13)}
+La matriz $\mathbf X$ tiene una columna de unos, la columna de $T_{ext}$ y la
+columna de $z$ ($n=@@M1n@@$ filas, $p=3$ columnas). Con los datos:
+\[
+\mathbf X'\mathbf X=@@M2XtX@@,\qquad
+\mathbf X'\mathbf y=@@M2Xty@@
+\]
+\[
+(\mathbf X'\mathbf X)^{-1}=@@M2C@@
+\]
+\[
+\hat{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y=@@M2b@@
+\]
+
+\begin{resultado}
+\[
+\hat T_{op}=@@M2bcero@@+@@M2buno@@\,T_{ext}+@@M2bdos@@\,z
+\]
+Basal: $\hat T_{op}=@@M2bcB@@+@@M2buno@@\,T_{ext}$.\quad
+Activo: $\hat T_{op}=@@M2bcA@@+@@M2buno@@\,T_{ext}$.
+\end{resultado}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\linewidth]{figuras/caso_rectas.png}
+\caption{Bloques de cada fase y rectas del modelo~2. La línea discontinua es la recta única del modelo~1.}
+\label{fig:rectas}
+\end{figure}
+
+\subsection{Prueba de significación de la regresión (sec.~10-4.1)}
+$\mathbf y'\mathbf y=@@M2yty@@$,
+$SS_E=\mathbf y'\mathbf y-\hat{\boldsymbol\beta}'\mathbf X'\mathbf y=@@M2SSE@@$ (ec.~10-16),
+$SS_T=@@M2SST@@$ (ec.~10-25) y $SS_R=SS_T-SS_E=@@M2SSR@@$.
+
+\begin{table}[H]
+\centering\small
+\caption{ANOVA del modelo 2.}
+\label{tab:anovam2}
+@@M2anova@@
+\end{table}
+
+$H_0:\beta_1=\beta_2=0$ se rechaza ($F_0=@@M2F@@\gg F_{0.05,2,@@M1n@@-3}=@@M2Fc@@$).
+$R^2=@@M2R@@$ y $R^2_{aj}=@@M2Ra@@$ (ec.~10-26 y~10-27): al agregar la fase,
+la variabilidad explicada pasa de @@M1R@@ a @@M2R@@. El error típico del
+modelo es $\hat\sigma=\sqrt{MS_E}=@@M2s@@$~°C.
+
+\subsection{Pruebas \texorpdfstring{$t$}{t} e intervalos de confianza (sec.~10-4.2 y~10-5)}
+\begin{table}[H]
+\centering\small
+\caption{Coeficientes del modelo 2 ($t_{0.025,@@M1n@@-3}=@@M2tc@@$).}
+\label{tab:coefm2}
+@@M2coef@@
+\end{table}
+
+Para el coeficiente que interesa:
+\[
+t_0=\frac{\hat\beta_2}{\sqrt{\hat\sigma^2C_{22}}}
+=\frac{@@M2bdos@@}{\sqrt{@@M2MSE@@\times @@M2Cdd@@}}
+=\frac{@@M2bdos@@}{@@M2sedos@@}=@@M2tdos@@
+\]
+\[
+\hat\beta_2\pm t_{0.025,\,n-p}\,se(\hat\beta_2)
+= @@M2bdos@@\pm @@M2tc@@\times @@M2sedos@@
+\;\Rightarrow\; @@M2icA@@\le\beta_2\le @@M2icB@@~\text{°C}
+\]
+
+\begin{resultado}
+Con la misma temperatura exterior, el piso radiante activo eleva la temperatura
+operativa interior en \textbf{@@M2bdos@@~°C} (IC~95\,\%: @@M2icA@@ a
+@@M2icB@@~°C). El efecto es altamente significativo ($t_0=@@M2tdos@@$).
+\end{resultado}
+
+\subsection{¿Las rectas son paralelas? Suma de cuadrados extra (ec.~10-34 a~10-36)}
+El modelo~\eqref{eq:m2} supone que el clima afecta igual en las dos fases. Se
+prueba agregando el término de interacción $\beta_3\,T_{ext}\,z$:
+\[
+T_{op}=\beta_0+\beta_1T_{ext}+\beta_2z+\beta_3T_{ext}z+\varepsilon,
+\qquad H_0:\beta_3=0
+\]
+El modelo completo da $SS_R=@@M2iSSR@@$ y $MS_E=@@M2iMSE@@$. Entonces
+\[
+SS_R(\beta_3\mid\beta_0,\beta_1,\beta_2)=@@M2iSSR@@-@@M2SSR@@=@@M2iSSx@@,
+\qquad
+F_0=\frac{@@M2iSSx@@/1}{@@M2iMSE@@}=@@M2iF@@
+\]
+Como $F_0=@@M2iF@@<F_{0.05,1,@@M1n@@-4}=@@M2iFc@@$ (valor $P=@@M2iFp@@$), no se
+rechaza $H_0$: $\hat\beta_3=@@M2ib@@$ no es significativo. Las rectas pueden
+considerarse paralelas y se mantiene el modelo~2.
+
+De la misma forma, el aporte de la fase cuando $T_{ext}$ ya está en el modelo
+es $SS_R(\beta_2\mid\beta_0,\beta_1)=@@M2aSSx@@$, con $F_0=@@M2aF@@$, que es
+igual a $t_0^2=@@M2tdos2@@$. La prueba $t$ de un coeficiente y la prueba $F$ de
+suma de cuadrados extra con un grado de libertad son la misma prueba.
+
+\subsection{Predicción (sec.~10-5.2 y~10-6)}
+Para una madrugada fría ($T_{ext}=0$~°C) y una tarde templada
+($T_{ext}=12$~°C), con $\mathbf x_0=[1,\ T_{ext},\ z]'$:
+
+\begin{table}[H]
+\centering\small
+\caption{Respuesta media e intervalos de 95\,\% (°C).}
+\begin{tabular}{llrcc}
+\toprule
+$T_{ext}$ & Fase & $\hat y(\mathbf x_0)$ & IC de la media & Intervalo de predicción\\
+\midrule
+0 °C & Basal & @@M2yceroB@@ & @@M2mceroB@@ & @@M2pceroB@@\\
+0 °C & Activo & @@M2yceroA@@ & @@M2mceroA@@ & @@M2pceroA@@\\
+12 °C & Basal & @@M2ydoceB@@ & @@M2mdoceB@@ & @@M2pdoceB@@\\
+12 °C & Activo & @@M2ydoceA@@ & @@M2mdoceA@@ & @@M2pdoceA@@\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El intervalo de predicción es más ancho porque además de la incertidumbre de
+la recta incluye la variación de un bloque individual ($\hat\sigma^2$ en la
+ec.~10-42).
+
+\subsection{Verificación de supuestos (sec.~10-7)}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figuras/caso_residuos.png}
+\caption{Residuos studentizados del modelo 2.}
+\label{fig:resm2}
+\end{figure}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Normalidad.} La gráfica de probabilidad normal es aproximadamente
+      recta; Shapiro--Wilk da $W=@@M2sw@@$ ($P=@@M2swp@@$).
+\item \textbf{Varianza constante.} Los residuos contra $\hat y$ forman una banda
+      sin forma de embudo. @@M2nr2@@ de @@M1n@@ residuos studentizados pasan de
+      $|r_i|=2$ (se esperan alrededor de un 5\,\%), @@M2nr3@@ pasan de 3, y el
+      mayor es @@M2maxr@@.
+\item \textbf{Puntos influyentes.} La mayor distancia de Cook es
+      $D_i=@@M2maxD@@$, muy por debajo de~1 (sec.~10-7.2).
+\item \textbf{Independencia.} Con bloques, $DW=@@M2DW@@$, mucho mejor que el
+      $@@DWraw@@$ de las lecturas cada 5~min, aunque todavía con algo de
+      correlación entre bloques seguidos. Se revisó con errores estándar
+      robustos a la autocorrelación (Newey--West): $se(\hat\beta_2)=@@NWse@@$ e
+      IC @@NWic@@~°C. La conclusión no cambia.
+\item \textbf{Capacidad predictiva.} $PRESS=@@M2PRESS@@$ y
+      $R^2_{\text{pred}}=1-PRESS/SS_T=@@M2Rpred@@$ (ec.~10-48), muy cerca de
+      $R^2$. El modelo no está sobreajustado.
+\end{itemize}
+
+\begin{nota}[Sensibilidad: agregar el horario]
+En promedio, los residuos de la mañana salen negativos (@@RhMan@@~°C) y los de
+la noche positivos (@@RhNoc@@~°C); la tarde queda en @@RhTar@@~°C. Es la
+inercia térmica de la vivienda: en la madrugada el interior ya se enfrió más de
+lo que indica la temperatura exterior del momento, y en la noche aún conserva
+el calor del día. Si se agrega el horario
+como variable indicadora, $R^2$ sube a @@MHR@@, la pendiente de $T_{ext}$ baja
+a @@MHbt@@ y el efecto del sistema es \textbf{@@MHb@@~°C} (IC @@MHic@@). El
+resultado principal es robusto: el piso radiante aporta unos 3~°C.
+\end{nota}
+
+% ---------------------------------------------------------------------
+\section{Modelo 3: cómo actúa el sistema (fase activa)}
+% ---------------------------------------------------------------------
+Con los @@M3n@@ bloques de la fase activa se ajusta
+\[
+T_{op}=\beta_0+\beta_1T_{piso,A}+\beta_2T_{ext}+\varepsilon
+\]
+
+\begin{table}[H]
+\centering\small
+\caption{Modelo 3: ANOVA y coeficientes.}
+@@M3anova@@
+
+\vspace{6pt}
+@@M3coef@@
+\end{table}
+
+\begin{resultado}
+$\hat T_{op}=@@M3bcero@@+@@M3buno@@\,T_{piso,A}+@@M3bdos@@\,T_{ext}$, con
+$R^2=@@M3R@@$. Por cada grado que sube la superficie del piso, la temperatura
+operativa sube @@M3buno@@~°C, a igual clima exterior.
+\end{resultado}
+
+El aporte del piso es grande: con solo $T_{ext}$ el modelo explica
+$R^2=@@M3RsoloExt@@$, y al agregar $T_{piso,A}$ la suma de cuadrados extra es
+@@M3xSS@@ ($F_0=@@M3xF@@$). Como $T_{piso,A}$ y $T_{ext}$ tienen correlación
+$r=@@M3r@@$, los dos regresores aportan información distinta.
+
+La cadena se completa con el agua de la tubería. Con los @@M4n@@ bloques que
+tienen dato del sensor:
+$\hat T_{piso,A}=@@M4bcero@@+@@M4buno@@\,T_{tub,ing}+@@M4bdos@@\,T_{ext}$
+($R^2=@@M4R@@$; $t_0=@@M4tuno@@$ y @@M4tdos@@).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figuras/caso_mecanismo.png}
+\caption{Fase activa: $T_{op}$ contra la temperatura del piso (color: $T_{ext}$) y valores observados contra ajustados del modelo 3.}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\section{Análisis de varianza de respaldo}
+\label{sec:anovacaso}
+% ---------------------------------------------------------------------
+\subsection{Un factor: fase}
+Si solo se comparan las medias de las dos fases (modelo
+$y_{ij}=\mu+\tau_i+\varepsilon_{ij}$, cap.~3):
+
+\begin{table}[H]
+\centering\small
+\caption{ANOVA de un factor para $T_{op}$.}
+@@A1tabla@@
+\end{table}
+
+Las medias son $\bar y_{\text{Basal}}=@@A1mB@@$~°C ($s=@@A1sB@@$) y
+$\bar y_{\text{Activo}}=@@A1mA@@$~°C ($s=@@A1sA@@$), con una diferencia de
+@@A1dif@@~°C. $F_0=@@A1F@@>F_{0.05,1,214}=@@A1Fc@@$, así que la fase sí afecta
+a $T_{op}$. (Con dos grupos, $F_0$ es igual a $t_0^2$ de la prueba $t$ de dos
+muestras: $@@A1t@@^2=@@A1t2@@$.)
+
+\begin{idea}[El ANOVA es una regresión]
+Una regresión de $T_{op}$ solo con la indicadora $z$ da
+$\hat y=@@A1Rzcero@@+@@A1Rzb@@\,z$ y $F_0=@@A1RzF@@$: el mismo ANOVA. El
+intercepto es la media basal y la pendiente es la diferencia de medias
+(problema~10-14 de Montgomery). La diferencia es que el ANOVA no corrige por el
+clima: los @@A1dif@@~°C mezclan el efecto del sistema con el cambio de clima.
+Por eso el resultado que vale es el $\hat\beta_2=@@M2bdos@@$~°C del
+modelo~2.
+\end{idea}
+
+\subsection{Dos factores: fase \texorpdfstring{$\times$}{x} horario}
+\begin{table}[H]
+\centering\small
+\caption{ANOVA de dos factores (sumas de cuadrados tipo II; diseño @@A2nota@@).}
+@@A2tabla@@
+\end{table}
+
+Los dos efectos principales son significativos ($F_0=@@A2FA@@$ para la fase y
+@@A2FB@@ para el horario). La interacción no lo es al 5\,\% ($F_0=@@A2FAB@@$,
+$P=@@A2pAB@@$): el aumento por el sistema es parecido en los tres horarios
+(mañana @@A2dMan@@, tarde @@A2dTar@@ y noche @@A2dNoc@@~°C, sin corregir por
+clima). Esto concuerda con las rectas paralelas del modelo~2.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figuras/caso_anova.png}
+\caption{Medias por fase y horario (izquierda) y diagramas de caja (B~=~Basal, A~=~Activo; M, T, N~=~mañana, tarde, noche).}
+\end{figure}
+
+\subsection{Un factor: zona (fase activa)}
+\begin{table}[H]
+\centering\small
+\caption{ANOVA de $T_{op}$ por zona en la fase activa.}
+@@A3tabla@@
+\end{table}
+
+Las medias son P1~=~@@A3mP1@@, P2~=~@@A3mP2@@ y P3~=~@@A3mP3@@~°C
+($F_0=@@A3F@@$, $P=@@A3p@@$). La prueba de Tukey (sec.~3-5.7) da:
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lrcrc}
+\toprule
+Par & Diferencia & IC 95\,\% & $P$ ajustado & ¿Difieren?\\
+\midrule
+@@A3tukey@@
+\bottomrule
+\end{tabular}
+\end{table}
+
+El piso también está más caliente en P3 (P1~=~@@A3pP1@@, P2~=~@@A3pP2@@ y
+P3~=~@@A3pP3@@~°C). Si además se controla por $T_{ext}$ (análisis de
+covarianza), la zona da $F_0=@@A3cF@@$ ($P=@@A3cp@@$).
+
+% ---------------------------------------------------------------------
+\section{Conclusiones del caso}
+% ---------------------------------------------------------------------
+\begin{enumerate}[leftmargin=*]
+\item El método adecuado es la \textbf{regresión lineal múltiple con una
+      variable indicadora} para la fase, porque permite medir el efecto del
+      sistema descontando el clima. El ANOVA sirve de verificación, pero no
+      corrige por $T_{ext}$.
+\item A igual temperatura exterior, el piso radiante activo eleva $T_{op}$ en
+      \textbf{@@M2bdos@@~°C} (IC~95\,\%: @@M2icA@@ a @@M2icB@@~°C). El modelo
+      explica el @@M2Rpct@@\,\% de la variabilidad.
+\item El efecto es el mismo con cualquier clima (interacción no significativa,
+      $P=@@M2iFp@@$) y en cualquier horario (interacción fase $\times$ horario,
+      $P=@@A2pAB@@$).
+\item En la fase activa, la temperatura del piso y la exterior explican el
+      @@M3Rpct@@\,\% de $T_{op}$: cada grado de más en el piso aporta @@M3buno@@~°C.
+\item Aun con el sistema, en una madrugada a 0~°C se espera $T_{op}\approx
+      @@M2yceroA@@$~°C, todavía por debajo de los rangos de confort habituales
+      (alrededor de 18--20~°C). Esto sirve para dimensionar o ajustar la
+      operación del sistema.
+\item Para el análisis se usaron bloques (promedios por zona, horario y día),
+      porque las lecturas cada 5~min no son independientes ($DW=@@DWraw@@$).
+\end{enumerate}

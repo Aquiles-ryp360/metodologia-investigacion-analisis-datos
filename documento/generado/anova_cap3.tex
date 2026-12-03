@@ -1,0 +1,128 @@
+% =====================================================================
+% PARTE IV. ANOVA DE UN FACTOR Y SU MODELO DE REGRESIÓN (cap. 3)
+% Generado por python/anova_cap3.py. No editar documento/generado/.
+% =====================================================================
+\chapter{ANOVA de un factor y su modelo de regresión}
+\label{cap:anova}
+
+\section{Ejemplo 3-1: resistencia a la tensión}
+\begin{enunciado}
+Se quiere saber si el peso porcentual de algodón en una fibra sintética afecta
+su resistencia a la tensión. Se ensayaron 5 niveles (15 a 35\,\%) con 5
+réplicas en orden aleatorio (Montgomery, 2004, p.~71).
+\end{enunciado}
+
+\begin{center}\small
+\begin{tabular}{r*{5}{r}rr}
+\toprule
+\% algodón & \multicolumn{5}{c}{Resistencia (lb/pulg$^2$)} & $y_{i\cdot}$ & $\bar y_{i\cdot}$\\
+\midrule
+15 & 7 & 7 & 15 & 11 & 9 & 49 & 9.8\\
+20 & 12 & 17 & 12 & 18 & 18 & 77 & 15.4\\
+25 & 14 & 18 & 18 & 19 & 19 & 88 & 17.6\\
+30 & 19 & 25 & 22 & 19 & 23 & 108 & 21.6\\
+35 & 7 & 10 & 11 & 15 & 11 & 54 & 10.8\\
+\midrule
+\multicolumn{6}{r}{} & $y_{\cdot\cdot}=376$ & $\bar y_{\cdot\cdot}=15.04$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paso{Sumas de cuadrados}
+\[
+SS_T=\sum\sum y_{ij}^2-\frac{y_{\cdot\cdot}^2}{N}=6\,292-\frac{(376)^2}{25}=636.96
+\]
+\[
+SS_{\text{Trat}}=\frac1n\sum y_{i\cdot}^2-\frac{y_{\cdot\cdot}^2}{N}=\frac{30\,654}{5}-\frac{(376)^2}{25}=475.76,
+\qquad SS_E=SS_T-SS_{\text{Trat}}=161.20
+\]
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Fuente & $SS$ & g.l. & $MS$ & $F_0$ & Valor $P$\\
+\midrule
+\% de algodón & 475.76 & 4 & 118.94 & 14.76 & <0.0001\\
+Error & 161.20 & 20 & 8.06 & & \\
+Total & 636.96 & 24 & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+$F_0=14.76>F_{0.05,4,20}=2.87$: el porcentaje de algodón afecta la
+resistencia media. (Igual a la Tabla~3-4 del libro.)
+
+\paso{¿Qué niveles difieren? Tukey (sec.~3-5.7)}
+$q_{0.05}(5,20)=4.23$ y $T_{0.05}=q\sqrt{MS_E/n}=5.37$. Dos medias difieren
+si su diferencia pasa de 5.37 (con LSD de Fisher el límite sería
+3.75).
+\begin{center}\small
+\begin{tabular}{lrrc}
+\toprule
+Par & Diferencia & $P$ ajustado & ¿Difieren?\\
+\midrule
+15 -- 20 & 5.6 & 0.0385 & Sí\\
+15 -- 25 & 7.8 & 0.0026 & Sí\\
+15 -- 30 & 11.8 & <0.0001 & Sí\\
+15 -- 35 & 1.0 & 0.9798 & No\\
+20 -- 25 & 2.2 & 0.7372 & No\\
+20 -- 30 & 6.2 & 0.0189 & Sí\\
+20 -- 35 & -4.6 & 0.1163 & No\\
+25 -- 30 & 4.0 & 0.2101 & No\\
+25 -- 35 & -6.8 & 0.0091 & Sí\\
+30 -- 35 & -10.8 & 0.0001 & Sí\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paso{Supuestos}
+Residuos $e_{ij}=y_{ij}-\bar y_{i\cdot}$: Shapiro--Wilk $W=0.9439$
+($P=0.1818$); Bartlett para igualdad de varianzas $\chi^2_0=0.933$
+($P=0.9198$). Se cumplen los supuestos.
+
+\section{El factor es cuantitativo: modelo de regresión (sec.~3-5.1)}
+El ANOVA dice \emph{que} hay diferencias, pero no da una ecuación para
+interpolar (por ejemplo, para 27\,\% de algodón). Como el factor es
+cuantitativo, se ajustan polinomios por mínimos cuadrados, igual que en el
+capítulo~10.
+
+\begin{center}\small
+\begin{tabular}{crrrrr}
+\toprule
+Grado & $SS_R$ & Aumento de $SS_R$ & $F_0=\text{aumento}/MS_E$ & Valor $P$ & $R^2$\\
+\midrule
+1 & 33.62 & 33.62 & 4.17 & 0.0545 & 0.0528\\
+2 & 376.83 & 343.21 & 42.58 & <0.0001 & 0.5916\\
+3 & 441.81 & 64.98 & 8.06 & 0.0101 & 0.6936\\
+4 & 475.76 & 33.95 & 4.21 & 0.0535 & 0.7469\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{resultado}
+Cuadrático: $\hat y=-39.9886+4.5926\,x+(-0.0886)\,x^2$.\\
+Cúbico: $\hat y=62.6114+(-9.0114)\,x+0.4814\,x^2+(-0.0076)\,x^3$ (igual que el libro).
+\end{resultado}
+
+Con 5 niveles, el polinomio de grado~4 pasa exactamente por las 5 medias y su
+$SS_R$ es igual a $SS_{\text{Trat}}=475.76$: \textbf{el ANOVA es la
+regresión con el modelo más flexible posible}. Los aumentos de $SS_R$ son la
+partición de $SS_{\text{Trat}}$ en componentes lineal, cuadrático, cúbico y
+cuártico. El cúbico es significativo y su falta de ajuste no lo es
+($SS_{LOF}=33.95$, $F_0=4.21<F_{0.05,1,20}=4.35$), así que
+basta con el modelo cúbico. Su máximo está en $x\approx 28.2$\,\% de algodón,
+con $\hat y\approx 20.90$~lb/pulg$^2$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\linewidth]{figuras/anova_algodon.png}
+\caption{Datos del Ejemplo 3-1 con los ajustes cuadrático y cúbico (como la Figura~3-10 del libro).}
+\end{figure}
+
+\begin{idea}[Qué método elegir]
+El factor es \textbf{cualitativo} (operador, marca, zona): se usa ANOVA y
+comparaciones múltiples. El factor es \textbf{cuantitativo} (temperatura,
+\%, tiempo): ANOVA para saber si influye y \textbf{regresión} para tener el
+modelo empírico. Se pueden mezclar los dos tipos: los cualitativos entran a la
+regresión como variables indicadoras (capítulo~\ref{cap:caso}).
+\end{idea}

@@ -19,6 +19,10 @@ Análisis de datos – Metodología de la Investigación (UNA Puno) · 3 de dici
 
 - **Bloque:** promedio de cada zona (P1, P2 y P3) en cada horario de cada día. Las lecturas cada 5 min no son independientes: con ellas, el estadístico de Durbin-Watson da 0.24.
 - **Ventana horaria:** en E3 se quitaron las lecturas de 07:05, 07:10, 14:35, 14:40, 22:05 y 22:10. Así las tres etapas cubren la misma ventana: 05:00–07:00, 12:30–14:30 y 20:00–22:00.
+- **Sensores de piso:**
+  - **T_piso_A** mide la superficie del piso radiante, dentro de la habitación.
+  - **T_piso_B** mide el piso de afuera, sin calefacción; sirve como referencia.
+  - **T_piso_AB** solo existe en E3, con valores intermedios entre A y B. Falta confirmar dónde está.
 - **Columna "Fase" de los Excel:** E1 y E2 aparecen las dos como `Basal`, aunque difieren en el aislante. Para el análisis hay que usar la etapa, no esa columna.
 
 ## 2. Qué mide cada comparación
@@ -124,7 +128,7 @@ El mismo modelo, aplicado a otras variables:
 |---|---|---|
 | T_aire_int (°C) | −0.13 (p = 0.58) | +2.76 (p < 0.001) |
 | T_piso_A (°C) | −0.32 (p = 0.63) | +9.15 (p < 0.001) |
-| T_piso_B (°C) | −0.11 (p = 0.80) | +0.85 (p = 0.037) |
+| T_piso_B (°C), piso de afuera | −0.11 (p = 0.80) | +0.85 (p = 0.037) |
 | H_rel_int (%) | −3.04 (p = 0.054) | −3.07 (p = 0.036) |
 
 **ANOVA tipo II del modelo:**
@@ -134,6 +138,8 @@ El mismo modelo, aplicado a otras variables:
 | Etapa | 190.5 | < 0.001 | 0.64 |
 | T_aire_ext | 53.7 | < 0.001 | 0.20 |
 | Horario | 24.7 | < 0.001 | 0.19 |
+
+El piso A (dentro de la habitación) sube 9.15 °C, y el piso B (afuera) apenas 0.85 °C. El calor se queda en la habitación, y el piso B funciona como control: confirma que la subida del piso A se debe al sistema y no al clima.
 
 La variable que más influye es la etapa, y dentro de ella el piso radiante. La pendiente de T_ext es la misma en las tres etapas (F = 1.02, p = 0.36): el clima afecta igual al interior con aislante o sin él.
 
@@ -149,7 +155,7 @@ La variable que más influye es la etapa, y dentro de ella el piso radiante. La 
 - **E2 tiene solo 3 días (27 bloques).** El IC del aislante (±0.55 °C) no permite descartar efectos más pequeños que unos 0.5 °C.
 - **Las etapas fueron sucesivas (agosto y luego setiembre), no intercaladas.** La regresión controla la temperatura exterior, pero no la radiación solar ni el viento.
 - **No hay una etapa con piso radiante y sin aislante.** No se sabe cuánto del efecto del piso depende del aislante.
-- **Falta indicar dónde están los sensores de piso A, AB y B.** El piso B casi no responde al sistema.
+- **Falta confirmar la ubicación del sensor AB.**
 - **El aislante solo está en el techo.** Los muros, las ventanas y el piso siguen sin aislar, y por ahí se sigue perdiendo calor.
 - **El 10 de agosto (E1), el piso A promedió 12.3 °C**, frente a unos 7 °C los demás días. Hay que revisar ese sensor.
 

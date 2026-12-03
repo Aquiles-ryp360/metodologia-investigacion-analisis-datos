@@ -9,12 +9,15 @@ Universidad Nacional del Altiplano — Puno, Escuela Profesional de Ingeniería 
 
 | Capítulo | Tema |
 |---|---|
-| 1 | ¿Qué método usar? Tabla de decisión y respuesta para los datos de campo |
-| 2 | Teoría del capítulo 10: mínimos cuadrados, ANOVA de la regresión, pruebas *t*, IC, residuos, falta de ajuste, variables indicadoras |
-| 3 | **Caso de estudio:** datos de campo de calefacción por piso radiante (fase Basal frente a Activo) |
-| 4 | Solucionario: Ejemplo 10-1 y problemas 10-1 a 10-9, 10-12, 10-13 y 10-14 |
-| 5 | ANOVA de un factor (Ejemplo 3-1) y su modelo de regresión polinomial |
-| 6 | Procedimiento paso a paso para el examen |
+| 1 | Introducción: objetivo, conceptos básicos, qué método usar |
+| 2 | **Planteamiento de la recolección:** campañas, protocolo diario, zonas, variables, fórmulas ISO 7726 verificadas, calidad de datos, supuestos |
+| 3 | **Comportamiento de los datos:** un día típico, perfiles dentro de la sesión, sistema de calefacción, zonas |
+| 4 | Regresión lineal paso a paso: 2 ejemplos a mano con 6 bloques, verificados con software, y luego con todos los datos |
+| 5 | ANOVA paso a paso: a mano y con todos los datos |
+| 6 | Conclusiones y recomendaciones para futuras mediciones |
+| Anexo A | Uso del software (Python, Google Colab, Excel) |
+| Anexo B | Código comentado: cada línea con su fórmula |
+| Anexos C–F | Material de apoyo de Montgomery: fórmulas del cap. 10, solucionario, Ejemplo 3-1 y guía para el examen |
 
 ## Resultado principal (caso de estudio)
 
@@ -37,9 +40,9 @@ datos/
 python/
   regresion.py               mínimos cuadrados matriciales (ec. 10-12 a 10-61)
   datos_campo.py             lectura de los Excel y armado de bloques
-  caso_piso_radiante.py      capítulo 3
-  solucionario_cap10.py      capítulo 4
-  anova_cap3.py              capítulo 5
+  analisis_datos.py          capítulos 2 a 6 (datos de campo)
+  solucionario_cap10.py      anexo D
+  anova_cap3.py              anexo E
   generar_todo.py            ejecuta todo
 documento/
   main.tex                   documento principal

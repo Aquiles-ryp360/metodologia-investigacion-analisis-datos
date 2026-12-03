@@ -1,0 +1,116 @@
+% =====================================================================
+% CAPÍTULO: ANOVA PASO A PASO
+% =====================================================================
+\chapter{Análisis de varianza (ANOVA) paso a paso}
+\label{cap:anova}
+
+\section{La idea}
+El ANOVA responde: \emph{¿las medias de varios grupos son iguales?} Por
+ejemplo, ¿la $T_{op}$ media es igual en la fase basal y en la activa? Para
+eso compara dos variaciones:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Entre grupos}: cuánto se separan las medias de los grupos.
+\item \textbf{Dentro de los grupos}: cuánto varían los datos de un mismo grupo (el ``ruido'').
+\end{itemize}
+Si la variación entre grupos es mucho mayor que el ruido, las medias
+difieren. El cociente de las dos es el estadístico $F_0$.
+
+\section{Ejemplo a mano: los mismos 6 bloques}
+Se usan los 6 bloques del ejemplo~2 (sección~\ref{sec:ej2}), agrupados por fase:
+Basal = \{@@aB@@\} y Activo = \{@@aA@@\} ($a=2$ grupos, $n=3$ por grupo, $N=6$).
+
+\paso{Paso 1. Totales y medias}
+\[
+y_{B\cdot}=@@aTB@@,\quad \bar y_B=@@amB@@;\qquad
+y_{A\cdot}=@@aTA@@,\quad \bar y_A=@@amA@@;\qquad
+y_{\cdot\cdot}=@@aT@@
+\]
+\paso{Paso 2. Sumas de cuadrados}
+\[
+SS_T=\sum\sum y_{ij}^2-\frac{y_{\cdot\cdot}^2}{N}=@@aSy2@@-\frac{(@@aT@@)^2}{6}=@@aSy2@@-@@aT2N@@=@@aSST@@
+\]
+\[
+SS_{\text{Fase}}=\frac{\sum y_{i\cdot}^2}{n}-\frac{y_{\cdot\cdot}^2}{N}=\frac{@@aTB@@^2+@@aTA@@^2}{3}-@@aT2N@@=@@aSyi2n@@-@@aT2N@@=@@aSStr@@
+\]
+\[
+SS_E=SS_T-SS_{\text{Fase}}=@@aSSE@@
+\]
+\paso{Paso 3. Tabla ANOVA}
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Fuente & $SS$ & g.l. & $MS$ & $F_0$\\
+\midrule
+Fase & @@aSStr@@ & $a-1=1$ & @@aMStr@@ & @@aF@@\\
+Error & @@aSSE@@ & $N-a=4$ & @@aMSE@@ & \\
+Total & @@aSST@@ & 5 & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+$F_0=@@aF@@<F_{0.05;1;4}=@@aFc@@$ ($P=@@apF@@$): \textbf{no se puede afirmar
+que las medias difieran}.
+
+\begin{cuidado}[¿Por qué el ANOVA no detecta el efecto y la regresión sí?]
+Con los mismos 6 datos, la regresión con $T_{ext}$ dio un efecto del sistema
+significativo ($t_0=@@m1t2@@$, $P=@@m1p2@@$). El ANOVA, en cambio, deja la
+diferencia de horario (mañana, tarde, noche) dentro del ``ruido'':
+$MS_E=@@aMSE@@$ es enorme comparado con el $MS_E=@@m1MSE@@$ de la regresión. La
+regresión \emph{explica} esa variación con $T_{ext}$ y la saca del error, así
+que el efecto del sistema queda a la vista.
+
+\textbf{Lección:} cuando hay una variable que influye mucho y no es la que
+interesa (aquí, el clima), hay que incluirla en el modelo. Por eso el método
+principal es la regresión y el ANOVA es un complemento.
+\end{cuidado}
+
+\section{Con todos los datos}
+\subsection{Un factor: fase}
+\begin{table}[H]
+\centering\small
+\caption{ANOVA de $T_{op}$ por fase (@@M1n@@ bloques).}
+@@A1tabla@@
+\end{table}
+Con todos los bloques sí hay diferencia: $F_0=@@A1F@@>F_{0.05;1;214}=@@A1Fc@@$.
+La fase activa es @@A1dif@@~°C más caliente en promedio, sin descontar el
+clima.
+
+\begin{idea}[El ANOVA también es una regresión]
+Una regresión de $T_{op}$ solo con la indicadora $z$ da
+$\hat T_{op}=@@mOpB@@+@@A1dif@@\,z$ y el mismo $F_0=@@A1F@@$. El intercepto es la
+media basal y la pendiente es la diferencia de medias. ANOVA y regresión son
+el mismo modelo lineal; la regresión permite además agregar variables
+continuas como $T_{ext}$.
+\end{idea}
+
+\subsection{Dos factores: fase y horario}
+\begin{table}[H]
+\centering\small
+\caption{ANOVA de dos factores (sumas de cuadrados tipo II, porque los grupos no tienen el mismo tamaño).}
+@@A2tabla@@
+\end{table}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item El \textbf{horario} es el factor que más pesa: explica el @@A2pctB@@\,\%
+      de la variación total ($F_0=@@A2FB@@$). La fase explica el @@A2pctA@@\,\%
+      ($F_0=@@A2FA@@$).
+\item La \textbf{interacción} no es significativa al 5\,\% ($F_0=@@A2FAB@@$,
+      $P=@@A2pAB@@$): el sistema aporta parecido en los tres horarios.
+\end{itemize}
+
+\subsection{Zona y fase}
+Se analiza la diferencia de cada zona respecto del promedio de su sesión
+(tabla~\ref{tab:zonas}):
+\begin{table}[H]
+\centering\small
+\caption{ANOVA de la desviación por zona.}
+@@A3tabla@@
+\end{table}
+La \textbf{interacción fase $\times$ zona} es muy significativa
+($F_0=@@A3Fint@@$, $P=@@A3pint@@$): las zonas solo se diferencian cuando el
+sistema está encendido, lo que confirma la explicación del tiempo de
+calentamiento (sección~\ref{sec:zonas}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figuras/anova_interacciones.png}
+\caption{Gráficas de interacción. Líneas paralelas significan que no hay interacción.}
+\end{figure}

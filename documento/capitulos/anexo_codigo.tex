@@ -1,0 +1,29 @@
+% =====================================================================
+\chapter{Código comentado}
+\label{ap:codigo}
+% =====================================================================
+Cada línea de cálculo indica en un comentario la fórmula que aplica y, cuando
+corresponde, el número de ecuación de Montgomery (2004, cap.~10). El código
+está en el repositorio:
+\begin{center}\small\url{https://github.com/Aquiles-ryp360/metodologia-investigacion-analisis-datos}\end{center}
+
+\section{\texttt{regresion.py}: las fórmulas}
+\lstinputlisting[language=Python]{../python/regresion.py}
+
+\section{\texttt{datos\_campo.py}: lectura de datos y fórmulas ISO 7726}
+\lstinputlisting[language=Python]{../python/datos_campo.py}
+
+\section{Estructura del repositorio}
+\begin{lstlisting}
+datos/
+  excel/                     archivos originales de campo (3, 7 y 14 días)
+  piso_radiante_bloques.csv  bloques (día x horario x zona), generado
+  *.csv                      datos de los ejemplos y problemas del libro
+python/                      código (ver Anexo A)
+documento/
+  main.tex                   documento principal
+  capitulos/                 texto fijo (introducción, anexos)
+  plantillas/                texto con marcadores @@clave@@
+  generado/                  plantillas con los números ya puestos
+  figuras/                   figuras generadas
+\end{lstlisting}

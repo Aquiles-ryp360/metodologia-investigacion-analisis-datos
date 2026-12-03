@@ -1,0 +1,259 @@
+% =====================================================================
+% CAPÍTULO: PLANTEAMIENTO DE LA RECOLECCIÓN DE DATOS
+% Plantilla: los @@...@@ los llena python/analisis_datos.py
+% =====================================================================
+\chapter{Planteamiento: cómo se recolectaron los datos}
+\label{cap:recoleccion}
+
+Antes de cualquier cálculo hay que entender \emph{de dónde salen los
+números}: qué se midió, dónde, cuándo y cómo. Todo lo de este capítulo se
+dedujo de los propios archivos Excel. Lo que no se puede saber con certeza
+desde los datos se marca como \textbf{supuesto}.
+
+\section{¿Qué se quería averiguar?}
+La vivienda tiene un sistema de \textbf{calefacción por piso radiante}: un
+caldero calienta agua que circula por tuberías enterradas en el piso; el piso
+se calienta y entrega calor al ambiente, sobre todo por radiación.
+
+\begin{idea}[Pregunta de investigación]
+¿Cuánto mejora la temperatura dentro de la vivienda cuando el sistema está
+funcionando, comparada con la situación sin sistema?
+\end{idea}
+
+Para responderla se midió en dos situaciones (o \textbf{fases}):
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Fase Basal}: sistema apagado. Es la referencia, la línea base de cómo
+      se comporta la vivienda por sí sola.
+\item \textbf{Fase Activo}: sistema encendido.
+\end{itemize}
+Comparar las dos fases indica el efecto del sistema. Este tipo de estudio se
+llama \textbf{antes y después} (o pre--post).
+
+\section{Las tres campañas de medición}
+
+\begin{table}[H]
+\centering\small
+\caption{Archivos de datos.}
+\label{tab:archivos}
+\begin{tabular}{lllrrr}
+\toprule
+Archivo & Fase & Fechas (2026) & Días & Sesiones & Lecturas\\
+\midrule
+\texttt{7\_dias\_oficial.xlsx}  & Basal  & 10 al 16 de agosto & 7 & 21 & 525\\
+\texttt{3\_dias\_oficial.xlsx}  & Basal  & 24 al 26 de agosto & 3 & 9 & 225\\
+\texttt{14\_dias\_oficial.xlsx} & Activo & 11 al 24 de setiembre & 14 & 42 & 1134\\
+\midrule
+Total & & & 24 & 72 & 1884\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figuras/rec_calendario.png}
+\caption{Calendario de las campañas: 10 días sin sistema y 14 días con sistema.}
+\end{figure}
+
+La fase basal se midió en dos tandas: 7 días y luego 3 días más. La tanda de 3
+días ya tenía instalados los sensores del caldero y de la tubería, que marcan
+temperaturas cercanas a las del ambiente (caldero $\approx$ 12.0~°C,
+tubería $\approx$ 12.2~°C), lo que confirma que el sistema estaba
+apagado. En el análisis las dos tandas se juntan como fase basal: 10 días.
+
+\section{El protocolo de cada día}
+
+Cada día se hicieron \textbf{tres sesiones} de medición de unas 2 horas:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figuras/rec_protocolo.png}
+\caption{Protocolo diario: tres sesiones y, dentro de cada una, el recorrido por las zonas P1, P2 y P3.}
+\label{fig:protocolo}
+\end{figure}
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Mañana} (05:00--07:10): la hora más fría, antes del amanecer.
+\item \textbf{Tarde} (12:30--14:40): la hora más caliente.
+\item \textbf{Noche} (20:00--22:10): el ambiente se está enfriando.
+\end{itemize}
+
+Dentro de cada sesión se registró \textbf{una lectura cada 5 minutos}:
+25 lecturas por sesión en la fase basal y 27 en la activa (que se
+extiende 10 minutos más).
+
+\subsection{Las zonas se miden una tras otra, no al mismo tiempo}
+En cada hora del archivo aparece \emph{una sola} zona. Es decir, hay
+\textbf{un solo equipo de medición} que se traslada:
+
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+ & P1 & P2 & P3\\
+\midrule
+Horario en la mañana & 05:00--05:40 & 05:45--06:20 & 06:25--07:00 (07:10)\\
+Lecturas por sesión, fase basal & 9 & 8 & 8\\
+Lecturas por sesión, fase activa & 9 & 8 & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{cuidado}[Consecuencia importante]
+La zona y la hora están \textbf{mezcladas}. P3 siempre se mide al final de
+la sesión. Si P3 sale más caliente puede ser porque está en otro lugar de la
+casa o porque se midió más tarde, cuando el sistema ya llevaba más tiempo
+encendido. Esto se analiza en la sección~\ref{sec:zonas}.
+\end{cuidado}
+
+\subsection{Cómo se ordenan los datos}
+Los datos tienen una estructura \textbf{jerárquica}, es decir, por niveles:
+
+\begin{table}[H]
+\centering\small
+\caption{Niveles de los datos.}
+\label{tab:niveles}
+\begin{tabular}{lll}
+\toprule
+Nivel & Cuántos hay & Ejemplo\\
+\midrule
+Fase & 2 & Basal, Activo\\
+Día & 10 + 14 = 24 & 10/08/2026\\
+Sesión (día $\times$ horario) & 30 + 42 = 72 & 10/08 mañana\\
+\textbf{Bloque} (sesión $\times$ zona) & 90 + 126 = 216 & 10/08 mañana P1\\
+Lectura (cada 5 min) & 1884 & 10/08 05:00 P1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El \textbf{bloque} (el promedio de una zona en una sesión) es la unidad que se
+usa en los análisis. La sección~\ref{sec:porquebloques} explica por qué.
+
+\section{Las variables}
+
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\caption{Columnas de los archivos. M = medida con sensor; C = calculada a partir de otras.}
+\label{tab:variables}
+\begin{tabular}{>{\raggedright}p{2.6cm} >{\raggedright}p{6.6cm} c c >{\raggedright\arraybackslash}p{2.2cm}}
+\toprule
+Columna & Qué representa & Unidad & M/C & Archivos\\
+\midrule
+\multicolumn{5}{l}{\textit{Identificación}}\\
+\texttt{Id\_Registro} & Número correlativo de la lectura & -- & -- & todos\\
+\texttt{Fecha}/\texttt{FECHAS} & Día de la medición & -- & -- & todos\\
+\texttt{Horario}, \texttt{Hora} & Sesión (mañana, tarde, noche) y hora exacta & -- & -- & todos\\
+\texttt{Fase} & Basal o Activo & -- & -- & todos\\
+\texttt{ZONA} & Lugar donde está el equipo: P1, P2 o P3 & -- & -- & todos\\
+\midrule
+\multicolumn{5}{l}{\textit{Ambiente interior}}\\
+\texttt{T\_aire\_int} & Temperatura del aire ($T_a$) & °C & M & todos\\
+\texttt{T\_glob\_int} & Temperatura de globo ($T_g$): un termómetro dentro de una esfera negra, que capta también la radiación & °C & M & todos\\
+\texttt{T\_radc\_int} & Temperatura radiante media ($T_r$): la temperatura ``promedio'' de las superficies que rodean a la persona (piso, paredes, techo) & °C & C & todos\\
+\texttt{T\_op\_int} & Temperatura operativa ($T_{op}$): combina aire y radiación; es la que \emph{siente} una persona & °C & C & todos\\
+\texttt{H\_rel\_int} & Humedad relativa del aire & \% & M & todos\\
+\midrule
+\multicolumn{5}{l}{\textit{Piso}}\\
+\texttt{T\_piso\_A} & Temperatura superficial del piso, punto A & °C & M & todos\\
+\texttt{T\_piso\_B} & Temperatura superficial del piso, punto B & °C & M & todos\\
+\texttt{T\_piso\_AB} & Punto intermedio entre A y B & °C & M & 14 días\\
+\midrule
+\multicolumn{5}{l}{\textit{Sistema de calefacción}}\\
+\texttt{T\_cald\_int} & Temperatura en el caldero & °C & M & 3 y 14 días\\
+\texttt{T\_tub\_ing} & Agua en la tubería que \emph{ingresa} al piso & °C & M & 3 y 14 días\\
+\texttt{T\_tub\_sal} & Agua en la tubería que \emph{sale} del piso & °C & M & 3 y 14 días\\
+\midrule
+\multicolumn{5}{l}{\textit{Exterior}}\\
+\texttt{T\_aire\_ext} & Temperatura del aire exterior ($T_{ext}$) & °C & M & todos\\
+\texttt{T\_glob\_ext} & Temperatura de globo exterior & °C & M & todos\\
+\texttt{H\_rel\_ext} & Humedad relativa exterior & \% & M & todos\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Las dos variables calculadas, con un ejemplo a mano}
+\label{sec:formulas}
+Se comprobó que \texttt{T\_radc\_int} y \texttt{T\_op\_int} no son
+mediciones: salen de fórmulas de la norma ISO~7726 (instrumentos para medir el
+ambiente térmico).
+
+\paso{Temperatura radiante media (convección natural)}
+\[
+T_r=\left[(T_g+273.15)^4+\frac{0.25\times10^{8}}{\varepsilon}\left(\frac{|T_g-T_a|}{D}\right)^{1/4}(T_g-T_a)\right]^{1/4}-273.15
+\]
+con $D=0.04$~m (globo de 40~mm de diámetro) y $\varepsilon=0.95$ (emisividad del
+globo negro). Los valores de $D$ y $\varepsilon$ no figuran en los archivos;
+se dedujeron porque son los únicos que reproducen la columna exactamente.
+
+\paso{Ejemplo: primera fila del archivo de 7 días (2026-08-10, 05:00, P1)}
+Datos: $T_a=7.7$~°C y $T_g=9.6$~°C.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item Diferencia: $T_g-T_a=9.6-7.7=1.9$~°C.
+\item Globo en kelvin: $T_g+273.15=282.75$~K, y a la cuarta: $(282.75)^4=\ensuremath{6.39\times10^{9}}$.
+\item Raíz cuarta: $(|1.9|/0.04)^{1/4}=(47.50)^{1/4}=2.6253$.
+\item Término de convección: $\dfrac{0.25\times10^8}{0.95}\times 2.6253\times 1.9 = \ensuremath{2.63\times10^{7}}\times 2.6253\times 1.9 = \ensuremath{1.31\times10^{8}}$.
+\item Suma: $\ensuremath{6.39\times10^{9}}+\ensuremath{1.31\times10^{8}}=\ensuremath{6.52\times10^{9}}$.
+\item Raíz cuarta y de vuelta a °C: $(\ensuremath{6.52\times10^{9}})^{1/4}=284.191$~K $\Rightarrow$ $T_r=284.191-273.15=\mathbf{11.041}$~°C.
+\end{enumerate}
+El archivo dice $T_r=11.041$~°C. \checkmark
+
+\paso{Temperatura operativa}
+\[
+T_{op}=\frac{T_a+T_r}{2}=\frac{7.7+11.041}{2}=\mathbf{9.370}~\text{°C}
+\qquad(\text{archivo: } 9.370~\text{°C})\ \checkmark
+\]
+Esta forma simple (el promedio) es válida cuando el aire casi no se mueve
+(velocidad menor a unos 0.2~m/s), como dentro de una vivienda.
+
+Revisadas las 1884 filas, la diferencia máxima con las fórmulas es
+$2\times10^{-13}$~°C para $T_r$ y 0.0~°C para $T_{op}$: solo redondeo
+del computador. El código está en \texttt{python/datos\_campo.py}
+(funciones \texttt{temperatura\_radiante\_media} y \texttt{temperatura\_operativa}).
+
+\begin{idea}[¿Qué variable se analiza?]
+La \textbf{respuesta} $y$ es la temperatura operativa interior $T_{op}$,
+porque es la que mejor representa la sensación térmica de una persona. Un piso
+radiante calienta sobre todo por radiación, y eso lo capta $T_{op}$ pero no la
+temperatura del aire sola.
+\end{idea}
+
+\section{Calidad de los datos}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Sin filas vacías en las variables ambientales.} Todas las
+      lecturas tienen datos interiores, del piso y exteriores.
+\item \textbf{Faltan datos del caldero y la tubería en la fase activa:}
+      252 lecturas, siempre las últimas 6 de cada sesión
+      (en la mañana, de 06:45 a 07:10). Probablemente el caldero
+      se apagaba o se retiraban esos sensores al final; es un supuesto.
+\item \textbf{El archivo de 7 días no tiene columnas del sistema} y solo el de
+      14 días tiene \texttt{T\_piso\_AB}.
+\item \textbf{Formatos distintos entre archivos:} la columna de fecha se llama
+      \texttt{Fecha} o \texttt{FECHAS}, y los horarios aparecen como ``Mañana'',
+      ``tarde'' o ``noche''. El código los unifica.
+\item \textbf{Un valor raro:} el 2026-08-26 a las 06:55, la
+      tubería de ingreso marca 20.1~°C con el sistema apagado (lo
+      normal ese día es 12.3~°C). Es casi seguro un error del sensor.
+      No afecta los análisis, porque las variables del sistema solo se usan en
+      la fase activa.
+\end{itemize}
+
+\section{Supuestos y limitaciones del diseño}
+\label{sec:supuestos}
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \textbf{Las fases se midieron en semanas distintas} (agosto y
+      setiembre). Si en setiembre hizo menos frío, una parte de la diferencia
+      se debería al clima y no al sistema. Por eso hace falta \emph{controlar}
+      por la temperatura exterior (cap.~\ref{cap:regresion}).
+\item \textbf{No es un experimento aleatorizado.} No se sortearon los días con
+      y sin sistema. Lo que se mide es una asociación; para hablar de efecto
+      del sistema se asume que nada más cambió entre agosto y setiembre (por
+      ejemplo, el uso de la vivienda, sus ocupantes o las ventanas).
+\item \textbf{El sistema se enciende al inicio de cada sesión} (se ve en el
+      cap.~\ref{cap:comportamiento}). Lo que se mide en la fase activa es el
+      período de calentamiento, no un régimen estable.
+\item \textbf{Zona y hora mezcladas}, por el equipo único que se traslada.
+\item \textbf{Las mediciones cubren 6 horas del día} (tres sesiones de 2~h).
+      No se sabe qué pasa en las horas sin medición.
+\item \textbf{Interpretación de columnas:} el significado de \texttt{T\_cald},
+      \texttt{T\_tub\_ing/sal} y de los puntos A y B del piso se dedujo de
+      sus valores. Conviene confirmarlo con quien instaló los sensores.
+\end{enumerate}

@@ -1,0 +1,175 @@
+% =====================================================================
+\chapter{Uso del software}
+\label{ap:software}
+% =====================================================================
+Todos los cálculos se hicieron en \textbf{Python}, un lenguaje gratuito muy
+usado en ingeniería y ciencia de datos. Al final de este anexo se indica cómo
+hacer lo mismo en \textbf{Excel}.
+
+\section{Qué se necesita}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{>{\raggedright}p{3cm} >{\raggedright\arraybackslash}p{11cm}}
+\toprule
+Componente & Para qué sirve\\
+\midrule
+Python 3.10 o superior & El lenguaje.\\
+\texttt{pandas} & Leer los Excel y manejar tablas.\\
+\texttt{numpy} & Matrices: $\mathbf X'\mathbf X$, inversas, productos.\\
+\texttt{scipy} & Distribuciones $t$ y $F$ (valores críticos y valores $P$).\\
+\texttt{statsmodels} & Regresión y ANOVA listos, para comprobar los cálculos propios.\\
+\texttt{matplotlib} & Gráficas.\\
+\texttt{openpyxl} & Lo usa \texttt{pandas} para abrir archivos \texttt{.xlsx}.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Instalación}
+\paso{Opción 1: sin instalar nada (Google Colab)}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item Entrar a \url{https://colab.research.google.com} con una cuenta de Google.
+\item Crear un cuaderno nuevo y, en la primera celda, escribir:
+\begin{lstlisting}[language=bash]
+!git clone https://github.com/Aquiles-ryp360/metodologia-investigacion-analisis-datos
+%cd metodologia-investigacion-analisis-datos
+!pip install statsmodels openpyxl
+!python3 python/generar_todo.py
+\end{lstlisting}
+\item Las figuras quedan en \texttt{documento/figuras/}, en el panel de archivos de la izquierda.
+\end{enumerate}
+
+\paso{Opción 2: en la computadora}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Windows}: instalar Python desde \url{https://www.python.org}
+      (marcar ``Add Python to PATH''). Luego, en la terminal (\texttt{cmd}):
+\begin{lstlisting}[language=bash]
+pip install numpy scipy pandas matplotlib statsmodels openpyxl
+\end{lstlisting}
+\item \textbf{Linux}: Python ya viene instalado. Instalar las librerías con
+      \texttt{pip install --user \ldots} o el gestor de paquetes de la distribución.
+\end{itemize}
+
+\paso{Descargar el proyecto}
+Con \texttt{git clone} (como arriba) o desde GitHub con el botón
+\emph{Code $\to$ Download ZIP}.
+
+\section{Ejecutar}
+Desde la carpeta del proyecto:
+\begin{lstlisting}[language=bash]
+python3 python/generar_todo.py         # 1. calcula todo y hace las figuras
+cd documento && latexmk -pdf main.tex  # 2. arma el PDF (necesita LaTeX)
+\end{lstlisting}
+El paso~1 lee los tres Excel, arma los bloques, calcula las regresiones y los
+ANOVA, dibuja las figuras y escribe los números en las plantillas del
+documento. El paso~2 es opcional: si no tienen LaTeX, pueden subir la carpeta
+\texttt{documento} a Overleaf y compilar allí.
+
+\section{Qué hace cada archivo}
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{>{\ttfamily\raggedright}p{4.2cm} >{\raggedright\arraybackslash}p{10cm}}
+\toprule
+\normalfont Archivo & Qué hace\\
+\midrule
+datos\_campo.py & Lee los 3 Excel, unifica formatos, calcula los minutos desde el inicio de la sesión, arma los bloques y verifica las fórmulas de $T_r$ y $T_{op}$.\\
+regresion.py & Las fórmulas: regresión simple con sumatorias, regresión múltiple con matrices, ANOVA de un factor, falta de ajuste y suma de cuadrados extra.\\
+analisis\_datos.py & Capítulos 2 a 6: conteos, descripción, ejemplos a mano, modelos con todos los datos y figuras.\\
+solucionario\_cap10.py & Anexo del solucionario de Montgomery.\\
+anova\_cap3.py & Anexo del Ejemplo 3-1.\\
+tex.py, estilo.py & Formato de números y tablas para LaTeX; estilo de las figuras.\\
+generar\_todo.py & Ejecuta todo lo anterior en orden.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Qué fórmula usa cada cálculo}
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{>{\raggedright}p{3.2cm} >{\raggedright}p{5.2cm} >{\ttfamily\footnotesize\raggedright\arraybackslash}p{5.4cm}}
+\toprule
+Cálculo & Fórmula & \normalfont Línea de código\\
+\midrule
+Sumas corregidas & $S_{xx}=\sum x^2-(\sum x)^2/n$ & Sxx = Sx2 - Sx**2/n\\
+Pendiente & $\hat\beta_1=S_{xy}/S_{xx}$ & b1 = Sxy/Sxx\\
+Intercepto & $\hat\beta_0=\bar y-\hat\beta_1\bar x$ & b0 = yb - b1*xb\\
+Coeficientes (matricial) & $\hat{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y$ & b = inv(X.T @ X) @ X.T @ y\\
+Suma de cuadrados del error & $SS_E=\mathbf y'\mathbf y-\hat{\boldsymbol\beta}'\mathbf X'\mathbf y$ & SSE = y@y - b@Xty\\
+Varianza del error & $\hat\sigma^2=SS_E/(n-p)$ & sigma2 = SSE/(n-p)\\
+Estadístico $F$ & $F_0=MS_R/MS_E$ & F0 = MSR/MSE\\
+Error estándar & $se(\hat\beta_j)=\sqrt{\hat\sigma^2C_{jj}}$ & se = sqrt(sigma2*diag(C))\\
+Estadístico $t$ & $t_0=\hat\beta_j/se(\hat\beta_j)$ & t0 = b/se\\
+$R^2$ & $SS_R/SS_T$ & R2 = SSR/SST\\
+Valor crítico $t$ & $t_{\alpha/2,\,n-p}$ & stats.t.ppf(1-a/2, n-p)\\
+Valor $P$ de $F$ & $P(F_{k,n-p}>F_0)$ & stats.f.sf(F0, k, n-p)\\
+\bottomrule
+\end{tabular}
+\end{table}
+El código completo, con un comentario por fórmula, está en el Anexo~\ref{ap:codigo}.
+
+\section{Hacer una regresión propia}
+Este bloque se puede copiar y modificar para probar otros modelos con los
+bloques:
+\begin{lstlisting}[language=Python]
+import pandas as pd
+import statsmodels.formula.api as smf
+
+b = pd.read_csv("datos/piso_radiante_bloques.csv")   # 216 bloques
+
+# Fórmula: respuesta ~ regresores. "Activo" es la indicadora z (0/1).
+modelo = smf.ols("T_op_int ~ T_aire_ext + Activo", data=b).fit()
+print(modelo.summary())
+
+# Otras ideas:
+#   "T_op_int ~ T_aire_ext * Activo"           (con interacción, β3)
+#   "T_op_int ~ T_aire_ext + Activo + Horario" (horario como factor)
+#   "T_aire_int ~ T_aire_ext + Activo"         (temperatura del aire como respuesta)
+\end{lstlisting}
+
+\paso{Cómo leer la salida de \texttt{summary()}}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{>{\ttfamily}l >{\raggedright\arraybackslash}p{10.5cm}}
+\toprule
+\normalfont En la salida & Significado\\
+\midrule
+coef & $\hat\beta_j$, los coeficientes estimados\\
+std err & $se(\hat\beta_j)$\\
+t, P>|t| & Estadístico $t_0$ y su valor $P$ (significativo si $P<0.05$)\\
+{[}0.025 0.975{]} & Intervalo de confianza de 95\,\%\\
+R-squared, Adj. R-squared & $R^2$ y $R^2$ ajustado\\
+F-statistic, Prob (F-statistic) & $F_0$ de la tabla ANOVA y su valor $P$\\
+Durbin-Watson & Independencia de los residuos (cercano a 2 es bueno)\\
+No. Observations, Df Residuals & $n$ y $n-p$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lo mismo en Excel}
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{>{\raggedright}p{4.5cm} >{\ttfamily\raggedright\arraybackslash}p{9.5cm}}
+\toprule
+Cálculo & \normalfont Fórmula o menú de Excel (en español)\\
+\midrule
+Pendiente $\hat\beta_1$ & =PENDIENTE(rango\_y; rango\_x)\\
+Intercepto $\hat\beta_0$ & =INTERSECCION.EJE(rango\_y; rango\_x)\\
+$R^2$ & =COEFICIENTE.R2(rango\_y; rango\_x)\\
+Regresión múltiple completa & =ESTIMACION.LINEAL(rango\_y; rango\_x1:x2; VERDADERO; VERDADERO)\\
+Tabla completa con pruebas & \normalfont Datos $\to$ Análisis de datos $\to$ Regresión (activar antes el complemento \emph{Herramientas para análisis})\\
+ANOVA de un factor & \normalfont Datos $\to$ Análisis de datos $\to$ Análisis de varianza de un factor\\
+Inversa y productos de matrices & =MINVERSA(rango) \quad =MMULT(rango1; rango2) \quad =TRANSPONER(rango)\\
+\bottomrule
+\end{tabular}
+\end{table}
+Con los 6 datos del ejemplo~1, \texttt{=PENDIENTE} da 0.5203 y
+\texttt{=INTERSECCION.EJE} da 8.5515, igual que a mano y en Python.
+
+\section{Agregar más datos}
+Si se hacen más mediciones, basta con colocar el nuevo Excel en
+\texttt{datos/excel/} con las mismas columnas, agregarlo en la función
+\texttt{lecturas()} de \texttt{datos\_campo.py} y volver a ejecutar
+\texttt{generar\_todo.py}. Todas las tablas, figuras y números del documento
+se actualizan solos.

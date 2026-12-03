@@ -27,7 +27,7 @@
 \renewcommand{\contentsname}{Contenido}
 \renewcommand{\bibname}{Referencias}
 \renewcommand{\chaptername}{Capítulo}
-\renewcommand{\appendixname}{Apéndice}
+\renewcommand{\appendixname}{Anexo}
 \renewcommand{\listfigurename}{Figuras}
 
 % --- Colores y estilo
@@ -66,7 +66,11 @@
   keywordstyle=\color{unap}\bfseries,commentstyle=\color{gray}\itshape,showstringspaces=false,
   literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1
            {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1
-           {°}{{$^\circ$}}1 {×}{{$\times$}}1 {β}{{$\beta$}}1 {≈}{{$\approx$}}1}
+           {°}{{$^\circ$}}1 {×}{{$\times$}}1 {β}{{$\beta$}}1 {≈}{{$\approx$}}1
+           {ª}{{\textordfeminine}}1 {±}{{$\pm$}}1 {²}{{$^2$}}1 {·}{{$\cdot$}}1 {¹}{{$^1$}}1
+           {ŷ}{{$\hat y$}}1 {ȳ}{{$\bar y$}}1 {Σ}{{$\Sigma$}}1 {α}{{$\alpha$}}1 {ε}{{$\varepsilon$}}1
+           {σ}{{$\sigma$}}1 {–}{{--}}1 {—}{{---}}1 {⁴}{{$^4$}}1 {⁸}{{$^8$}}1 {⁻}{{$^-$}}1
+           {→}{{$\to$}}1 {−}{{$-$}}1 {√}{{$\surd$}}1}
 
 \graphicspath{{./}}
 
@@ -109,41 +113,42 @@ Libro base: & Montgomery, D.\,C. \emph{Diseño y análisis de experimentos}, 2.�
 % ======================= RESUMEN =======================
 \chapter*{Resumen}
 \addcontentsline{toc}{chapter}{Resumen}
-Este documento reúne el análisis de datos del curso de Metodología de la
-Investigación con un solo hilo: \textbf{la regresión lineal por mínimos
-cuadrados} del capítulo~10 de Montgomery y su relación con el
-\textbf{análisis de varianza}.
+Este documento busca \textbf{entender los datos de campo} de un sistema de
+calefacción por piso radiante: cómo se recolectaron, de qué están compuestos y
+cómo se comportan. Después se analizan con \textbf{regresión lineal} y
+\textbf{ANOVA}, explicados desde cero: primero a mano con 6 datos y luego con
+software sobre los 216 bloques de medición.
 
-\begin{itemize}[leftmargin=*]
-\item \textbf{Capítulo~\ref{cap:metodo}}: cómo elegir el método (la pregunta del
-      docente) y cómo justificarlo.
-\item \textbf{Capítulo~\ref{cap:teoria}}: la teoría del capítulo~10 en notación
-      matricial, con los números de ecuación del libro.
-\item \textbf{Capítulo~\ref{cap:caso}}: aplicación a los datos de campo del piso
-      radiante (1884 lecturas en 24 días). Con regresión múltiple y una
-      variable indicadora se estima que, a igual temperatura exterior, el
-      sistema eleva la temperatura operativa interior en unos \textbf{3.1~°C}.
-\item \textbf{Capítulo~\ref{cap:solucionario}}: solucionario del Ejemplo~10-1 y
-      de los problemas 10-1 a 10-9 y 10-12 a 10-14.
-\item \textbf{Capítulo~\ref{cap:anova}}: el Ejemplo~3-1 (ANOVA de un factor) y su
-      modelo de regresión polinomial.
-\item \textbf{Capítulo~\ref{cap:receta}}: procedimiento paso a paso para el examen.
+Hallazgos principales:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item Es un estudio \emph{antes y después}: 10 días sin sistema (agosto) y 14
+      días con sistema (setiembre), tres sesiones diarias de 2~horas y una
+      lectura cada 5~minutos.
+\item Un solo equipo recorre las zonas P1, P2 y P3 en ese orden, y el sistema
+      se enciende al inicio de cada sesión. Por eso la zona medida al final (P3)
+      aparece más caliente.
+\item La temperatura radiante media y la operativa se calcularon con la norma
+      ISO~7726; se verificó fila por fila.
+\item A igual temperatura exterior, el sistema eleva la temperatura operativa
+      interior en unos \textbf{3.1~°C}.
 \end{itemize}
 
-Todos los cálculos se hicieron con Python, y cada número del documento lo
-escribe un programa, así que se puede reproducir y verificar
-(Apéndice~\ref{ap:repo}).
-
 % ======================= CAPÍTULOS =======================
-\input{capitulos/metodo}
+\input{capitulos/introduccion}
+\input{generado/recoleccion}
+\input{generado/comportamiento}
+\input{generado/regresion}
+\input{generado/anova}
+\input{generado/conclusiones}
+
+\appendix
+\renewcommand{\chaptername}{Anexo}
+\input{generado/anexo_software}
+\input{capitulos/anexo_codigo}
 \input{capitulos/teoria}
-\input{generado/caso_piso_radiante}
 \input{generado/solucionario_cap10}
 \input{generado/anova_cap3}
 \input{capitulos/receta}
-
-\appendix
-\input{capitulos/apendice}
 
 \begin{thebibliography}{9}
 \addcontentsline{toc}{chapter}{Referencias}

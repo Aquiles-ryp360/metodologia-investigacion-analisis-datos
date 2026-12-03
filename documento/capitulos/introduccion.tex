@@ -1,0 +1,75 @@
+% =====================================================================
+\chapter{Introducción}
+\label{cap:intro}
+% =====================================================================
+\section{Objetivo}
+El objetivo principal es \textbf{entender los datos de campo} del sistema de
+calefacción por piso radiante: cómo se planteó y se hizo la recolección, de
+qué están compuestos los archivos y cómo se comportan las temperaturas. Con esa
+base se aplican dos herramientas estadísticas del curso, la \textbf{regresión
+lineal} y el \textbf{análisis de varianza (ANOVA)}, primero a mano con pocos
+datos y luego con software sobre todos los datos.
+
+\section{Cómo leer este documento}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Capítulo~\ref{cap:recoleccion}}: el planteamiento de la recolección.
+      Es la base de todo lo demás.
+\item \textbf{Capítulo~\ref{cap:comportamiento}}: qué muestran los datos, solo
+      con tablas y gráficas.
+\item \textbf{Capítulo~\ref{cap:regresion}}: regresión lineal desde cero, con dos
+      ejemplos a mano y luego con todos los datos.
+\item \textbf{Capítulo~\ref{cap:anova}}: ANOVA a mano y con todos los datos.
+\item \textbf{Capítulo~\ref{cap:conclusiones}}: conclusiones y recomendaciones.
+\item \textbf{Anexos}: uso del software (Anexo~\ref{ap:software}), código
+      comentado con sus fórmulas (Anexo~\ref{ap:codigo}) y material de apoyo
+      del libro de Montgomery.
+\end{enumerate}
+
+\section{Conceptos básicos}
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{>{\raggedright}p{3.4cm} >{\raggedright\arraybackslash}p{11cm}}
+\toprule
+Término & Significado\\
+\midrule
+Variable respuesta ($y$) & Lo que se quiere explicar. Aquí, la temperatura operativa interior.\\
+Regresor o factor ($x$) & Lo que puede influir en $y$. Puede ser \emph{cuantitativo} (la temperatura exterior) o \emph{cualitativo} (fase, zona, horario).\\
+Media $\bar y$ & El promedio: $\sum y_i/n$.\\
+Varianza $s^2$ & Cuánto se dispersan los datos alrededor de la media: $\sum(y_i-\bar y)^2/(n-1)$. Su raíz es la desviación estándar $s$.\\
+Suma de cuadrados ($SS$) & Una suma de desviaciones al cuadrado. Mide variación.\\
+Grados de libertad (g.l.) & Número de datos menos el número de cosas que se estimaron con ellos.\\
+Hipótesis nula ($H_0$) & ``No hay efecto'' (por ejemplo, $\beta_1=0$ o medias iguales). Se rechaza si los datos la hacen muy improbable.\\
+Valor $P$ & Probabilidad de ver un resultado así de extremo si $H_0$ fuera cierta. Si $P<0.05$, se rechaza $H_0$ con 95\,\% de confianza.\\
+Intervalo de confianza (IC) & Rango donde está el valor verdadero con 95\,\% de confianza.\\
+$R^2$ & Fracción de la variación de $y$ que explica el modelo (de 0 a 1).\\
+Residuo $e_i$ & Diferencia entre el dato y lo que predice el modelo: $y_i-\hat y_i$.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{¿Qué método usar?}
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{>{\raggedright}p{4.2cm} >{\raggedright}p{4.4cm} >{\raggedright\arraybackslash}p{5.4cm}}
+\toprule
+Factores & Pregunta & Método\\
+\midrule
+Uno, cualitativo & ¿Las medias de los grupos son iguales? & ANOVA de un factor\\
+Dos, cualitativos & ¿Influye cada uno? ¿Hay interacción? & ANOVA de dos factores\\
+Uno, cuantitativo & ¿Cuánto cambia $y$ por cada unidad de $x$? & Regresión lineal simple\\
+Varios, cuantitativos o mezclados & ¿Cuánto aporta cada uno, con los demás fijos? & Regresión lineal múltiple (con variables indicadoras para los cualitativos)\\
+\bottomrule
+\end{tabular}
+\caption{Cómo elegir el método.}
+\label{tab:decision}
+\end{table}
+
+\begin{idea}[Para estos datos]
+Se quiere saber cuánto sube la temperatura interior con el sistema (factor
+cualitativo: fase), pero la temperatura exterior (cuantitativa) también
+influye y cambió entre las fases. El método es la \textbf{regresión lineal
+múltiple con una variable indicadora para la fase}. El ANOVA sirve de
+complemento.
+\end{idea}

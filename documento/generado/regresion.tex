@@ -1,0 +1,502 @@
+% =====================================================================
+% CAPÍTULO: REGRESIÓN LINEAL PASO A PASO
+% =====================================================================
+\chapter{Regresión lineal paso a paso}
+\label{cap:regresion}
+
+\section{La idea, sin fórmulas}
+La figura~\ref{fig:dispersion} muestra que, cuando sube la temperatura de
+afuera, sube la de adentro. La \textbf{regresión lineal} busca la recta que
+mejor resume esa relación:
+\[
+\underbrace{y}_{\text{lo que se quiere explicar}}=
+\underbrace{\beta_0}_{\text{intercepto}}+
+\underbrace{\beta_1}_{\text{pendiente}}\,
+\underbrace{x}_{\text{lo que lo explica}}+
+\underbrace{\varepsilon}_{\text{error}}
+\]
+
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item $y$ = temperatura operativa interior $T_{op}$ (la \textbf{respuesta}).
+\item $x$ = temperatura exterior $T_{ext}$ (el \textbf{regresor}).
+\item $\beta_1$: cuántos grados sube $T_{op}$ por cada grado que sube $T_{ext}$.
+\item $\beta_0$: el valor de $T_{op}$ cuando $T_{ext}=0$~°C.
+\item $\varepsilon$: todo lo que la recta no explica (viento, sol, ocupantes,
+      errores de medición\dots).
+\end{itemize}
+
+Ninguna recta pasa por todos los puntos. La distancia vertical de cada punto a
+la recta es el \textbf{residuo} $e_i=y_i-\hat y_i$. El método de
+\textbf{mínimos cuadrados} elige la recta que hace más pequeña la suma de los
+residuos al cuadrado, $\sum e_i^2$. Se elevan al cuadrado para que los
+positivos y los negativos no se cancelen y para castigar más los errores
+grandes.
+
+\section{De dónde salen las fórmulas}
+Se busca minimizar
+$L(\beta_0,\beta_1)=\sum_{i=1}^{n}(y_i-\beta_0-\beta_1x_i)^2$.
+En el mínimo, las dos derivadas parciales valen cero:
+\[
+\frac{\partial L}{\partial\beta_0}=-2\sum(y_i-\beta_0-\beta_1x_i)=0,\qquad
+\frac{\partial L}{\partial\beta_1}=-2\sum x_i(y_i-\beta_0-\beta_1x_i)=0
+\]
+Al ordenar se obtienen las \textbf{ecuaciones normales}:
+\[
+n\beta_0+\beta_1\textstyle\sum x_i=\sum y_i,\qquad
+\beta_0\sum x_i+\beta_1\sum x_i^2=\sum x_iy_i
+\]
+Al resolver este sistema de 2~ecuaciones y 2~incógnitas:
+\begin{equation}
+\boxed{\hat\beta_1=\frac{S_{xy}}{S_{xx}},\qquad \hat\beta_0=\bar y-\hat\beta_1\bar x}
+\qquad\text{con}\quad
+S_{xx}=\sum x_i^2-\frac{(\sum x_i)^2}{n},\quad
+S_{xy}=\sum x_iy_i-\frac{(\sum x_i)(\sum y_i)}{n}
+\label{eq:b1}
+\end{equation}
+
+\section{Ejemplo a mano 1: regresión simple con 6 bloques}
+\label{sec:ej1}
+Para que las cuentas se puedan seguir con calculadora se toman solo 6 bloques:
+la zona P1 de los dos primeros días de la fase basal, redondeados a un decimal.
+
+\begin{table}[H]
+\centering\small
+\caption{Datos del ejemplo y columnas auxiliares.}
+\begin{tabular}{clrrrrr}
+\toprule
+$i$ & Bloque & $x_i=T_{ext}$ & $y_i=T_{op}$ & $x_i^2$ & $x_iy_i$ & $y_i^2$\\
+\midrule
+1 & 10/08 Mañana & 2.6 & 9.6 & 6.76 & 24.96 & 92.16\\
+2 & 10/08 Tarde & 10.5 & 14.4 & 110.25 & 151.20 & 207.36\\
+3 & 10/08 Noche & 5.3 & 11.5 & 28.09 & 60.95 & 132.25\\
+4 & 11/08 Mañana & 1.5 & 9.4 & 2.25 & 14.10 & 88.36\\
+5 & 11/08 Tarde & 11.8 & 14.3 & 139.24 & 168.74 & 204.49\\
+6 & 11/08 Noche & 4.8 & 11.1 & 23.04 & 53.28 & 123.21\\
+\midrule
+$\sum$ & & 36.5 & 70.3 & 309.63 & 473.23 & 847.83\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paso{Paso 1. Promedios}
+\[
+\bar x=\frac{\sum x_i}{n}=\frac{36.5}{6}=6.0833,\qquad
+\bar y=\frac{\sum y_i}{n}=\frac{70.3}{6}=11.7167
+\]
+\paso{Paso 2. Sumas corregidas}
+\begin{gather*}
+S_{xx}=309.63-\frac{(36.5)^2}{6}=87.5883,\qquad
+S_{xy}=473.23-\frac{(36.5)(70.3)}{6}=45.5717,\\
+S_{yy}=847.83-\frac{(70.3)^2}{6}=24.1483
+\end{gather*}
+\paso{Paso 3. Coeficientes}
+\[
+\hat\beta_1=\frac{45.5717}{87.5883}=0.5203,\qquad
+\hat\beta_0=11.7167-0.5203\times 6.0833=8.5515
+\]
+\begin{resultado}
+$\hat T_{op}=8.5515+0.5203\,T_{ext}$. En estos 6 bloques, cada grado más
+afuera significa 0.5203~°C más adentro; con 0~°C afuera, adentro habría
+8.5515~°C.
+\end{resultado}
+
+\paso{Paso 4. Valores ajustados y residuos}
+\begin{center}\small
+\begin{tabular}{crrrrr}
+\toprule
+$i$ & $x_i$ & $y_i$ & $\hat y_i=8.5515+0.5203x_i$ & $e_i=y_i-\hat y_i$ & $e_i^2$\\
+\midrule
+1 & 2.6 & 9.6 & 9.904 & \ensuremath{-}0.304 & 0.0926\\
+2 & 10.5 & 14.4 & 14.015 & 0.385 & 0.1485\\
+3 & 5.3 & 11.5 & 11.309 & 0.191 & 0.0364\\
+4 & 1.5 & 9.4 & 9.332 & 0.068 & 0.0046\\
+5 & 11.8 & 14.3 & 14.691 & \ensuremath{-}0.391 & 0.1529\\
+6 & 4.8 & 11.1 & 11.049 & 0.051 & 0.0026\\
+\midrule
+$\sum$ & & & & 0.0000 & 0.4377\\
+\bottomrule
+\end{tabular}
+\end{center}
+Los residuos suman cero: es una propiedad de la recta de mínimos cuadrados que
+sirve para revisar las cuentas.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\linewidth]{figuras/reg_ejemplo1.png}
+\caption{Ejemplo 1: los 6 bloques, la recta y los residuos (líneas punteadas).}
+\end{figure}
+
+\paso{Paso 5. ¿La recta explica algo? Análisis de varianza}
+La variación total de $y$ se reparte en una parte que explica la recta y otra
+que no explica:
+\[
+\underbrace{SS_T}_{\text{total}}=\underbrace{SS_R}_{\text{explicada}}+\underbrace{SS_E}_{\text{no explicada}}
+\]
+\begin{gather*}
+SS_T=S_{yy}=24.1483,\qquad SS_R=\hat\beta_1S_{xy}=0.5203\times 45.5717=23.7107,\\
+SS_E=SS_T-SS_R=0.4377
+\end{gather*}
+$SS_E$ coincide con $\sum e_i^2$ de la tabla.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Fuente & Suma de cuadrados & g.l. & Cuadrado medio & $F_0$\\
+\midrule
+Regresión & 23.7107 & 1 & 23.7107 & 216.70\\
+Error & 0.4377 & $n-2=4$ & 0.1094 & \\
+Total & 24.1483 & 5 & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Los \textbf{grados de libertad} (g.l.) del error son $n-2$, porque se
+      estimaron 2 parámetros.
+\item El \textbf{cuadrado medio del error}, $MS_E=SS_E/(n-2)=0.1094$, estima
+      la varianza $\sigma^2$ del error. Su raíz, $\hat\sigma=0.331$~°C, es el
+      ``error típico'' de la recta.
+\item \textbf{Prueba $F$:} $H_0$ dice que $\beta_1=0$, es decir, que $T_{ext}$
+      no sirve para explicar $T_{op}$. Como
+      $F_0=216.70>F_{0.05;\,1;\,4}=7.709$ (tabla F), se rechaza $H_0$.
+\item \textbf{Coeficiente de determinación:} $R^2=SS_R/SS_T=0.9819$. La recta
+      explica el 98.2\,\% de la variación de $T_{op}$ en estos 6 datos.
+\end{itemize}
+
+\paso{Paso 6. Prueba $t$ e intervalo de confianza para la pendiente}
+\[
+se(\hat\beta_1)=\sqrt{\frac{MS_E}{S_{xx}}}=\sqrt{\frac{0.1094}{87.5883}}=0.0353,\qquad
+t_0=\frac{\hat\beta_1}{se(\hat\beta_1)}=\frac{0.5203}{0.0353}=14.721
+\]
+Con $t_{0.025;\,4}=2.776$: como $|t_0|>2.776$, la pendiente es
+significativa. El intervalo de 95\,\% es
+\[
+0.5203\pm 2.776\times 0.0353\ \Rightarrow\ 0.4222\le\beta_1\le 0.6184
+\]
+En una regresión simple, $F_0=t_0^2$: $14.721^2=216.70$.
+
+\paso{Paso 7. Lo mismo con el software}
+En Python (\texttt{statsmodels}, Anexo~\ref{ap:software}):
+\begin{lstlisting}[language=Python]
+import statsmodels.api as sm
+x = [2.6, 10.5, 5.3, 1.5, 11.8, 4.8]
+y = [9.6, 14.4, 11.5, 9.4, 14.3, 11.1]
+modelo = sm.OLS(y, sm.add_constant(x)).fit()
+print(modelo.summary())
+\end{lstlisting}
+Resultado: $\hat\beta_0=8.5515$, $\hat\beta_1=0.5203$, $R^2=0.9819$,
+$F=216.70$, $t=14.721$. \textbf{Coincide con el cálculo a mano.}
+
+\section{Con todos los datos: regresión simple}
+Con los $n=216$ bloques se repiten exactamente los mismos pasos
+(sumatorias: $\sum x=1\,331.610$, $\sum y=3\,055.085$, $\sum x^2=13\,378.419$,
+$\sum xy=21\,487.290$; $S_{xx}=5\,169.229$, $S_{xy}=2\,653.113$):
+\[
+\hat\beta_1=\frac{2\,653.113}{5\,169.229}=0.5133,\qquad
+\hat\beta_0=14.1439-0.5133\times 6.1649=10.9798,\qquad R^2=0.6076
+\]
+Ahora la recta explica solo el 60.8\,\%, mucho menos que en el ejemplo.
+La razón se ve en la figura~\ref{fig:modelo2} (línea discontinua): mezcla dos
+nubes de puntos, la basal y la activa, que están a distinta altura. Si se
+ajusta una recta \emph{por separado} a cada fase:
+
+\begin{center}\small
+\begin{tabular}{lrrrc}
+\toprule
+Fase & $\hat\beta_0$ & $\hat\beta_1$ & $R^2$ & IC 95\,\% de $\beta_1$\\
+\midrule
+Basal & 9.064 & 0.529 & 0.871 & [0.486;\ 0.572]\\
+Activo & 12.490 & 0.480 & 0.722 & [0.427;\ 0.533]\\
+\bottomrule
+\end{tabular}
+\end{center}
+Las dos pendientes son \textbf{casi iguales} (los intervalos se superponen) y
+los interceptos difieren en unos 3.4~°C. Eso sugiere el siguiente modelo:
+\emph{dos rectas paralelas}.
+
+\section{Regresión múltiple con variable indicadora}
+\subsection{La idea}
+Para meter la fase en la ecuación se usa una \textbf{variable indicadora}
+(también llamada ficticia o \emph{dummy}):
+\[
+z=\begin{cases}0&\text{si el bloque es de la fase basal}\\1&\text{si es de la fase activa}\end{cases}
+\qquad\qquad
+T_{op}=\beta_0+\beta_1T_{ext}+\beta_2z+\varepsilon
+\]
+Al reemplazar $z$:
+\[
+\text{Basal } (z=0):\ T_{op}=\beta_0+\beta_1T_{ext}\qquad
+\text{Activo } (z=1):\ T_{op}=(\beta_0+\beta_2)+\beta_1T_{ext}
+\]
+\begin{idea}[Qué significa $\beta_2$]
+$\beta_2$ es la distancia vertical entre las dos rectas: \textbf{cuántos grados
+más hay adentro con el sistema, a igual temperatura exterior}. Responde
+directamente la pregunta de investigación y descuenta la diferencia de clima.
+\end{idea}
+
+Con más de un regresor ya no hay una fórmula sencilla como
+la~\eqref{eq:b1}. Se usan matrices: el mismo sistema de ecuaciones normales,
+escrito como $\mathbf X'\mathbf X\,\hat{\boldsymbol\beta}=\mathbf X'\mathbf y$, cuya solución es
+\begin{equation}
+\boxed{\hat{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y}
+\end{equation}
+$\mathbf X$ tiene una fila por dato y una columna por parámetro: una columna
+de unos (para $\beta_0$), la columna de $T_{ext}$ y la columna de $z$.
+
+\subsection{Ejemplo a mano 2: con 6 bloques}
+\label{sec:ej2}
+Se toman los 3 bloques basales del primer día del ejemplo~1 y 3 bloques
+activos de la zona P1 del primer día de la fase activa:
+
+\begin{center}\small
+\begin{tabular}{cllrcr}
+\toprule
+$i$ & Bloque & Fase & $x_i=T_{ext}$ & $z_i$ & $y_i=T_{op}$\\
+\midrule
+1 & 10/08 Mañana & Basal & 2.6 & 0 & 9.6\\
+2 & 10/08 Tarde & Basal & 10.5 & 0 & 14.4\\
+3 & 10/08 Noche & Basal & 5.3 & 0 & 11.5\\
+4 & 11/09 Mañana & Activo & 0.7 & 1 & 10.7\\
+5 & 11/09 Tarde & Activo & 12.8 & 1 & 18.5\\
+6 & 11/09 Noche & Activo & 7.6 & 1 & 14.3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paso{Paso 1. Matriz $\mathbf X$ y vector $\mathbf y$}
+\[
+\mathbf X=\begin{bmatrix}1.0 & 2.6 & 0.0\\ 1.0 & 10.5 & 0.0\\ 1.0 & 5.3 & 0.0\\ 1.0 & 0.7 & 1.0\\ 1.0 & 12.8 & 1.0\\ 1.0 & 7.6 & 1.0\end{bmatrix}\qquad
+\mathbf y=\begin{bmatrix}9.6\\14.4\\11.5\\10.7\\18.5\\14.3\end{bmatrix}
+\]
+(los valores de $\mathbf y$ son los de la tabla).
+
+\paso{Paso 2. $\mathbf X'\mathbf X$ y $\mathbf X'\mathbf y$}
+Cada elemento es una sumatoria:
+\[
+\mathbf X'\mathbf X=\begin{bmatrix}n&\sum x&\sum z\\ \sum x&\sum x^2&\sum xz\\ \sum z&\sum xz&\sum z^2\end{bmatrix}=\begin{bmatrix}6.00 & 39.50 & 3.00\\ 39.50 & 367.19 & 21.10\\ 3.00 & 21.10 & 3.00\end{bmatrix},
+\qquad
+\mathbf X'\mathbf y=\begin{bmatrix}\sum y\\ \sum xy\\ \sum zy\end{bmatrix}=\begin{bmatrix}79.00\\ 590.08\\ 43.50\end{bmatrix}
+\]
+Como $z$ solo vale 0 o~1, $\sum z$ cuenta los bloques activos (3) y $\sum xz$
+suma $T_{ext}$ solo de los activos.
+
+\paso{Paso 3. Inversa de $\mathbf X'\mathbf X$ (matriz $3\times3$)}
+Se usa $\mathbf A^{-1}=\dfrac{1}{\det\mathbf A}\operatorname{adj}(\mathbf A)$. El
+determinante, desarrollado por la primera fila:
+\[
+\det=6\left(367.19\cdot 3-21.1^2\right)
+-39.5\left(39.5\cdot 3-21.1\cdot 3\right)
++3\left(39.5\cdot 21.1-367.19\cdot 3\right)=953.40
+\]
+La adjunta (traspuesta de la matriz de cofactores, cada cofactor con su signo
+$(-1)^{i+j}$) y la inversa:
+\begin{gather*}
+\operatorname{adj}=\begin{bmatrix}656.36 & \ensuremath{-}55.20 & \ensuremath{-}268.12\\ \ensuremath{-}55.20 & 9.00 & \ensuremath{-}8.10\\ \ensuremath{-}268.12 & \ensuremath{-}8.10 & 642.89\end{bmatrix}\\[4pt]
+(\mathbf X'\mathbf X)^{-1}=\frac{1}{953.40}\operatorname{adj}=\begin{bmatrix}0.68844 & \ensuremath{-}0.05790 & \ensuremath{-}0.28123\\ \ensuremath{-}0.05790 & 0.00944 & \ensuremath{-}0.00850\\ \ensuremath{-}0.28123 & \ensuremath{-}0.00850 & 0.67431\end{bmatrix}
+\end{gather*}
+
+\paso{Paso 4. Coeficientes}
+\begin{gather*}
+\hat{\boldsymbol\beta}=(\mathbf X'\mathbf X)^{-1}\mathbf X'\mathbf y=\begin{bmatrix}0.68844 & \ensuremath{-}0.05790 & \ensuremath{-}0.28123\\ \ensuremath{-}0.05790 & 0.00944 & \ensuremath{-}0.00850\\ \ensuremath{-}0.28123 & \ensuremath{-}0.00850 & 0.67431\end{bmatrix}\begin{bmatrix}79.00\\ 590.08\\ 43.50\end{bmatrix}\\[4pt]
+\hat{\boldsymbol\beta}=\begin{bmatrix}7.9891\\ 0.6268\\ 2.1026\end{bmatrix}
+\end{gather*}
+\begin{resultado}
+$\hat T_{op}=7.9891+0.6268\,T_{ext}+2.1026\,z$. Con estos 6 bloques, el
+sistema aporta 2.1026~°C a igual temperatura exterior.
+\end{resultado}
+
+\paso{Paso 5. ANOVA}
+\[
+\mathbf y'\mathbf y=\sum y_i^2=1\,093.00,\qquad
+\hat{\boldsymbol\beta}'\mathbf X'\mathbf y=1\,092.4493,\qquad
+\frac{(\sum y)^2}{n}=\frac{(79.0)^2}{6}=1\,040.1667
+\]
+\[
+SS_E=\mathbf y'\mathbf y-\hat{\boldsymbol\beta}'\mathbf X'\mathbf y=0.5507,\quad
+SS_T=\mathbf y'\mathbf y-\frac{(\sum y)^2}{n}=52.8333,\quad
+SS_R=SS_T-SS_E=52.2826
+\]
+Con $k=2$ regresores y $n-p=6-3=3$ g.l. de error: $MS_R=26.1413$,
+$MS_E=0.1836$ y $F_0=142.41>F_{0.05;2;3}=9.552$. Además,
+$R^2=0.9896$.
+
+\paso{Paso 6. ¿El efecto del sistema es significativo? Prueba $t$ de $\beta_2$}
+La varianza de cada coeficiente es $MS_E$ por el elemento correspondiente de
+la diagonal de $(\mathbf X'\mathbf X)^{-1}$, que se llama $C_{jj}$:
+\[
+se(\hat\beta_2)=\sqrt{MS_E\cdot C_{22}}=\sqrt{0.1836\times 0.67431}=0.3518,\qquad
+t_0=\frac{2.1026}{0.3518}=5.976
+\]
+Con $t_{0.025;\,3}=3.182$, $|t_0|>3.182$ ($P=0.0094$): aun con 6
+datos, el efecto del sistema es significativo. IC~95\,\%:
+0.983 a 3.222~°C (muy ancho, por los pocos datos).
+
+\paso{Paso 7. Con el software}
+\begin{lstlisting}[language=Python]
+import numpy as np, statsmodels.api as sm
+x = [2.6, 10.5, 5.3, 0.7, 12.8, 7.6]      # T_ext
+z = [0, 0, 0, 1, 1, 1]                    # 0 = Basal, 1 = Activo
+y = [9.6, 14.4, 11.5, 10.7, 18.5, 14.3]   # T_op
+X = np.column_stack([np.ones(6), x, z])   # columna de unos + regresores
+print(np.linalg.inv(X.T @ X) @ X.T @ y)   # β = (X'X)^-1 X'y
+print(sm.OLS(y, X).fit().summary())       # lo mismo, con todas las pruebas
+\end{lstlisting}
+Resultado: $\hat{\boldsymbol\beta}=(7.9891, 0.6268, 2.1026)$, $t$ de $\beta_2=5.976$.
+\textbf{Coincide con el cálculo a mano.}
+
+\section{Con todos los datos: el modelo principal}
+\label{sec:modelo2}
+Los mismos pasos, ahora con los 216 bloques (el software hace las
+sumatorias):
+\[
+\mathbf X'\mathbf X=\begin{bmatrix}216.00 & 1\,331.61 & 126.00\\ 1\,331.61 & 13\,378.42 & 799.93\\ 126.00 & 799.93 & 126.00\end{bmatrix},\qquad \mathbf X'\mathbf y=\begin{bmatrix}3\,055.085\\ 21\,487.290\\ 1\,958.022\end{bmatrix}
+\]
+\[
+(\mathbf X'\mathbf X)^{-1}=\begin{bmatrix}0.017876 & \ensuremath{-}0.001145 & \ensuremath{-}0.010606\\ \ensuremath{-}0.001145 & 0.000194 & \ensuremath{-}0.000085\\ \ensuremath{-}0.010606 & \ensuremath{-}0.000085 & 0.019085\end{bmatrix},\qquad \hat{\boldsymbol\beta}=\begin{bmatrix}9.2403\\ 0.4992\\ 3.1301\end{bmatrix}
+\]
+
+\begin{resultado}
+\[
+\hat T_{op}=9.2403+0.4992\,T_{ext}+3.1301\,z
+\]
+Basal: $\hat T_{op}=9.24+0.4992\,T_{ext}$.\qquad
+Activo: $\hat T_{op}=12.37+0.4992\,T_{ext}$.
+\end{resultado}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{figuras/reg_modelo2.png}
+\caption{Modelo principal: dos rectas paralelas separadas por $\hat\beta_2$. La línea discontinua es la recta única.}
+\label{fig:modelo2}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{ANOVA del modelo principal.}
+\begin{tabular}{lrrrrr}
+\toprule
+Fuente de variación & Suma de cuadrados & g.l. & Cuadrado medio & $F_0$ & Valor $P$\\
+\midrule
+Regresión & 1\,875.0665 & 2 & 937.5333 & 545.58 & <0.0001\\
+Error o residual & 366.0213 & 213 & 1.7184 & & \\
+Total & 2\,241.0878 & 215 & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Coeficientes, pruebas $t$ e intervalos de 95\,\% ($t_{0.025;\,213}=1.971$).}
+\begin{tabular}{lrrrrc}
+\toprule
+Parámetro & $\hat\beta_j$ & $se(\hat\beta_j)$ & $t_0$ & Valor $P$ & IC 95\,\%\\
+\midrule
+$\beta_0$ & 9.2403 & 0.1753 & 52.722 & <0.0001 & [8.8949;\ 9.5858]\\
+$\beta_1$ ($T_{ext}$) & 0.4992 & 0.0183 & 27.354 & <0.0001 & [0.4633;\ 0.5352]\\
+$\beta_2$ ($z$, Activo) & 3.1301 & 0.1811 & 17.284 & <0.0001 & [2.7731;\ 3.4871]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paso{Interpretación de cada número}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item $\hat\beta_1=0.4992$: por cada grado más afuera, adentro sube
+      0.4992~°C, en las dos fases. La vivienda ``amortigua'' la mitad del
+      cambio exterior.
+\item $\hat\beta_2=3.1301$~°C: el \textbf{efecto del sistema}. Con
+      $t_0=3.1301/\sqrt{1.7184\times 0.019085}=17.28$ es altamente
+      significativo. IC~95\,\%: \textbf{2.77 a 3.49~°C}.
+\item $R^2=0.8367$: el modelo explica el 83.7\,\% de la variación
+      (antes, sin la fase, era 60.8\,\%). $\hat\sigma=1.31$~°C.
+\item La diferencia directa de promedios era 3.35~°C; al descontar el
+      clima queda en 3.1301~°C, porque en setiembre hizo un poco menos de frío
+      (0.44~°C más en promedio).
+\end{itemize}
+
+\subsection{¿Las rectas son realmente paralelas?}
+Se agrega el término $\beta_3T_{ext}z$, que permitiría pendientes distintas, y
+se mide cuánto mejora el modelo (\textbf{suma de cuadrados extra}):
+\[
+SS_R(\beta_3\mid\beta_0,\beta_1,\beta_2)=2.909,\qquad
+F_0=\frac{2.909/1}{MS_E}=1.70<F_{0.05;1;212}=3.89\quad(P=0.1939)
+\]
+No mejora: $\hat\beta_3=\ensuremath{-}0.0488$ no es significativo. Las rectas son
+paralelas, \textbf{el sistema aporta lo mismo haga más frío o menos}, y se
+queda el modelo de 3 parámetros.
+
+\subsection{Predicciones}
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Basal} & \multicolumn{2}{c}{Activo}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$T_{ext}$ & $\hat T_{op}$ & Intervalo de predicción 95\,\% & $\hat T_{op}$ & Intervalo de predicción 95\,\%\\
+\midrule
+0~°C (madrugada) & 9.2 & [6.6;\ 11.8] & 12.4 & [9.8;\ 15.0]\\
+12~°C (mediodía) & 15.2 & [12.6;\ 17.8] & 18.4 & [15.8;\ 21.0]\\
+\bottomrule
+\end{tabular}
+\end{center}
+El intervalo de predicción indica dónde caería un bloque individual con 95\,\%
+de confianza: ancho de unos $\pm2.6$~°C, porque además del clima influyen el
+horario y la zona.
+
+\section{Supuestos del modelo y cómo se verifican}
+La regresión supone que los errores $\varepsilon$:
+
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{>{\raggedright}p{3.3cm} >{\raggedright}p{4.8cm} >{\raggedright\arraybackslash}p{6cm}}
+\toprule
+Supuesto & Cómo se revisa & Resultado en los datos\\
+\midrule
+Tienen media cero (la forma del modelo es correcta) & Residuos contra $\hat y$: sin curvas & Sin curvatura \checkmark\\
+Tienen varianza constante & Residuos contra $\hat y$: sin forma de embudo & Banda pareja \checkmark\\
+Son normales & Gráfica de probabilidad normal; Shapiro--Wilk & $W=0.995$, $P=0.730$ \checkmark\\
+Son independientes & Residuos contra el orden; Durbin--Watson & Con lecturas: $DW=0.24$ \texttimes. Con bloques: $DW=1.50$, mucho mejor, aunque todavía con algo de dependencia\\
+No hay puntos que dominen el ajuste & Distancia de Cook $D_i$ (problema si $D_i>1$) & Máximo $D_i=0.072$ \checkmark\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figuras/reg_residuos.png}
+\caption{Revisión de supuestos con los residuos del modelo principal.}
+\end{figure}
+
+\paso{¿Qué pasa si se ignoran los supuestos?}
+Si se usan las 1884 lecturas como si fueran independientes,
+$\hat\beta_2=3.178$ (casi igual), pero su error estándar sale 0.0676:
+casi tres veces más pequeño de lo real. El efecto no cambia, pero el
+intervalo de confianza saldría demasiado estrecho, es decir, se aparentaría
+más precisión de la que hay.
+
+\paso{Dos comprobaciones adicionales}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Errores estándar robustos (Newey--West)}, que toleran algo de
+      dependencia: $se(\hat\beta_2)=0.2176$, IC [2.70;\ 3.56]~°C.
+\item \textbf{Agregando el horario al modelo:} los residuos promedio son
+      \ensuremath{-}0.52 en la mañana, 0.13 en la tarde y 0.39~°C en la noche,
+      por la inercia de la vivienda. Con el horario incluido,
+      $\hat\beta_2=3.22$~°C (IC [2.90;\ 3.54]) y $R^2=0.868$.
+\end{itemize}
+En los dos casos el efecto del sistema sigue siendo de unos \textbf{3~°C}.
+
+\section{Fase activa: el piso como regresor}
+En la fase activa se puede usar directamente la temperatura del piso:
+\[
+\hat T_{op}=6.859+0.418\,T_{piso,A}+0.292\,T_{ext}\qquad(R^2=0.939,\ n=126)
+\]
+\begin{center}\small \begin{tabular}{lrrrrc}
+\toprule
+Parámetro & $\hat\beta_j$ & $se(\hat\beta_j)$ & $t_0$ & Valor $P$ & IC 95\,\%\\
+\midrule
+$\beta_0$ & 6.8589 & 0.2883 & 23.791 & <0.0001 & [6.2883;\ 7.4296]\\
+$\beta_1$ ($T_{piso,A}$) & 0.4180 & 0.0200 & 20.879 & <0.0001 & [0.3783;\ 0.4576]\\
+$\beta_2$ ($T_{ext}$) & 0.2922 & 0.0155 & 18.869 & <0.0001 & [0.2616;\ 0.3229]\\
+\bottomrule
+\end{tabular}\end{center}
+Cada grado que sube la superficie del piso eleva $T_{op}$ en 0.418~°C, a
+igual clima exterior. Las dos variables explican el 93.9\,\% de la variación:
+el mecanismo es ``caldero $\to$ agua $\to$ piso $\to$ ambiente''.

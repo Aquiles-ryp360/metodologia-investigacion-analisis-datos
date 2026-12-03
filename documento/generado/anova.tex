@@ -1,0 +1,137 @@
+% =====================================================================
+% CAPÍTULO: ANOVA PASO A PASO
+% =====================================================================
+\chapter{Análisis de varianza (ANOVA) paso a paso}
+\label{cap:anova}
+
+\section{La idea}
+El ANOVA responde: \emph{¿las medias de varios grupos son iguales?} Por
+ejemplo, ¿la $T_{op}$ media es igual en la fase basal y en la activa? Para
+eso compara dos variaciones:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Entre grupos}: cuánto se separan las medias de los grupos.
+\item \textbf{Dentro de los grupos}: cuánto varían los datos de un mismo grupo (el ``ruido'').
+\end{itemize}
+Si la variación entre grupos es mucho mayor que el ruido, las medias
+difieren. El cociente de las dos es el estadístico $F_0$.
+
+\section{Ejemplo a mano: los mismos 6 bloques}
+Se usan los 6 bloques del ejemplo~2 (sección~\ref{sec:ej2}), agrupados por fase:
+Basal = \{9.6, 14.4, 11.5\} y Activo = \{10.7, 18.5, 14.3\} ($a=2$ grupos, $n=3$ por grupo, $N=6$).
+
+\paso{Paso 1. Totales y medias}
+\[
+y_{B\cdot}=35.5,\quad \bar y_B=11.8333;\qquad
+y_{A\cdot}=43.5,\quad \bar y_A=14.5000;\qquad
+y_{\cdot\cdot}=79.0
+\]
+\paso{Paso 2. Sumas de cuadrados}
+\[
+SS_T=\sum\sum y_{ij}^2-\frac{y_{\cdot\cdot}^2}{N}=1\,093.00-\frac{(79.0)^2}{6}=1\,093.00-1\,040.1667=52.8333
+\]
+\[
+SS_{\text{Fase}}=\frac{\sum y_{i\cdot}^2}{n}-\frac{y_{\cdot\cdot}^2}{N}=\frac{35.5^2+43.5^2}{3}-1\,040.1667=1\,050.8333-1\,040.1667=10.6667
+\]
+\[
+SS_E=SS_T-SS_{\text{Fase}}=42.1667
+\]
+\paso{Paso 3. Tabla ANOVA}
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Fuente & $SS$ & g.l. & $MS$ & $F_0$\\
+\midrule
+Fase & 10.6667 & $a-1=1$ & 10.6667 & 1.012\\
+Error & 42.1667 & $N-a=4$ & 10.5417 & \\
+Total & 52.8333 & 5 & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+$F_0=1.012<F_{0.05;1;4}=7.709$ ($P=0.3714$): \textbf{no se puede afirmar
+que las medias difieran}.
+
+\begin{cuidado}[¿Por qué el ANOVA no detecta el efecto y la regresión sí?]
+Con los mismos 6 datos, la regresión con $T_{ext}$ dio un efecto del sistema
+significativo ($t_0=5.976$, $P=0.0094$). El ANOVA, en cambio, deja la
+diferencia de horario (mañana, tarde, noche) dentro del ``ruido'':
+$MS_E=10.5417$ es enorme comparado con el $MS_E=0.1836$ de la regresión. La
+regresión \emph{explica} esa variación con $T_{ext}$ y la saca del error, así
+que el efecto del sistema queda a la vista.
+
+\textbf{Lección:} cuando hay una variable que influye mucho y no es la que
+interesa (aquí, el clima), hay que incluirla en el modelo. Por eso el método
+principal es la regresión y el ANOVA es un complemento.
+\end{cuidado}
+
+\section{Con todos los datos}
+\subsection{Un factor: fase}
+\begin{table}[H]
+\centering\small
+\caption{ANOVA de $T_{op}$ por fase (216 bloques).}
+\begin{tabular}{lrrrrr}\toprule
+Fuente de variación & Suma de cuadrados & g.l. & Cuadrado medio & $F_0$ & Valor $P$\\ \midrule
+Fase & 589.272 & 1 & 589.272 & 76.34 & <0.0001\\
+Error & 1\,651.816 & 214 & 7.719 &  & \\
+\midrule
+Total & 2\,241.088 & 215 & & & \\
+\bottomrule\end{tabular}
+\end{table}
+Con todos los bloques sí hay diferencia: $F_0=76.3>F_{0.05;1;214}=3.89$.
+La fase activa es 3.35~°C más caliente en promedio, sin descontar el
+clima.
+
+\begin{idea}[El ANOVA también es una regresión]
+Una regresión de $T_{op}$ solo con la indicadora $z$ da
+$\hat T_{op}=12.19+3.35\,z$ y el mismo $F_0=76.3$. El intercepto es la
+media basal y la pendiente es la diferencia de medias. ANOVA y regresión son
+el mismo modelo lineal; la regresión permite además agregar variables
+continuas como $T_{ext}$.
+\end{idea}
+
+\subsection{Dos factores: fase y horario}
+\begin{table}[H]
+\centering\small
+\caption{ANOVA de dos factores (sumas de cuadrados tipo II, porque los grupos no tienen el mismo tamaño).}
+\begin{tabular}{lrrrrr}\toprule
+Fuente de variación & Suma de cuadrados & g.l. & Cuadrado medio & $F_0$ & Valor $P$\\ \midrule
+Fase (A) & 589.272 & 1 & 589.272 & 338.81 & <0.0001\\
+Horario (B) & 1\,276.879 & 2 & 638.440 & 367.08 & <0.0001\\
+Interacción AB & 9.699 & 2 & 4.849 & 2.79 & 0.0638\\
+Error & 365.237 & 210 & 1.739 &  & \\
+\midrule
+Total & 2\,241.088 & 215 & & & \\
+\bottomrule\end{tabular}
+\end{table}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item El \textbf{horario} es el factor que más pesa: explica el 57\,\%
+      de la variación total ($F_0=367.1$). La fase explica el 26\,\%
+      ($F_0=338.8$).
+\item La \textbf{interacción} no es significativa al 5\,\% ($F_0=2.79$,
+      $P=0.0638$): el sistema aporta parecido en los tres horarios.
+\end{itemize}
+
+\subsection{Zona y fase}
+Se analiza la diferencia de cada zona respecto del promedio de su sesión
+(tabla~\ref{tab:zonas}):
+\begin{table}[H]
+\centering\small
+\caption{ANOVA de la desviación por zona.}
+\begin{tabular}{lrrrrr}\toprule
+Fuente de variación & Suma de cuadrados & g.l. & Cuadrado medio & $F_0$ & Valor $P$\\ \midrule
+Zona & 32.849 & 2 & 16.425 & 156.34 & <0.0001\\
+Interacción fase $\times$ zona & 21.428 & 2 & 10.714 & 101.98 & <0.0001\\
+Error & 22.062 & 210 & 0.105 &  & \\
+\midrule
+Total & 76.339 & 214 & & & \\
+\bottomrule\end{tabular}
+\end{table}
+La \textbf{interacción fase $\times$ zona} es muy significativa
+($F_0=102.0$, $P<0.0001$): las zonas solo se diferencian cuando el
+sistema está encendido, lo que confirma la explicación del tiempo de
+calentamiento (sección~\ref{sec:zonas}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{figuras/anova_interacciones.png}
+\caption{Gráficas de interacción. Líneas paralelas significan que no hay interacción.}
+\end{figure}

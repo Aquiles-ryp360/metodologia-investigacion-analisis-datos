@@ -8,11 +8,29 @@ En este capítulo solo se describen los datos con tablas y gráficas, todavía
 sin modelos. La idea es saber qué esperar antes de calcular.
 
 \section{Un día de cada etapa}
+Las tres figuras siguientes muestran un día de cada etapa, con un panel por
+sesión y lecturas cada 5~min. Las tres usan la misma escala vertical, así que se
+pueden comparar directamente.
+
 \begin{figure}[H]
 \centering
-\includegraphics[width=\linewidth]{figuras/comp_un_dia.png}
-\caption{Las tres sesiones de un día de cada etapa (lecturas cada 5~min).}
+\includegraphics[width=\linewidth]{figuras/comp_un_dia_E1.png}
+\caption{E1, sin aislante ni piso radiante: día @@diaFigE1@@.}
 \label{fig:undia}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figuras/comp_un_dia_E2.png}
+\caption{E2, con aislante en el techo y sin piso radiante: día @@diaFigE2@@.}
+\label{fig:undiaE2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figuras/comp_un_dia_E3.png}
+\caption{E3, con aislante y piso radiante: día @@diaFigE3@@. El piso A sube por escalones, uno por cada descarga de agua caliente.}
+\label{fig:undiaE3}
 \end{figure}
 
 \begin{itemize}[leftmargin=*,itemsep=1pt]
@@ -61,8 +79,15 @@ Etapa & Horario & $T_{ext}$ & $HR_{ext}$ & $T_{aire,int}$ & $T_{op}$ & $HR_{int}
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figuras/comp_perfiles.png}
-\caption{Promedio de todos los días según el minuto de la sesión. Los colores de fondo indican la zona donde estaba el equipo.}
+\caption{Temperatura operativa interior (línea continua) y temperatura exterior (línea discontinua) según el minuto de la sesión, con el promedio de todos los días de cada etapa. Los colores de fondo indican la zona donde estaba el equipo.}
 \label{fig:perfiles}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figuras/comp_perfiles_piso.png}
+\caption{Temperatura del piso A según el minuto de la sesión, con el promedio de todos los días de cada etapa. Las líneas punteadas marcan las descargas de agua caliente en E3.}
+\label{fig:perfilespiso}
 \end{figure}
 
 Para medir qué tan rápido cambia cada temperatura dentro de la sesión, se

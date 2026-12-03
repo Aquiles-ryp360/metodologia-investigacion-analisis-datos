@@ -308,24 +308,51 @@ def comportamiento(d, b, ctx):
         x = b[b.Etapa == e]
         ctx["r" + e] = f(np.corrcoef(x.T_aire_ext, x.T_op_int)[0, 1], 3)
 
-    # ---- figura: perfiles dentro de la sesión
-    fig, ax = plt.subplots(2, 3, figsize=(10, 5.6), sharex=True)
+    # ---- figuras: perfiles dentro de la sesión (dos figuras separadas, más grandes)
+    from matplotlib.lines import Line2D
+    def bandas_zona(axk, rotular):
+        for zn, (x0, x1) in {"P1": (0, 42), "P2": (42, 82), "P3": (82, 122)}.items():
+            axk.axvspan(x0, x1, color=ZCOL[zn], alpha=0.45, lw=0, zorder=0)
+            if rotular:
+                axk.text((x0 + x1)/2, 1.01, zn, transform=axk.get_xaxis_transform(),
+                         ha="center", va="bottom", fontsize=9, color="#555555")
+        axk.set_xlim(0, 122); axk.set_xticks(range(0, 121, 20))
+
+    prof = {(e, h): d[(d.Etapa == e) & (d.Horario == h)].groupby("t_min")[["T_op_int", "T_piso_A", "T_aire_ext"]].mean()
+            for e in ETAPAS for h in HOR}
+    # (a) temperatura operativa interior y exterior
+    fig, ax = plt.subplots(1, 3, figsize=(12, 4.6), sharey=True)
     for j, h in enumerate(HOR):
+        bandas_zona(ax[j], True)
         for e in ETAPAS:
-            g = d[(d.Etapa == e) & (d.Horario == h)].groupby("t_min")[["T_op_int", "T_piso_A", "T_aire_ext"]].mean()
-            ax[0, j].plot(g.index, g.T_op_int, "-o", ms=2.3, color=ETC[e], label=f"$T_{{op}}$ {e}")
-            ax[0, j].plot(g.index, g.T_aire_ext, "--", lw=0.9, color=ETC[e], alpha=0.8, label=f"$T_{{ext}}$ {e}")
-            ax[1, j].plot(g.index, g.T_piso_A, "-o", ms=2.3, color=ETC[e], label=f"Piso A {e}")
-        for k in range(2):
-            ax[k, j].axvspan(0, 42, color=ZCOL["P1"], alpha=0.6, lw=0)
-            ax[k, j].axvspan(42, 82, color=ZCOL["P2"], alpha=0.6, lw=0)
-            ax[k, j].axvspan(82, 122, color=ZCOL["P3"], alpha=0.6, lw=0)
-        for zn, xm in [("P1", 20), ("P2", 62), ("P3", 102)]:
-            ax[0, j].text(xm, 0.97, zn, transform=ax[0, j].get_xaxis_transform(), ha="center", va="top", fontsize=8)
-        ax[0, j].set_title(f"Sesión {h.lower()}", fontsize=10); ax[1, j].set_xlabel("Minutos desde el inicio")
-    ax[0, 0].set_ylabel("Temperatura (°C)"); ax[1, 0].set_ylabel("Temperatura del piso A (°C)")
-    ax[0, 0].legend(fontsize=6.5, frameon=False, loc="center left", ncol=2); ax[1, 0].legend(fontsize=7, frameon=False)
+            g = prof[(e, h)]
+            ax[j].plot(g.index, g.T_op_int, "-", lw=2.2, color=ETC[e], zorder=3)
+            ax[j].plot(g.index, g.T_aire_ext, "--", lw=1.3, color=ETC[e], alpha=0.85, zorder=2)
+        ax[j].set_title(f"Sesión {h.lower()}", fontsize=11, pad=16)
+        ax[j].set_xlabel("Minutos desde el inicio de la sesión")
+    ax[0].set_ylabel("Temperatura (°C)")
+    hand = [Line2D([], [], color=ETC[e], lw=2.2, label=ETN[e]) for e in ETAPAS]
+    hand += [Line2D([], [], color="black", lw=2.2, label="Línea continua: $T_{op}$ interior"),
+             Line2D([], [], color="black", lw=1.3, ls="--", label="Línea discontinua: $T$ exterior")]
+    fig.legend(handles=hand, loc="lower center", ncol=3, frameon=False, fontsize=9, bbox_to_anchor=(0.5, -0.12))
     fig.tight_layout(); guardar(fig, "comp_perfiles.png")
+
+    # (b) temperatura del piso A, con las descargas de agua caliente de E3
+    fig, ax = plt.subplots(1, 3, figsize=(12, 4.4), sharey=True)
+    for j, h in enumerate(HOR):
+        bandas_zona(ax[j], True)
+        for t_ in saltos:
+            ax[j].axvline(t_, color=ETC["E3"], lw=1.1, ls=(0, (2, 2)), alpha=0.9, zorder=2)
+        for e in ETAPAS:
+            g = prof[(e, h)]
+            ax[j].plot(g.index, g.T_piso_A, "-o", ms=3, lw=1.8, color=ETC[e], zorder=3)
+        ax[j].set_title(f"Sesión {h.lower()}", fontsize=11, pad=16)
+        ax[j].set_xlabel("Minutos desde el inicio de la sesión")
+    ax[0].set_ylabel("Temperatura del piso A (°C)")
+    hand = [Line2D([], [], color=ETC[e], lw=1.8, marker="o", ms=3, label=ETN[e]) for e in ETAPAS]
+    hand += [Line2D([], [], color=ETC["E3"], lw=1.1, ls=(0, (2, 2)), label="Descarga de agua caliente (E3)")]
+    fig.legend(handles=hand, loc="lower center", ncol=4, frameon=False, fontsize=9, bbox_to_anchor=(0.5, -0.09))
+    fig.tight_layout(); guardar(fig, "comp_perfiles_piso.png")
 
     # ---- figura: sistema de calefacción (E3, archivo completo)
     fig, ax = plt.subplots(1, 3, figsize=(10, 3.0), sharey=True)
@@ -339,20 +366,36 @@ def comportamiento(d, b, ctx):
     ax[0].set_ylabel("Temperatura (°C)"); ax[0].legend(fontsize=7, frameon=False)
     fig.tight_layout(); guardar(fig, "comp_sistema.png")
 
-    # ---- figura: un día de cada etapa
-    fig, ax = plt.subplots(1, 3, figsize=(10.5, 3.0), sharey=True)
-    for j, e in enumerate(ETAPAS):
-        fecha = sorted(d[d.Etapa == e].Fecha.unique())[1]
-        g = d[(d.Etapa == e) & (d.Fecha == fecha)]
-        for h in HOR:
-            gh = g[g.Horario == h]; hrs = gh.Hora.apply(lambda t: t.hour + t.minute/60)
-            ax[j].plot(hrs, gh.T_op_int, "-", color=ETC[e], lw=1.6, label="$T_{op}$ interior" if h == "Mañana" else None)
-            ax[j].plot(hrs, gh.T_aire_ext, "-", color="black", lw=0.8, label="$T$ exterior" if h == "Mañana" else None)
-            ax[j].plot(hrs, gh.T_piso_A, ":", color=VERDE, lw=1.6, label="Piso A" if h == "Mañana" else None)
-        ax[j].set_title(f"{e}: {pd.Timestamp(fecha):%d/%m/%Y}", fontsize=10)
-        ax[j].set_xlabel("Hora del día"); ax[j].set_xticks(range(4, 24, 4))
-    ax[0].set_ylabel("Temperatura (°C)"); ax[0].legend(fontsize=7, frameon=False)
-    fig.tight_layout(); guardar(fig, "comp_un_dia.png")
+    # ---- figuras: un día de cada etapa (una figura por etapa, con un panel por sesión)
+    dias = {e: sorted(d[d.Etapa == e].Fecha.unique())[1] for e in ETAPAS}
+    sel = d[d.apply(lambda r: r.Fecha == dias[r.Etapa], axis=1)]
+    ylo = np.floor(sel[["T_op_int", "T_aire_ext", "T_piso_A"]].min().min()) - 1
+    yhi = np.ceil(sel[["T_op_int", "T_aire_ext", "T_piso_A"]].max().max()) + 1
+    from matplotlib.lines import Line2D
+    for e in ETAPAS:
+        g = sel[sel.Etapa == e]
+        fig, ax = plt.subplots(1, 3, figsize=(12, 3.9), sharey=True)
+        for j, h in enumerate(HOR):
+            gh = g[g.Horario == h]
+            hrs = gh.Hora.apply(lambda t: t.hour + t.minute/60)
+            ax[j].plot(hrs, gh.T_op_int, "-", color=ETC[e], lw=2.4)
+            ax[j].plot(hrs, gh.T_piso_A, ":", color=VERDE, lw=2.0)
+            ax[j].plot(hrs, gh.T_aire_ext, "-", color="black", lw=1.1)
+            tks = np.arange(np.ceil(hrs.min()*2)/2, hrs.max() + 0.01, 0.5)
+            ax[j].set_xlim(hrs.min() - 0.05, hrs.max() + 0.05)
+            ax[j].set_xticks(tks)
+            ax[j].set_xticklabels([f"{int(t_)}:{int(round((t_ % 1)*60)):02d}" for t_ in tks])
+            ax[j].set_title(f"Sesión {h.lower()}", fontsize=11)
+            ax[j].set_xlabel("Hora")
+        ax[0].set_ylim(ylo, yhi); ax[0].set_ylabel("Temperatura (°C)")
+        hand = [Line2D([], [], color=ETC[e], lw=2.4, label="$T_{op}$ interior"),
+                Line2D([], [], color=VERDE, lw=2.0, ls=":", label="Piso A (dentro de la habitación)"),
+                Line2D([], [], color="black", lw=1.1, label="Temperatura exterior")]
+        fig.legend(handles=hand, loc="lower center", ncol=3, frameon=False, fontsize=9.5, bbox_to_anchor=(0.5, -0.1))
+        fig.suptitle(f"{ETN[e]} · {pd.Timestamp(dias[e]):%d/%m/%Y}", fontsize=12, fontweight="bold")
+        fig.tight_layout(); guardar(fig, f"comp_un_dia_{e}.png")
+    for e in ETAPAS:
+        ctx[f"diaFig{e}"] = f"{pd.Timestamp(dias[e]):%d/%m/%Y}"
 
     # ---- figura: dispersión interior vs exterior
     fig, ax = plt.subplots(figsize=(5.8, 3.9))

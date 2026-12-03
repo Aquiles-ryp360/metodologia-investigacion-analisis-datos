@@ -4,7 +4,7 @@ Análisis de datos – Metodología de la Investigación (UNA Puno) · 3 de dici
 
 **Resumen.** El ensayo tiene **tres etapas**, no dos fases. Con las mismas condiciones de clima exterior y horario:
 
-- El **aislante solo** (etapa 2 frente a etapa 1) **no cambió** la temperatura operativa: −0.07 °C, con p = 0.81.
+- El **aislante en el techo**, sin calefacción (etapa 2 frente a etapa 1), **no cambió** la temperatura operativa media: −0.07 °C, con p = 0.81.
 - El **piso radiante** (etapa 3 frente a etapa 2, las dos con aislante) la **subió 3.30 °C**, con IC 95 % de 2.79 a 3.81 °C y p < 0.001.
 
 ---
@@ -14,8 +14,8 @@ Análisis de datos – Metodología de la Investigación (UNA Puno) · 3 de dici
 | Etapa | Archivo | Fechas | Aislante | Piso radiante | Lecturas usadas | Bloques |
 |---|---|---|---|---|---|---|
 | E1 | `7_dias_oficial.xlsx` | 10–16 ago 2026 | No | No | 525 | 63 |
-| E2 | `3_dias_oficial.xlsx` | 24–26 ago 2026 | Sí | No (caldera apagada, ~12 °C) | 225 | 27 |
-| E3 | `14_dias_oficial.xlsx` | 11–24 set 2026 | Sí | Sí | 1050 de 1134 | 126 |
+| E2 | `3_dias_oficial.xlsx` | 24–26 ago 2026 | Sí (techo) | No (caldera apagada, ~12 °C) | 225 | 27 |
+| E3 | `14_dias_oficial.xlsx` | 11–24 set 2026 | Sí (techo) | Sí | 1050 de 1134 | 126 |
 
 - **Bloque:** promedio de cada zona (P1, P2 y P3) en cada horario de cada día. Las lecturas cada 5 min no son independientes: con ellas, el estadístico de Durbin-Watson da 0.24.
 - **Ventana horaria:** en E3 se quitaron las lecturas de 07:05, 07:10, 14:35, 14:40, 22:05 y 22:10. Así las tres etapas cubren la misma ventana: 05:00–07:00, 12:30–14:30 y 20:00–22:00.
@@ -25,7 +25,7 @@ Análisis de datos – Metodología de la Investigación (UNA Puno) · 3 de dici
 
 | Comparación | Qué cambia | Qué mide |
 |---|---|---|
-| E2 − E1 | Se agrega el aislante | Efecto del aislante, sin calefacción |
+| E2 − E1 | Se agrega el aislante en el techo | Efecto del aislante, sin calefacción |
 | **E3 − E2** | **Se agrega el piso radiante** | **Efecto del piso radiante, con el aislante en los dos casos** |
 | E3 − E1 | Las dos cosas | Efecto combinado |
 
@@ -62,10 +62,19 @@ No hay una etapa con piso radiante y sin aislante. Por eso no se puede saber si 
 - La mañana es lo más frío: 9.3 °C de temperatura operativa con 1.1 °C afuera.
 - De la noche a la mañana siguiente, la temperatura operativa baja 2.8 °C (promedio de 6 noches).
 
-### E2 – Con aislante y sin piso radiante
+### E2 – Con aislante en el techo y sin piso radiante
 
-- A igual clima y horario, se comporta **igual que E1**: la diferencia es de −0.07 °C, con IC 95 % de −0.61 a 0.48.
-- Explicación física: el aislante reduce las pérdidas de calor, pero sin una fuente de calor adentro no hay calor extra que conservar. Se espera que su beneficio aparezca cuando el sistema está encendido.
+- En promedio, a igual clima y horario, se comporta **igual que E1**: la diferencia es de −0.07 °C, con IC 95 % de −0.61 a 0.48.
+- **Por horario aparece la tendencia que se espera de un aislante en el techo**, aunque ninguna diferencia es significativa (interacción aislante × horario: p = 0.11):
+
+  | Horario | T_op (°C) | T_radc (°C) | Lectura física |
+  |---|---|---|---|
+  | Mañana | +0.40 (p = 0.13) | +0.46 (p = 0.06) | El techo pierde menos calor hacia el cielo durante la noche |
+  | Noche | −0.09 | +0.13 | Casi sin cambio |
+  | Tarde | −0.60 | −0.73 | Entra menos calor del sol a través del techo |
+
+  El efecto aparece más en la temperatura radiante que en la del aire, porque el aislante cambia sobre todo la temperatura de la superficie del techo, que el globo termómetro "ve".
+- En promedio no hay ganancia porque el aislante reduce las pérdidas, pero sin calefacción no hay calor extra que conservar. Se espera que su beneficio aparezca con el sistema encendido.
 - La humedad relativa interior baja unos 3 puntos, pero no es significativa (p = 0.054).
 
 ### E3 – Con aislante y con piso radiante
@@ -131,7 +140,7 @@ La variable que más influye es la etapa, y dentro de ella el piso radiante. La 
 ## 5. Qué cambia en el análisis
 
 1. **Usar tres etapas, no "basal contra activo".** Unir E1 y E2 como basal da casi el mismo número (+3.25 °C), porque E1 y E2 no difieren. Pero el efecto del sistema se debe medir contra E2, y la igualdad entre E1 y E2 se debe probar y reportar, no suponer.
-2. **Reportar el aislante como resultado.** Sin calefacción, el aislante no cambia la temperatura interior.
+2. **Reportar el aislante como resultado.** Sin calefacción, el aislante del techo no cambia la temperatura interior media. Solo muestra una tendencia, no significativa: un poco más de calor en la mañana y un poco menos en la tarde.
 3. **Describir la operación del sistema:** se enciende al inicio de cada horario, con ciclos de unos 25 min. Esto explica por qué la mañana sigue siendo fría: el sistema arranca en frío a las 05:00.
 4. **Las zonas son tiempo.** La sección de zonas pasa a limitaciones.
 
@@ -140,7 +149,8 @@ La variable que más influye es la etapa, y dentro de ella el piso radiante. La 
 - **E2 tiene solo 3 días (27 bloques).** El IC del aislante (±0.55 °C) no permite descartar efectos más pequeños que unos 0.5 °C.
 - **Las etapas fueron sucesivas (agosto y luego setiembre), no intercaladas.** La regresión controla la temperatura exterior, pero no la radiación solar ni el viento.
 - **No hay una etapa con piso radiante y sin aislante.** No se sabe cuánto del efecto del piso depende del aislante.
-- **Falta indicar dónde se colocó el aislante** (bajo el piso, en los muros, en el techo) y dónde están los sensores de piso A, AB y B. El piso B casi no responde al sistema.
+- **Falta indicar dónde están los sensores de piso A, AB y B.** El piso B casi no responde al sistema.
+- **El aislante solo está en el techo.** Los muros, las ventanas y el piso siguen sin aislar, y por ahí se sigue perdiendo calor.
 - **El 10 de agosto (E1), el piso A promedió 12.3 °C**, frente a unos 7 °C los demás días. Hay que revisar ese sensor.
 
 ## 7. Reproducir

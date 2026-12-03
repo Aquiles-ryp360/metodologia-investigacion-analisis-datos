@@ -27,6 +27,12 @@ El ensayo no tiene dos fases (basal y activa), sino **tres etapas**: en cada una
   - **T_piso_AB** solo existe en E3. Según los datos, está dentro de la habitación pero más lejos de la tubería (ver la sección 3). Hay que confirmarlo en campo.
 - **La columna `Fase` no distingue E1 de E2:** las dos aparecen como `Basal`, aunque E2 ya tiene el aislante. El análisis se hace por etapa, no con esa columna.
 
+### Esquema del sistema
+
+![Esquema del sistema estudiado y ubicación de los sensores](documento/figuras/diagrama_sistema.png)
+
+*Corte lateral, sin escala. Los elementos con línea punteada son deducidos de los datos o están por confirmar en campo (sección 8). La figura se genera con `python/diagrama_sistema.py`.*
+
 ## 2. Qué mide cada comparación
 
 | Comparación | Qué cambia | Qué mide |

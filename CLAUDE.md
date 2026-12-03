@@ -64,6 +64,12 @@ cd documento && latexmk -pdf main.tex   # compila el PDF
 - **Rangos del manual:** aire de 0 a 50 °C y globo de 0 a 80 °C, con tolerancias válidas solo entre 15 y 40 °C. Hay lecturas exteriores bajo 0 °C, fuera del rango.
 - **Lo que no mide el TM-288:** las temperaturas del piso, del caldero y de las tuberías. Vienen de otros sensores, todavía sin identificar.
 
+### Esquema del sistema
+
+- **Archivo:** `python/diagrama_sistema.py` genera `documento/figuras/diagrama_sistema.png` y `.pdf`. Está en la sección "Esquema del sistema estudiado" del capítulo 2 y en el `.md`.
+- **Convención:** lo confirmado va con línea continua y lo deducido o por confirmar, con línea punteada. Hoy van punteados el sensor AB, el TM-288 exterior, el caldero (su ubicación) y la bomba.
+- **Cuando se confirme algo en campo,** cambia el estilo de línea en ese script.
+
 ## Decisiones de análisis (no cambiarlas sin motivo)
 
 - **Variable respuesta:** `T_op_int`.

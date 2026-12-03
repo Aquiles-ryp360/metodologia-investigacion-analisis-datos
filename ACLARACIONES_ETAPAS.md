@@ -4,6 +4,8 @@ Análisis de datos · Metodología de la Investigación · UNA Puno · 3 de dici
 
 ## Resumen
 
+> **Informes:** versión completa en [`documento/main.pdf`](documento/main.pdf) (con el capítulo "Interpretación de los resultados" al final) y versión breve en [`documento/breve.pdf`](documento/breve.pdf).
+
 El ensayo no tiene dos fases (basal y activa), sino **tres etapas**: en cada una se agregó algo a la vivienda. Descontando la temperatura exterior y el horario:
 
 - **Aislante en el techo, sin calefacción** (E2 frente a E1): no se detectó un cambio en la temperatura operativa media. La diferencia es −0.07 °C, con IC 95 % de −0.61 a 0.48 °C y p = 0.81.
@@ -29,9 +31,9 @@ El ensayo no tiene dos fases (basal y activa), sino **tres etapas**: en cada una
 
 ### Esquema del sistema
 
-![Esquema del sistema estudiado y ubicación de los sensores](documento/figuras/diagrama_sistema.png)
+![Esquema del sistema estudiado y ubicación de los sensores](documento/figuras/esquemas/01_corte_lateral.svg)
 
-*Corte lateral, sin escala. Los elementos con línea punteada son deducidos de los datos o están por confirmar en campo (sección 8). La figura se genera con `python/diagrama_sistema.py`.*
+*Corte lateral, sin escala. Los elementos con línea punteada son deducidos de los datos o están por confirmar en campo (sección 8). Los planos (corte lateral, planta, circuito hidráulico, detalle del piso y sesión típica) se generan con `python/esquemas_svg.py` y están en `documento/figuras/esquemas/`.*
 
 ## 2. Qué mide cada comparación
 

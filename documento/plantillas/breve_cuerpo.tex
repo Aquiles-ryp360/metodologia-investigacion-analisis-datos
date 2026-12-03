@@ -1,0 +1,144 @@
+% =====================================================================
+% VERSIÓN BREVE: lo esencial para presentar
+% Plantilla: los @@...@@ los llena python/analisis_datos.py
+% =====================================================================
+
+\section{Resumen}
+\begin{resultado}
+A igual clima exterior y horario, el \textbf{piso radiante sube la temperatura
+operativa interior en @@E_bP@@~°C} (IC~95\,\%: @@E_icP@@; $P<0.0001$). Es la
+variable que más influye. El aislante en el techo, solo y sin calefacción, no
+mostró un efecto detectable (@@E_bA@@~°C, $P=@@E_pA@@$). Aun con el sistema, la
+madrugada queda en unos @@P_E3@@~°C, lejos de los 18~°C de confort.
+\end{resultado}
+
+\section{El sistema y el ensayo}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figuras/esquemas/01_corte_lateral.pdf}
+\caption{Esquema del sistema estudiado. Lo punteado es deducido o está por confirmar en campo.}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Etapas del ensayo.}
+\begin{tabular}{lllcc r}
+\toprule
+Etapa & Fechas (2026) & Aislante & Piso radiante & Bloques & $T_{op}$ media (°C)\\
+\midrule
+E1 & 10 al 16 de agosto & No & No & @@blE1@@ & @@E_mE1@@\\
+E2 & 24 al 26 de agosto & Sí, en el techo & No & @@blE2@@ & @@E_mE2@@\\
+E3 & 11 al 24 de setiembre & Sí, en el techo & Sí & @@blE3@@ & @@E_mE3@@\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Sesiones:} tres por día (05:00, 12:30 y 20:00), de 2~h cada una,
+      con una lectura cada 5~min.
+\item \textbf{Instrumento:} el TM-288 mide el aire, el globo negro (de 40~mm) y la
+      humedad. La temperatura radiante media \emph{no se mide}: se calcula con la
+      ISO~7726. La temperatura operativa es el promedio del aire y la radiante.
+\item \textbf{Unidad de análisis:} @@nBloq@@ bloques, cada uno el promedio de una
+      zona en una sesión. Se usan bloques porque las lecturas cada 5~min no son
+      independientes.
+\end{itemize}
+
+\section{Resultado principal}
+Se ajustó una regresión lineal con dos variables indicadoras: Aislante (1 en E2
+y E3) y Piso (1 en E3). Así, cada coeficiente mide el efecto de un solo cambio,
+y el modelo descuenta la temperatura exterior y el horario.
+
+\begin{table}[H]
+\centering\small
+\caption{Modelo por etapas ($n=@@E_n@@$ bloques; $R^2_{aj}=@@E_R2a@@$; $F_0=@@E_Fm@@$, $P<0.0001$).}
+\begin{tabular}{lrrrrc}
+\toprule
+Término & $\hat\beta$ & $se$ & $t_0$ & Valor $P$ & IC 95\,\%\\
+\midrule
+@@E_coef@@
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figuras/etapas_modelo.png}
+\caption{Izquierda: $T_{op}$ media por etapa y horario. Derecha: las rectas del modelo. Las de E1 y E2 casi coinciden; la de E3 está unos 3.3~°C más arriba.}
+\end{figure}
+
+\section{Qué influye más}
+\begin{table}[H]
+\centering\small
+\caption{Importancia relativa de cada variable.}
+\begin{tabular}{lrr}
+\toprule
+Variable & $\beta$ estandarizado & $\eta^2$ parcial\\
+\midrule
+Piso radiante & @@B_piso@@ & @@H_piso@@\\
+$T_{ext}$ & @@B_text@@ & @@H_text@@\\
+Horario & @@B_tar@@ (tarde) / @@B_noc@@ (noche) & @@H_hor@@\\
+Aislante & @@B_ais@@ & @@H_ais@@\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{¿Alcanza para el confort?}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item Lecturas con $T_{op}\ge18$~°C: @@C_E1@@\,\% en E1, @@C_E2@@\,\% en E2 y
+      \textbf{@@C_E3@@\,\%} en E3.
+\item En una madrugada a 0~°C se espera @@P_E2@@~°C sin el piso y @@P_E3@@~°C con
+      él (intervalo de predicción: @@P_E3pi@@).
+\item El sistema rinde más de noche (@@I_pNoc@@~°C) que en la mañana
+      (@@I_pMan@@~°C): se enciende al inicio de cada sesión, y en la mañana
+      arranca frío.
+\end{itemize}
+
+\section{Límites y puntos por confirmar}
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{Diseño:} las etapas fueron sucesivas, no aleatorizadas, y E2 tiene
+      solo 3 días.
+\item \textbf{Instrumento:} el globo de 40~mm es pequeño, y la emisividad y el
+      aire quieto son supuestos. El error ($\pm@@iUto@@$~°C en $T_{op}$) se cancela
+      al comparar etapas medidas con el mismo equipo.
+\item \textbf{Zonas:} P1, P2 y P3 se miden en orden, así que sus diferencias son
+      tiempo de calentamiento.
+\item \textbf{Por confirmar en campo:}
+      \begin{itemize}[itemsep=1pt]
+      \item la ubicación del sensor AB;
+      \item los instrumentos del piso y del caldero;
+      \item si se usaron uno o dos TM-288;
+      \item las horas de encendido del sistema.
+      \end{itemize}
+\end{itemize}
+
+\section{Interpretación}
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{El sistema funciona.} El piso radiante hace la vivienda unos
+      @@E_bP@@~°C más templada que sin él, con el mismo clima. El resultado es
+      estadísticamente sólido y se repite con todos los métodos (entre 3.2 y
+      3.6~°C).
+\item \textbf{Calienta por radiación.} La temperatura radiante sube
+      @@X_ef_T_radc_int@@~°C y la del aire @@X_ef_T_aire_int@@~°C. El piso de
+      adentro sube @@X_ef_T_piso_A@@~°C, y el de afuera apenas
+      @@X_ef_T_piso_B@@~°C.
+\item \textbf{Es lo que más influye}, por encima del clima y de la hora.
+\item \textbf{No alcanza todavía para el confort}, sobre todo en la madrugada,
+      porque el sistema solo trabaja durante las sesiones.
+\item \textbf{Recomendaciones} (deducidas, no probadas):
+      \begin{itemize}[itemsep=1pt]
+      \item encender el sistema antes del amanecer o mantenerlo en marcha continua;
+      \item aislar muros y ventanas;
+      \item medir el caudal y el consumo para evaluar la eficiencia.
+      \end{itemize}
+\end{enumerate}
+
+\begin{nota}[Versión completa]
+El informe completo (\texttt{main.pdf}) desarrolla cada paso:
+\begin{itemize}[itemsep=1pt]
+\item la recolección de datos y el instrumento;
+\item el comportamiento de los datos;
+\item el ANOVA y la regresión a mano y con software;
+\item los supuestos y la interpretación detallada.
+\end{itemize}
+\end{nota}

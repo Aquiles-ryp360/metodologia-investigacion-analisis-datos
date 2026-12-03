@@ -473,10 +473,15 @@ def etapas_cap(d, b, ctx):
     ctx["E_SSpend"] = f(cmp_["ss_diff"].iloc[1], 3)
     # otras variables
     filas = []
-    for yv, n_ in [("T_aire_int", r"$T_{aire,int}$ (°C)"), ("T_piso_A", r"Piso A (°C)"), ("T_piso_B", r"Piso B (°C)"), ("H_rel_int", r"$HR_{int}$ (\%)")]:
+    for yv, n_ in [("T_aire_int", r"$T_{aire,int}$ (°C)"), ("T_radc_int", r"$T_r$ (°C)"), ("T_piso_A", r"Piso A (°C)"), ("T_piso_B", r"Piso B (°C)"), ("H_rel_int", r"$HR_{int}$ (\%)")]:
         mm = smf.ols(f"{yv} ~ Aislante + Piso + T_aire_ext + C(Horario)", b).fit()
+        ctx["X_ef_" + yv] = f(mm.params["Piso"], 2); ctx["X_p_" + yv] = p(mm.pvalues["Piso"])
         filas.append(rf"{n_} & {f(mm.params['Aislante'], 2)} ($P={p(mm.pvalues['Aislante'])}$) & {f(mm.params['Piso'], 2)} ($P={p(mm.pvalues['Piso'])}$)\\")
     ctx["E_otras"] = "\n".join(filas).replace("=<", "<")
+    # circuito hidráulico (E3, lecturas con dato del caldero) para la interpretación y los planos
+    e3 = d[d.Etapa == "E3"]
+    ctx.update(X_tc=f(e3.T_cald_int.mean(), 1), X_ti=f(e3.T_tub_ing.mean(), 1), X_ts=f(e3.T_tub_sal.mean(), 1),
+               X_dts=f((e3.T_tub_ing - e3.T_tub_sal).mean(), 1))
 
     # ---- interacciones (suma de cuadrados extra)
     def extra(term):
@@ -785,7 +790,7 @@ def main():
     anova_cap(d, b, ctx)
     conciliacion(b, ctx)
     for nombre in ["recoleccion.tex", "comportamiento.tex", "etapas.tex", "regresion.tex", "anova.tex",
-                   "conclusiones.tex", "anexo_software.tex"]:
+                   "conclusiones.tex", "interpretacion.tex", "anexo_software.tex", "breve_cuerpo.tex"]:
         render(nombre, ctx)
     return ctx
 

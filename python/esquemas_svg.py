@@ -379,9 +379,20 @@ def sesion_tipica(d):
     (OUT / "05_sesion_tipica.svg").write_text(svg(W, H, "\n".join(c), "Una sesión típica en E3"))
 
 
+def a_pdf():
+    """Convierte cada SVG a PDF (para LaTeX) con rsvg-convert, si está instalado."""
+    import shutil, subprocess
+    if shutil.which("rsvg-convert") is None:
+        print("  (aviso: rsvg-convert no está instalado; no se actualizan los PDF de los planos)")
+        return
+    for f_ in sorted(OUT.glob("*.svg")):
+        subprocess.run(["rsvg-convert", "-f", "pdf", str(f_), "-o", str(f_.with_suffix(".pdf"))], check=True)
+
+
 def main():
     d = lecturas()
     corte_lateral(); planta(); circuito(d); detalle_piso(d); sesion_tipica(d)
+    a_pdf()
 
 
 if __name__ == "__main__":

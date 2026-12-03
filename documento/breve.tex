@@ -1,0 +1,43 @@
+% =====================================================================
+% Versión breve del informe (lo esencial para presentar)
+% Compilar con:  cd documento && latexmk -pdf breve.tex
+% Antes, regenerar números y figuras con:  python3 python/generar_todo.py
+% =====================================================================
+\input{preambulo}
+\renewcommand{\thesection}{\arabic{section}}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\large\bfseries UNIVERSIDAD NACIONAL DEL ALTIPLANO -- PUNO\par}
+\vspace{3pt}
+{FACULTAD DE INGENIERÍA MECÁNICA ELÉCTRICA, ELECTRÓNICA Y SISTEMAS\par}
+\vspace{3pt}
+{\bfseries ESCUELA PROFESIONAL DE INGENIERÍA MECÁNICA ELÉCTRICA\par}
+\vspace{1.2cm}
+\IfFileExists{figuras/logo.png}{\includegraphics[height=4.2cm]{figuras/logo.png}}{}
+\par\vspace{1cm}
+{\color{acento}\rule{\linewidth}{1.2pt}}\par\vspace{8pt}
+{\Huge\bfseries\color{unap} Efecto de un sistema de\\[4pt] calefacción por piso radiante\par}
+\vspace{8pt}
+{\large Análisis de datos de campo con regresión lineal y ANOVA\par}
+\vspace{6pt}
+{\large\bfseries\color{acento} Versión breve\par}
+\vspace{6pt}
+{\color{acento}\rule{\linewidth}{1.2pt}}\par
+\vspace{1.3cm}
+\begin{tabular}{>{\bfseries}r l}
+Curso: & Metodología de la Investigación -- Grupo A\\
+Docente: & Ing.\ Mateo Alejandro Salinas Mena\\
+Estudiantes: & Ramos Yapo, Aquiles Taylor \quad (227368)\\
+ & Mamani Galindo, Renzo Gabriel \quad (228447)\\
+Semestre: & IX\\
+\end{tabular}
+\vfill
+{\large Puno -- Perú\\ Diciembre de 2026\par}
+\end{titlepage}
+
+\input{generado/breve_cuerpo}
+
+\end{document}

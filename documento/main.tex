@@ -4,75 +4,7 @@
 % Compilar con:  cd documento && latexmk -pdf main.tex
 % Antes, regenerar números y figuras con:  python3 python/generar_todo.py
 % =====================================================================
-\documentclass[11pt,a4paper,openany]{report}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{mathpazo}
-\usepackage[margin=2.4cm,headheight=14pt]{geometry}
-\usepackage{microtype}
-\usepackage{amsmath,amssymb,bm}
-\usepackage{graphicx,float,booktabs,array,multirow}
-\usepackage{enumitem}
-\usepackage[dvipsnames]{xcolor}
-\usepackage[most]{tcolorbox}
-\usepackage{titlesec}
-\usepackage{fancyhdr}
-\usepackage{caption}
-\usepackage{listings}
-\usepackage[hidelinks]{hyperref}
-
-% --- Español sin babel (no está instalado babel-spanish)
-\renewcommand{\figurename}{Figura}
-\renewcommand{\tablename}{Tabla}
-\renewcommand{\contentsname}{Contenido}
-\renewcommand{\bibname}{Referencias}
-\renewcommand{\chaptername}{Capítulo}
-\renewcommand{\appendixname}{Anexo}
-\renewcommand{\listfigurename}{Figuras}
-
-% --- Colores y estilo
-\definecolor{unap}{HTML}{1F4E79}
-\definecolor{acento}{HTML}{B03A2E}
-\definecolor{verde}{HTML}{2E8B57}
-\definecolor{naranja}{HTML}{D9822B}
-\captionsetup{font=small,labelfont={bf,color=unap}}
-\titleformat{\chapter}[display]{\normalfont\bfseries\color{unap}}{\large\MakeUppercase{\chaptertitlename}\ \thechapter}{4pt}{\LARGE}[{\color{acento}\titlerule[1pt]}]
-\titlespacing*{\chapter}{0pt}{-10pt}{18pt}
-\titleformat{\section}{\Large\bfseries\color{unap}}{\thesection}{0.6em}{}
-\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
-\setlength{\parskip}{4pt}
-\setlength{\parindent}{0pt}
-
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{unap} Análisis de datos: regresión lineal y ANOVA}
-\fancyhead[R]{\small Metodología de la Investigación}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
-
-% --- Cuadros
-\tcbset{enhanced,breakable,sharp corners,boxrule=0pt,left=8pt,right=8pt,top=4pt,bottom=4pt,
-  fonttitle=\bfseries,coltitle=black,attach title to upper,after title={.\ }}
-\newtcolorbox{idea}[1][Idea clave]{colback=unap!6,borderline west={3pt}{0pt}{unap},title={#1}}
-\newtcolorbox{resultado}{colback=verde!7,borderline west={3pt}{0pt}{verde},title={Resultado}}
-\newtcolorbox{cuidado}[1][Cuidado]{colback=naranja!9,borderline west={3pt}{0pt}{naranja},title={#1}}
-\newtcolorbox{nota}[1][Nota]{colback=black!4,borderline west={3pt}{0pt}{black!45},title={#1}}
-\newtcolorbox{enunciado}{colback=black!3,boxrule=0.4pt,colframe=black!25,title={Enunciado}}
-\newcommand{\paso}[1]{\par\smallskip\noindent{\color{unap}\textbf{#1}}\par\nobreak\smallskip}
-
-\lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{black!3},frame=leftline,
-  rulecolor=\color{unap},framerule=2pt,breaklines=true,columns=flexible,keepspaces=true,
-  keywordstyle=\color{unap}\bfseries,commentstyle=\color{gray}\itshape,showstringspaces=false,
-  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1 {ñ}{{\~n}}1
-           {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ñ}{{\~N}}1
-           {°}{{$^\circ$}}1 {×}{{$\times$}}1 {β}{{$\beta$}}1 {≈}{{$\approx$}}1
-           {ª}{{\textordfeminine}}1 {±}{{$\pm$}}1 {²}{{$^2$}}1 {·}{{$\cdot$}}1 {¹}{{$^1$}}1
-           {ŷ}{{$\hat y$}}1 {ȳ}{{$\bar y$}}1 {Σ}{{$\Sigma$}}1 {α}{{$\alpha$}}1 {ε}{{$\varepsilon$}}1
-           {σ}{{$\sigma$}}1 {–}{{--}}1 {—}{{---}}1 {⁴}{{$^4$}}1 {⁸}{{$^8$}}1 {⁻}{{$^-$}}1
-           {→}{{$\to$}}1 {−}{{$-$}}1 {√}{{$\surd$}}1}
-
-\graphicspath{{./}}
+\input{preambulo}
 
 \begin{document}
 
@@ -93,6 +25,8 @@
 \vspace{8pt}
 {\large Solucionario y guía de estudio, con aplicación a los datos de campo\\
 de un sistema de calefacción por piso radiante\par}
+\vspace{6pt}
+{\large\bfseries\color{acento} Versión completa\par}
 \vspace{6pt}
 {\color{acento}\rule{\linewidth}{1.2pt}}\par
 \vspace{1.3cm}
@@ -129,9 +63,12 @@ Hallazgos principales:
       (P3) aparece más caliente.
 \item La temperatura radiante media y la operativa se calcularon con ISO~7726;
       se verificó fila por fila.
-\item El aislante en el techo, sin calefacción, no cambió la temperatura media.
-      A igual clima y horario, el piso radiante la eleva en unos
-      \textbf{3.3~°C}. Todas las formas de medirlo dan entre 3.2 y 3.6~°C.
+\item Con el aislante en el techo y sin calefacción, no se detectó un cambio en
+      la temperatura media. A igual clima y horario, el piso radiante la eleva en
+      unos \textbf{3.3~°C}. Todas las formas de medirlo dan entre 3.2 y 3.6~°C.
+\item El capítulo~\ref{cap:interpretacion} interpreta los resultados: qué
+      significan, por qué la mañana sigue fría y qué tan confiables son. Hay una
+      versión breve de este informe (\texttt{breve.pdf}) con lo esencial.
 \end{itemize}
 
 % ======================= CAPÍTULOS =======================
@@ -142,6 +79,7 @@ Hallazgos principales:
 \input{generado/regresion}
 \input{generado/anova}
 \input{generado/conclusiones}
+\input{generado/interpretacion}
 
 \appendix
 \renewcommand{\chaptername}{Anexo}

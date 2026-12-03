@@ -1,0 +1,129 @@
+% =====================================================================
+% INFORME DE INVESTIGACIÓN (trabajo final del curso Metodología de la Investigación)
+% Compilar con:  cd documento && latexmk -pdf informe.tex
+% Antes, regenerar números y figuras con:  python3 python/generar_todo.py
+% =====================================================================
+\input{preambulo}
+\usepackage{pdflscape}
+% Incluye un capítulo ya escrito como sección (y sus secciones como subsecciones)
+\newcommand{\demote}{\let\chapter\section\let\section\subsection\let\subsection\subsubsection}
+\setcounter{secnumdepth}{2}
+\fancyhead[L]{\small\color{unap} Piso radiante y temperatura operativa interior -- Puno, 2026}
+\fancyhead[R]{\small Trabajo de investigación}
+
+\begin{document}
+
+% ======================= CARÁTULA =======================
+\begin{titlepage}
+\centering
+{\large\bfseries UNIVERSIDAD NACIONAL DEL ALTIPLANO -- PUNO\par}
+\vspace{3pt}
+{FACULTAD DE INGENIERÍA MECÁNICA ELÉCTRICA, ELECTRÓNICA Y SISTEMAS\par}
+\vspace{3pt}
+{\bfseries ESCUELA PROFESIONAL DE INGENIERÍA MECÁNICA ELÉCTRICA\par}
+\vspace{1cm}
+\IfFileExists{figuras/logo.png}{\includegraphics[height=4.2cm]{figuras/logo.png}}{}
+\par\vspace{1cm}
+{\color{acento}\rule{\linewidth}{1.2pt}}\par\vspace{10pt}
+{\LARGE\bfseries\color{unap} Efecto de un sistema de calefacción por piso radiante con
+aislamiento en el techo sobre la temperatura operativa interior de una vivienda
+de la región Puno, 2026\par}
+\vspace{10pt}
+{\color{acento}\rule{\linewidth}{1.2pt}}\par
+\vspace{8pt}
+{\large Trabajo de investigación\par}
+\vspace{1.2cm}
+\begin{tabular}{>{\bfseries}r l}
+Curso: & Metodología de la Investigación -- Grupo A\\
+Docente: & Ing.\ Mateo Alejandro Salinas Mena\\
+Estudiantes: & Ramos Yapo, Aquiles Taylor \quad (227368)\\
+ & Mamani Galindo, Renzo Gabriel \quad (228447)\\
+Semestre: & IX\\
+\end{tabular}
+\vfill
+{\large Puno -- Perú\\ Diciembre de 2026\par}
+\end{titlepage}
+
+\input{generado/inf_resumen}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+% ======================= INTRODUCCIÓN =======================
+\chapter*{Introducción}
+\addcontentsline{toc}{chapter}{Introducción}
+Las heladas del altiplano enfrían el interior de las viviendas hasta niveles que
+afectan la salud de sus ocupantes. Este trabajo evalúa, con datos de campo, dos
+formas de mejorar esa situación en una vivienda de la región Puno:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item el aislamiento térmico del techo;
+\item un sistema de calefacción por piso radiante.
+\end{itemize}
+
+La vivienda se midió en tres etapas sucesivas:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item E1: sin aislante ni calefacción;
+\item E2: con aislante en el techo;
+\item E3: con aislante y piso radiante.
+\end{itemize}
+Con regresión lineal y análisis de varianza se estimó cuánto aporta cada cambio,
+descontando el efecto del clima exterior y de la hora del día.
+
+El informe sigue la estructura de una investigación cuantitativa
+\citep{sampieri}:
+\begin{enumerate}[label=\arabic*.,leftmargin=*,itemsep=1pt]
+\item el problema, los objetivos y la justificación (capítulo~\ref{cap:problema});
+\item el marco teórico y las hipótesis (capítulo~\ref{cap:marco});
+\item la metodología y la recolección de datos (capítulo~\ref{cap:metodologia});
+\item los resultados y el contraste de hipótesis (capítulo~\ref{cap:resultados});
+\item la discusión (capítulo~\ref{cap:discusion});
+\item las conclusiones y las recomendaciones.
+\end{enumerate}
+Los anexos traen la matriz de consistencia, los puntos por confirmar en campo,
+el cálculo detallado de la regresión y del ANOVA, y el código.
+
+% ======================= CAPÍTULOS =======================
+\chapter{Planteamiento del problema}
+\label{cap:problema}
+\input{generado/inf_cap1}
+
+\chapter{Marco teórico}
+\label{cap:marco}
+\input{generado/inf_cap2}
+
+\chapter{Metodología}
+\label{cap:metodologia}
+\input{generado/inf_cap3}
+{\demote\input{generado/recoleccion}}
+
+\chapter{Resultados}
+\label{cap:resultados}
+\input{generado/inf_cap4}
+{\demote\input{generado/comportamiento}}
+{\demote\input{generado/etapas}}
+\input{generado/inf_cap4h}
+
+\chapter{Discusión}
+\label{cap:discusion}
+\input{generado/inf_cap5}
+
+\input{generado/inf_conclusiones}
+
+\input{referencias}
+
+% ======================= ANEXOS =======================
+\appendix
+\renewcommand{\chaptername}{Anexo}
+\input{generado/inf_matriz}
+
+\chapter{Estado de los puntos del ensayo}
+\label{ap:ojo}
+\input{generado/ojo}
+
+\input{generado/regresion}
+\input{generado/anova}
+\input{generado/anexo_software}
+\input{capitulos/anexo_codigo}
+
+\end{document}

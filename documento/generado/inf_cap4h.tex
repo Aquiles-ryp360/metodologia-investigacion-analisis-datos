@@ -1,0 +1,30 @@
+% Capítulo IV del informe: contraste de hipótesis. Plantilla: los @@...@@ los llena python/analisis_datos.py
+\section{Contraste de hipótesis}
+\label{sec:contraste}
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.25}
+\caption{Contraste de hipótesis ($\alpha=0.05$; $n=216$ bloques).}
+\label{tab:contraste}
+\begin{tabular}{>{\raggedright}p{3.3cm} >{\raggedright}p{4.2cm} >{\raggedright}p{2.6cm} >{\raggedright\arraybackslash}p{4.4cm}}
+\toprule
+Hipótesis & Prueba y estadístico & Decisión & Conclusión\\
+\midrule
+HE1: el aislante en el techo, sin calefacción, eleva $T_{op}$ & $t$ de $\beta_1$: $t_0=\ensuremath{-}0.24$, $P=0.8120$ & No se rechaza $H_0$ & No se detectó un efecto: \ensuremath{-}0.07~°C (IC [\ensuremath{-}0.61;\ 0.48])\\
+HE2: el piso radiante eleva $T_{op}$, a igual $T_{ext}$ y horario & $t$ de $\beta_2$: $t_0=12.82$, $P<0.0001$ & Se rechaza $H_0$ & El piso suma 3.30~°C (IC [2.79;\ 3.81]; robusto [2.81;\ 3.80])\\
+HE3: el piso es el factor de mayor influencia & $\eta^2$ parcial y $\beta$ estandarizado & Se acepta & Piso: $\eta^2=0.44$, $\beta=0.50$; $T_{ext}$: 0.20 y 0.44; horario: 0.19\\
+\midrule
+Hipótesis general & Prueba $F$ del modelo: $F_0=271.2$, $P<0.0001$; $R^2_{aj}=0.863$ & Se acepta & El sistema eleva de forma significativa la temperatura operativa\\
+\midrule
+OE4 (descriptivo) & Proporción de lecturas con $T_{op}\ge18$~°C & -- & E1: 1.7\,\%; E2: 1.8\,\%; E3: 24.0\,\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{resultado}
+Se acepta la hipótesis general. El piso radiante eleva la temperatura operativa
+en 3.30~°C y es el factor de mayor influencia (HE2 y HE3). No se detectó un
+efecto del aislante en el techo, solo y sin calefacción (HE1). Con el sistema,
+la temperatura mínima recomendada de 18~°C se alcanza en el 24.0\,\% de las
+lecturas.
+\end{resultado}

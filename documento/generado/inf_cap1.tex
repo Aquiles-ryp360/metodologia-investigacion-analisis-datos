@@ -1,0 +1,95 @@
+% Capítulo I del informe: planteamiento del problema. Plantilla: los @@...@@ los llena python/analisis_datos.py
+
+\section{Descripción de la realidad problemática}
+En el altiplano de Puno, las heladas son un problema de todos los años. En la
+madrugada del 25 de junio de 2026, la estación de Mazo Cruz registró
+$-$20.8~°C, la temperatura más baja del año en la región \citep{caretas2026}.
+El Estado peruano reconoce que las heladas y el friaje afectan seriamente la
+salud y los medios de vida de la población altoandina. Por eso aprueba cada año
+planes multisectoriales, que incluyen viviendas acondicionadas térmicamente
+\citep{pcm}.
+
+Las viviendas rurales de la zona suelen tener muros de adobe sin aislar, por
+donde se pierde la mayor parte del calor \citep{linares2022}. Dentro de la
+vivienda hace casi tanto frío como afuera. La Organización Mundial de la Salud
+recomienda mantener el interior de las viviendas en al menos 18~°C en las
+temporadas frías, para proteger la salud de sus ocupantes \citep{who2018}.
+
+La vivienda de este estudio muestra el mismo problema. Sin calefacción ni
+aislante (etapa E1), la temperatura operativa interior promedió
+9.3~°C en la sesión de la mañana, con 1.1~°C afuera. En la
+noche promedió 11.8~°C. Solo el 1.7\,\% de las lecturas llegó a
+18~°C.
+
+Una alternativa es el \textbf{piso radiante}: agua caliente que circula por
+tuberías bajo el piso y calienta las superficies de la habitación. Otra es el
+\textbf{aislamiento térmico del techo}, que busca reducir las pérdidas de calor.
+Hacen falta datos de campo, analizados con rigor estadístico, para saber cuánto
+mejora realmente cada una el ambiente interior.
+
+\section{Formulación del problema}
+\subsection{Problema general}
+¿Cuál es el efecto de un sistema de calefacción por piso radiante, con
+aislamiento térmico en el techo, sobre la temperatura operativa interior de una
+vivienda de la región Puno, entre agosto y setiembre de 2026?
+
+\subsection{Problemas específicos}
+\begin{enumerate}[label=PE\arabic*:,leftmargin=*,itemsep=2pt]
+\item ¿Cuál es el efecto del aislamiento térmico en el techo, sin calefacción,
+      sobre la temperatura operativa interior?
+\item ¿Cuál es el efecto del piso radiante sobre la temperatura operativa
+      interior, a igual temperatura exterior y horario?
+\item ¿Qué factor influye más sobre la temperatura operativa interior: el piso
+      radiante, la temperatura exterior, el horario o el aislamiento?
+\item ¿En qué medida el sistema permite alcanzar la temperatura interior mínima
+      recomendada de 18~°C?
+\end{enumerate}
+
+\section{Objetivos}
+\subsection{Objetivo general}
+Determinar el efecto de un sistema de calefacción por piso radiante, con
+aislamiento térmico en el techo, sobre la temperatura operativa interior de una
+vivienda de la región Puno.
+
+\subsection{Objetivos específicos}
+\begin{enumerate}[label=OE\arabic*:,leftmargin=*,itemsep=2pt]
+\item Estimar el efecto del aislamiento térmico en el techo, sin calefacción,
+      sobre la temperatura operativa interior.
+\item Estimar el efecto del piso radiante sobre la temperatura operativa
+      interior, descontando la temperatura exterior y el horario.
+\item Identificar el factor de mayor influencia sobre la temperatura operativa
+      interior.
+\item Evaluar en qué proporción del tiempo se alcanza la temperatura mínima
+      recomendada de 18~°C.
+\end{enumerate}
+
+\section{Justificación}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Práctica y social.} Las heladas afectan cada año a miles de familias
+      altoandinas. Saber cuánto calienta un piso radiante y qué aporta el
+      aislamiento del techo ayuda a decidir qué conviene instalar y cómo operarlo.
+\item \textbf{Metodológica.} El estudio aplica regresión lineal y ANOVA a datos de
+      campo medidos en el tiempo. Muestra cómo tratar la dependencia entre
+      lecturas (bloques y errores robustos) y cómo separar el efecto de una
+      intervención del efecto del clima. Todo el análisis es reproducible con el
+      código adjunto.
+\item \textbf{Teórica.} Contrasta en condiciones reales lo que la teoría del
+      confort térmico anticipa: que un piso radiante calienta sobre todo por
+      radiación, y que por eso la temperatura operativa, y no solo la del aire,
+      es la medida adecuada \citep{olesen2002,iso7730}.
+\end{itemize}
+
+\section{Delimitación y limitaciones}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Espacial:} una habitación de una vivienda de la región Puno.
+\item \textbf{Temporal:} del 10 de agosto al 24 de setiembre de 2026, en
+      24 días de medición y 72 sesiones.
+\item \textbf{Limitaciones:}
+      \begin{itemize}[itemsep=1pt]
+      \item las etapas fueron sucesivas, no intercaladas;
+      \item la etapa E2 duró solo 3 días;
+      \item la velocidad del aire y la radiación solar no se midieron;
+      \item la temperatura radiante se calculó con un globo pequeño (40~mm).
+      \end{itemize}
+      La sección~\ref{sec:validez} discute cómo afectan a los resultados.
+\end{itemize}

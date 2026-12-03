@@ -8,9 +8,11 @@ Este archivo lo lee Claude al empezar cada sesión. Resume el contexto, las deci
 - **Estudiantes:** Ramos Yapo, Aquiles Taylor y Mamani Galindo, Renzo Gabriel.
 - **Tema:** regresión lineal y ANOVA (Montgomery, cap. 3 y 10), aplicados a mediciones de campo de una vivienda con piso radiante.
 - **Documentos:**
+  - `documento/informe.pdf`: **el trabajo de investigación que se sustenta en el curso** (`informe.tex`). Estructura de informe de investigación (Hernández-Sampieri): resumen y abstract, problema, objetivos, hipótesis, marco teórico con antecedentes, metodología, resultados con contraste de hipótesis, discusión, conclusiones por objetivo, recomendaciones, referencias APA 7 y anexos (matriz de consistencia, puntos por confirmar, cálculo detallado y código). Sus capítulos propios están en `plantillas/inf_*.tex`. Reutiliza `recoleccion`, `comportamiento` y `etapas` con el comando `\demote`, que convierte un capítulo en sección. No incluye el solucionario de Montgomery.
   - `documento/main.pdf`: la versión completa, generada desde LaTeX. Termina con el capítulo "Interpretación de los resultados" (`plantillas/interpretacion.tex`).
   - `documento/breve.pdf`: la versión breve para presentar, de 4 páginas (`breve.tex` + `plantillas/breve_cuerpo.tex`). Usa los mismos números que la completa.
-  - Las dos versiones comparten `documento/preambulo.tex`.
+  - Los tres documentos comparten `documento/preambulo.tex` y `documento/referencias.tex`. Las referencias están en APA 7 y se citan con natbib: `\citep{clave}` da "(Autor, año)" y `\citet{clave}` da "Autor (año)".
+  - La sección "Ojo" está en `plantillas/ojo.tex`, compartida por `main.pdf` (conclusiones) y el informe (anexo).
   - `ACLARACIONES_ETAPAS.md`: resumen de las etapas, el instrumento, los puntos pendientes y el plan de análisis.
 
 **Mantén los dos documentos con la misma información.** Si cambias un dato o una conclusión en uno, cámbialo también en el otro.
@@ -20,7 +22,7 @@ Este archivo lo lee Claude al empezar cada sesión. Resume el contexto, las deci
 ```bash
 pip install numpy scipy pandas matplotlib statsmodels openpyxl   # y rsvg-convert (librsvg) para los planos
 python3 python/generar_todo.py                       # calcula números, tablas, figuras y planos
-cd documento && latexmk -pdf main.tex && latexmk -pdf breve.tex   # compila las dos versiones
+cd documento && latexmk -pdf informe.tex && latexmk -pdf main.tex && latexmk -pdf breve.tex
 ```
 
 - **Todos los números del PDF salen del código.** Las plantillas (`documento/plantillas/*.tex`) llevan marcadores `@@clave@@`, y `python/analisis_datos.py` los rellena.
@@ -112,6 +114,7 @@ Si el código da números distintos, revisa la ventana horaria, el armado de blo
 
 Están en `ACLARACIONES_ETAPAS.md` (sección 8) y en el capítulo de conclusiones del PDF (tabla "Estado de cada punto del ensayo"). Cuando el equipo de campo confirme alguno, pásalo de "por aclarar" a "confirmado" **en los dos documentos**. Hoy faltan estos:
 
+- la ubicación exacta y la altitud de la vivienda (el informe dice "región Puno");
 - la ubicación del sensor AB;
 - la caída de unos 2 °C del piso B cuando arranca la bomba;
 - las horas reales de encendido y apagado del caldero;
@@ -121,6 +124,21 @@ Están en `ACLARACIONES_ETAPAS.md` (sección 8) y en el capítulo de conclusione
 - si el equipo exterior estaba a la sombra;
 - el pico de 20.1 °C de la tubería en E2;
 - el piso A del 10 de agosto.
+
+## Fuentes del marco teórico (verificadas)
+
+Los antecedentes del informe salen de fuentes revisadas. Si se agrega una fuente, hay que leerla antes de citarla.
+
+- **Qquelcca y Aguilar (2022):** tesis de la UNAJ sobre piso radiante solar en Juliaca.
+- **Linares y Cuéllar (2022):** *Anales Científicos* 83(1), sobre Santa Rosa, Puno.
+- **Martín Wieser et al. (2021):** *Estoa* 10(19), sobre Orduña, Puno.
+- **Ponce-Gonzales et al. (2021):** *TECNIA* 31(1), sobre Imata, Arequipa.
+- **Olesen (2002):** *ASHRAE Journal* 44(7).
+- **Teitelbaum et al. (2022):** *Scientific Reports*.
+- **Evren et al. (2025):** *Nature Communications*.
+- **OMS (2018):** recomienda 18 °C en el interior.
+- **Caretas (2026):** reporta −20.8 °C en Mazo Cruz.
+- **PCM (s. f.):** plan multisectorial ante heladas y friaje.
 
 ## Reglas de redacción
 

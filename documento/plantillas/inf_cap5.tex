@@ -1,0 +1,88 @@
+% Capítulo V del informe: discusión. Plantilla: los @@...@@ los llena python/analisis_datos.py
+
+\section{Interpretación de los hallazgos}
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \textbf{El piso radiante funciona, y calienta sobre todo por radiación.} A
+      igual clima y horario, la temperatura radiante media sube
+      @@X_ef_T_radc_int@@~°C y la del aire, @@X_ef_T_aire_int@@~°C. El piso A, dentro
+      de la habitación, sube @@X_ef_T_piso_A@@~°C, y el piso B, afuera, apenas
+      @@X_ef_T_piso_B@@~°C. Es lo que anticipa la teoría: un piso radiante calienta
+      las superficies más que el aire \citep{olesen2002}. Por eso la temperatura
+      operativa refleja mejor el efecto que la temperatura del aire.
+\item \textbf{El agua llega tibia al piso.} El caldero promedió @@X_tc@@~°C, pero
+      el agua entró al piso a @@X_ti@@~°C y salió a @@X_ts@@~°C. Le dejó al piso
+      unos @@X_dts@@~°C. Con agua más caliente, o con más horas de funcionamiento,
+      el efecto podría ser mayor.
+\item \textbf{La operación intermitente explica la mañana fría.} El sistema se
+      encendió solo durante las sesiones, en ciclos de unos 25~min. En la
+      mañana arranca frío después de la noche. Por eso aporta menos en la mañana
+      (@@I_pMan@@~°C) que en la noche (@@I_pNoc@@~°C), cuando se suma el calor
+      guardado de la sesión de la tarde.
+\item \textbf{El aislante del techo, solo, no mostró efecto.} Sin calefacción hay
+      poco calor que conservar. Además, en viviendas de adobe del altiplano los
+      muros explican la mayor parte de las pérdidas \citep{linares2022}, y en
+      esta vivienda los muros no se aislaron.
+\end{enumerate}
+
+\section{Comparación con los antecedentes}
+\begin{table}[H]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\caption{Resultados de este estudio frente a los antecedentes.}
+\label{tab:comparacion}
+\begin{tabular}{>{\raggedright}p{3.0cm} >{\raggedright}p{5.0cm} >{\raggedright\arraybackslash}p{6.4cm}}
+\toprule
+Antecedente & Lo que encontró & Comparación con este estudio\\
+\midrule
+\citet{qquelcca2022} & Piso radiante solar: interior de unos 16~°C, unos 5~°C sobre el exterior, con agua a unos 73~°C y funcionamiento de 9:00 a 21:00 & Aquí $T_{op}$ promedió @@W_E3mean@@~°C con el sistema, con agua a solo @@X_ti@@~°C. El efecto de @@E_bP@@~°C se mide contra la misma vivienda sin piso y a igual clima, no contra el exterior\\
+\citet{linares2022} & Los muros concentran el 77\,\% de las pérdidas; las mejoras de la envolvente suben 1.87~°C el interior & Coincide con que aislar solo el techo no produjera un efecto detectable (@@E_bA@@~°C)\\
+\citet{ponce2021} & Un cielo raso aislado, junto con otras mejoras, subió el interior de 3.1 a 10~°C & Ese efecto combina varias intervenciones y ganancia solar; aquí se aisló solo el techo, sin otras mejoras\\
+\citet{wieser2021} & Con estrategias pasivas, mínimas interiores de unos 10~°C & Aquí la sesión de la mañana en E3 promedió @@W_E3Man@@~°C, frente a @@W_E1Man@@~°C en E1\\
+\citet{who2018} & Mínimo recomendado de 18~°C en el interior & Con el sistema, solo el @@C_E3@@\,\% de las lecturas llegó a 18~°C\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A diferencia de la mayoría de los antecedentes, este estudio cumple tres cosas:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item separa el efecto de cada intervención del efecto del clima, con una
+      regresión que controla la temperatura exterior y el horario;
+\item evalúa la temperatura operativa, y no solo la del aire;
+\item trata la dependencia entre lecturas seguidas.
+\end{itemize}
+Las distintas formas de estimar el efecto dan entre @@concMin@@ y @@concMax@@~°C
+(tabla~\ref{tab:conciliacion}).
+
+\begin{table}[H]
+\centering\small
+\caption{Efecto del piso radiante sobre $T_{op}$ según el método (°C).}
+\label{tab:conciliacion}
+\begin{tabular}{>{\raggedright}p{6cm} >{\raggedright}p{4.2cm} r c}
+\toprule
+Método & Qué se controla & Efecto & IC 95\,\%\\
+\midrule
+@@tablaConc@@
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Validez y limitaciones}
+\label{sec:validez}
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \textbf{Validez interna.} Las etapas fueron sucesivas y no se asignaron al
+      azar. Por eso otras diferencias entre agosto y setiembre (radiación solar,
+      viento, uso de la vivienda) podrían influir. La regresión controla la
+      temperatura exterior y el horario, y el piso B, que está afuera, actúa como
+      control: casi no cambió.
+\item \textbf{Validez estadística.} Se usaron bloques en lugar de lecturas cada
+      5~min y se reportan errores de Newey--West. Los supuestos se cumplen de
+      forma aceptable (sección~\ref{sec:etapas-supuestos}).
+\item \textbf{Medición.} La temperatura radiante se calculó con un globo de 40~mm,
+      más pequeño que el recomendado, y con supuestos (emisividad y aire quieto).
+      La incertidumbre de $T_{op}$ es de unos $\pm@@iUto@@$~°C. Como el mismo
+      equipo midió todas las etapas, ese error se cancela en gran parte al
+      compararlas.
+\item \textbf{Validez externa.} Los resultados valen para esta vivienda y esta
+      forma de operar el sistema. Para generalizarlos hacen falta más viviendas,
+      más días en E2 y el sistema operando de forma continua.
+\end{itemize}

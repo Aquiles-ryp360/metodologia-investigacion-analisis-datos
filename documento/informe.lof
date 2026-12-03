@@ -1,0 +1,30 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Calendario de las tres etapas.}}{17}{figure.caption.11}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Protocolo diario: tres sesiones de 2~horas y el recorrido por las zonas P1, P2 y P3.}}{18}{figure.caption.12}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Corte lateral de la vivienda (sin escala), con el aislante, el piso radiante, la caldera y la ubicación de los sensores.}}{19}{figure.caption.16}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Vista en planta (esquemática). La extensión del serpentín y la ubicación de la puerta, la ventana y las zonas son ilustrativas.}}{20}{figure.caption.17}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Circuito hidráulico, con las temperaturas medias de E3. El agua entra al piso a 29.6~°C y sale a 26.8~°C.}}{20}{figure.caption.18}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces E1, sin aislante ni piso radiante: día 11/08/2026.}}{25}{figure.caption.22}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces E2, con aislante en el techo y sin piso radiante: día 25/08/2026.}}{26}{figure.caption.23}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces E3, con aislante y piso radiante: día 12/09/2026. El piso A sube por escalones, uno por cada descarga de agua caliente.}}{26}{figure.caption.24}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Temperatura operativa interior (línea continua) y temperatura exterior (línea discontinua) según el minuto de la sesión, con el promedio de todos los días de cada etapa. Los colores de fondo indican la zona donde estaba el equipo.}}{28}{figure.caption.26}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Temperatura del piso A según el minuto de la sesión, con el promedio de todos los días de cada etapa. Las líneas punteadas marcan las descargas de agua caliente en E3.}}{28}{figure.caption.27}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Caldero, tubería y piso durante la sesión en E3 (promedio de 14 días, archivo completo).}}{29}{figure.caption.31}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Una sesión típica de la mañana en E3: zonas, ciclos de la caldera, descargas y respuesta del piso A y de $T_{op}$.}}{30}{figure.caption.32}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Detalle del piso: dónde mide cada sensor. Las capas y la distribución de los tubos son esquemáticas.}}{31}{figure.caption.35}%
+\contentsline {figure}{\numberline {4.9}{\ignorespaces Cada punto es un bloque (promedio de una zona en una sesión).}}{32}{figure.caption.37}%
+\contentsline {figure}{\numberline {4.10}{\ignorespaces Izquierda: medias por etapa y horario. Derecha: las tres rectas del modelo, evaluadas en el horario promedio. Las rectas de E1 y E2 casi coinciden.}}{35}{figure.caption.41}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {C.1}{\ignorespaces Ejemplo 1: los 6 bloques, la recta y los residuos (líneas punteadas).}}{50}{figure.caption.50}%
+\contentsline {figure}{\numberline {C.2}{\ignorespaces Modelo principal: dos rectas paralelas separadas por $\hat \beta _2$. La línea discontinua es la recta única.}}{54}{figure.caption.51}%
+\contentsline {figure}{\numberline {C.3}{\ignorespaces Revisión de supuestos con los residuos del modelo principal.}}{56}{figure.caption.55}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {D.1}{\ignorespaces Gráficas de interacción. Líneas paralelas significan que no hay interacción.}}{59}{figure.caption.59}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }

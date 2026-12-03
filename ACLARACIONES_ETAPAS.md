@@ -211,7 +211,7 @@ El aire, el globo y la humedad, interiores y exteriores, se midieron con el **me
 ### Cómo se obtuvo la radiación
 
 1. El equipo registra T_a y T_g.
-2. Con la fórmula de la ISO 7726 para convección natural se calcula la **temperatura radiante media** T_r, con D = 0.04 m y ε = 0.95.
+2. Con la fórmula de la ISO 7726:1998 para convección natural se calcula la **temperatura radiante media** T_r, con D = 0.04 m y ε = 0.95. Es la ecuación 7 de Evren et al. (2025).
    - El diámetro es el del globo del TM-288.
    - La emisividad no figura en el manual: es un supuesto, el valor típico de un globo negro mate.
 3. Con T_a y T_r se calcula la **temperatura operativa**: T_op = (T_a + T_r)/2.
@@ -230,6 +230,8 @@ Se comprobó en las 1884 filas que los Excel usan exactamente estas fórmulas.
 
   El supuesto mueve todas las etapas en la misma dirección, así que afecta poco a la diferencia entre ellas.
 - **La incertidumbre se amplifica.** Cada grado de error del globo cambia T_r en unos 2 °C. Con las tolerancias del manual, T_r tiene una incertidumbre de unos ±1.4 °C y T_op de unos ±0.6 °C. Como el mismo equipo midió las tres etapas, ese error se cancela al compararlas.
+
+- **El globo es pequeño.** La ISO 7726 recomienda 150 mm, y el del TM-288 mide 40 mm, el tamaño de una pelota de ping-pong. Teitelbaum et al. (2022) muestran que con globos de ese tamaño la T_r es poco confiable por un sesgo de convección. Por eso T_r y T_op se usan para comparar etapas medidas con el mismo equipo, no como valores absolutos exactos.
 
 ### Sobre la "irradiancia"
 
@@ -263,6 +265,7 @@ El piso (A, AB y B), el caldero y las tuberías se midieron con otros sensores. 
 | **Instrumento del piso, caldero y tuberías** | **Por identificar** | El TM-288 no mide superficies ni agua |
 | **¿Uno o dos TM-288?** | **Por aclarar** | Hay datos interiores y exteriores a la misma hora: tuvo que haber dos equipos, u otro instrumento afuera |
 | **Emisividad del globo (0.95)** | **Supuesto** | No figura en el manual |
+| **Tamaño del globo (40 mm)** | **Limitación del equipo** | La ISO 7726 recomienda 150 mm; con 40 mm, T_r es menos confiable (Teitelbaum et al., 2022) |
 | **Velocidad del aire** | **No medida** | Se supone aire quieto (menos de unos 0.06 m/s) |
 | **Lecturas fuera de rango** | **Limitación del equipo** | El 9.2 % del aire exterior está bajo 0 °C, fuera del rango del TM-288 |
 | **Equipo exterior** | **Por aclarar** | ¿Estaba a la sombra? |
@@ -351,7 +354,14 @@ Cada paso corrige una limitación del anterior. Se empieza comparando medias y s
     - **Qué:** para cada objetivo, poner la tabla, luego el gráfico y luego la interpretación en °C, con su intervalo.
     - **Por qué:** no basta con "se rechaza H₀"; hay que decir cuánto cambia y con qué incertidumbre.
 
-## 10. Cómo reproducir los resultados
+## 10. Referencias del cálculo de la radiación
+
+- ISO (1998). *ISO 7726:1998. Ergonomics of the thermal environment — Instruments for measuring physical quantities.*
+- Evren, F., Biswas, S. y Graves, R. (2025). Measuring mean radiant temperature for indoor comfort assessment using low-resolution optical sensors. *Nature Communications*, 16. https://doi.org/10.1038/s41467-024-55122-z (ecuación 7).
+- Teitelbaum, E. et al. (2022). Addressing a systematic error correcting for free and mixed convection when measuring mean radiant temperature with globe thermometers. *Scientific Reports*, 12, 6473. https://doi.org/10.1038/s41598-022-10172-5
+- Tenmars. *TM-288 Heat Stress WBGT Meter*: manual y especificaciones (globo negro de plástico de 40 mm).
+
+## 11. Cómo reproducir los resultados
 
 ```python
 import pandas as pd

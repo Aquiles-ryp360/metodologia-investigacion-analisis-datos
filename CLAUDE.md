@@ -59,6 +59,8 @@ cd documento && latexmk -pdf main.tex   # compila el PDF
 - **Qué mide:** temperatura del aire, temperatura del globo negro (de plástico, 40 mm), humedad relativa y WBGT. **No mide radiación, irradiancia ni viento.**
 - **`T_radc_int` se calcula,** no se mide: ISO 7726 con convección natural, D = 0.04 m y ε = 0.95. **`T_op_int`** es (T_aire + T_radc)/2. Las dos fórmulas están verificadas en todas las filas.
 - **ε = 0.95 es un supuesto,** y también lo es que el aire esté quieto (velocidad no medida).
+- **Fuente de la fórmula:** ecuación 7 de Evren et al. (2025, *Nature Communications*), basada en la ISO 7726:1998.
+- **El globo es de 40 mm,** y la ISO recomienda 150 mm. Con un globo de ese tamaño, T_r es poco confiable (Teitelbaum et al., 2022), así que se usa para comparar etapas, no como valor absoluto.
 - **Rangos del manual:** aire de 0 a 50 °C y globo de 0 a 80 °C, con tolerancias válidas solo entre 15 y 40 °C. Hay lecturas exteriores bajo 0 °C, fuera del rango.
 - **Lo que no mide el TM-288:** las temperaturas del piso, del caldero y de las tuberías. Vienen de otros sensores, todavía sin identificar.
 

@@ -22,7 +22,7 @@ Análisis de datos – Metodología de la Investigación (UNA Puno) · 3 de dici
 - **Sensores de piso:**
   - **T_piso_A** mide la superficie del piso radiante, dentro de la habitación.
   - **T_piso_B** mide el piso de afuera, sin calefacción; sirve como referencia.
-  - **T_piso_AB** solo existe en E3, con valores intermedios entre A y B. Falta confirmar dónde está.
+  - **T_piso_AB** solo existe en E3. Según los datos, está dentro de la habitación pero más lejos de la tubería (ver sec. 3); falta confirmarlo en campo.
 - **Columna "Fase" de los Excel:** E1 y E2 aparecen las dos como `Basal`, aunque difieren en el aislante. Para el análisis hay que usar la etapa, no esa columna.
 
 ## 2. Qué mide cada comparación
@@ -106,6 +106,27 @@ Promedio de los 14 días. Los guiones corresponden a lecturas sin dato.
 
 **Consecuencia para las zonas.** P1, P2 y P3 se miden en orden durante esas 2 h. Por eso, en E3 la temperatura operativa sube de P1 a P3 (14.7, 15.6 y 16.4 °C), y en E1 y E2 no cambia (12.1–12.5 °C). La "diferencia entre zonas" es en realidad el tiempo que el sistema lleva encendido. No hay que interpretarla como diferencia entre posiciones.
 
+### Sensores de piso en E3: qué mide cada uno
+
+| Indicador (E3) | Piso A | Piso AB | Piso B |
+|---|---|---|---|
+| Media (°C) | 16.3 | 14.4 | 7.0 |
+| Al inicio de la sesión, antes de calentar (mañana, °C) | 10.0 | 9.7 | 5.6 |
+| Subida hasta que se apaga la caldera (°C) | +7.2 a +8.0 | +4.8 a +4.9 | −1.3 a −3.1 |
+| Correlación de los cambios cada 5 min con T_tub_ing | 0.67 | 0.31 | −0.21 |
+| Correlación con piso A (Spearman) | 1 | 0.94 | 0.64 |
+| Correlación con T_aire_ext (Spearman) | 0.51 | 0.60 | 0.83 |
+
+- **Piso A**, sobre el piso radiante dentro de la habitación: responde de inmediato a cada descarga de agua caliente, por escalones.
+- **Piso AB**, con ubicación deducida de los datos: está **dentro de la habitación, sobre el piso calefaccionado, pero más lejos de la tubería**. Puede estar entre dos tubos, en el borde de la zona calefaccionada o hacia el final del circuito. Hay tres razones:
+  - antes de calentar marca casi lo mismo que A, así que tiene el mismo calor almacenado;
+  - responde a las descargas, pero con la mitad de intensidad (+4.8 °C frente a +7.5 °C) y algo de retraso;
+  - se mueve igual que A (ρ = 0.94) y casi no sigue al exterior.
+  
+  Su valor queda al 80 % del camino entre B y A. **Hay que confirmar esto en campo.**
+- **Piso B**, en el piso de afuera: sigue al clima exterior (ρ = 0.83) y no recibe calor del sistema.
+- **Observación para revisar:** el piso B baja unos 2 °C justo cuando arranca la circulación (05:25). Hay tres posibles causas: el agua que quedó fría en la tubería pasa cerca del sensor; se abre una puerta para operar la caldera; o la bomba produce interferencia eléctrica en el sensor.
+
 ## 4. Efecto de cada cambio (regresión sobre bloques)
 
 Modelo con dos variables indicadoras: Aislante = 1 en E2 y E3; Piso = 1 en E3.
@@ -155,11 +176,91 @@ La variable que más influye es la etapa, y dentro de ella el piso radiante. La 
 - **E2 tiene solo 3 días (27 bloques).** El IC del aislante (±0.55 °C) no permite descartar efectos más pequeños que unos 0.5 °C.
 - **Las etapas fueron sucesivas (agosto y luego setiembre), no intercaladas.** La regresión controla la temperatura exterior, pero no la radiación solar ni el viento.
 - **No hay una etapa con piso radiante y sin aislante.** No se sabe cuánto del efecto del piso depende del aislante.
-- **Falta confirmar la ubicación del sensor AB.**
+- **La ubicación del sensor AB se dedujo de los datos**; falta confirmarla en campo.
+- **El piso B baja unos 2 °C cuando arranca la bomba.** Hay que descartar interferencia eléctrica o una puerta abierta.
 - **El aislante solo está en el techo.** Los muros, las ventanas y el piso siguen sin aislar, y por ahí se sigue perdiendo calor.
 - **El 10 de agosto (E1), el piso A promedió 12.3 °C**, frente a unos 7 °C los demás días. Hay que revisar ese sensor.
 
-## 7. Reproducir
+## 7. Plan de análisis (paso a paso)
+
+Cada paso corrige un problema del paso anterior. Se empieza comparando medias y se llega a un modelo que separa el efecto del piso, el del aislante, el del clima y el de la hora.
+
+1. **Preparar los datos**
+   - **Qué:** unir los 3 Excel con una columna `Etapa` (E1, E2, E3); recortar E3 a la misma ventana horaria; verificar que T_op = (T_aire + T_radc)/2.
+   - **Por qué:** la columna `Fase` llama `Basal` tanto a E1 como a E2, aunque difieren en el aislante. Además, los 10 min extra de E3 caen cuando el sistema ya calentó.
+   - **Resultado:** 1800 lecturas (525, 225 y 1050).
+2. **Formar bloques (día × horario × zona)**
+   - **Qué:** promediar cada zona en cada horario de cada día.
+   - **Por qué:** las lecturas cada 5 min no son independientes (DW = 0.24). Así los valores p salen falsamente pequeños.
+   - **Resultado:** n = 216 bloques (63, 27 y 126).
+3. **Describir y graficar**
+   - **Qué:** medias por etapa y horario; perfil cada 5 min dentro de la sesión; dispersión de T_op contra T_ext por etapa.
+   - **Por qué:** ver los efectos y la dinámica del sistema (ciclos de unos 25 min), y encontrar datos raros antes de modelar.
+   - **Resultado:** T_op de 12.27, 12.00 y 15.57 °C. Se detectan el día raro del piso A (10 de agosto) y la caída del piso B al arrancar la bomba.
+4. **ANOVA de un factor (etapa) y prueba de Tukey**
+   - **Qué:** comparar las tres medias.
+   - **Por qué:** es la primera respuesta. Todavía no corrige por el clima.
+   - **Resultado:** F = 38.5 (p < 0.001). Tukey: E1 = E2 (p = 0.91); E3 es mayor que E1 (+3.30) y que E2 (+3.57), con p < 0.001.
+5. **ANOVA de dos factores (etapa × horario)**
+   - **Qué:** agregar el horario y su interacción con la etapa.
+   - **Por qué:** la hora pesa mucho, y hay que ver si cada etapa se comporta igual en los tres horarios.
+   - **Resultado:** etapa F = 170.7 y horario F = 363.5 (p < 0.001); interacción F = 2.35 (p = 0.055).
+6. **Regresión simple: T_op contra T_ext**
+   - **Por qué:** mostrar que el clima solo no basta.
+   - **Resultado:** R² = 0.60. Los bloques de E3 quedan por encima de la recta.
+7. **Regresión múltiple (modelo principal)**
+   - **Qué:** `T_op = β0 + β1·Aislante + β2·Piso + β3·T_ext + β4·Tarde + β5·Noche`, donde Aislante = 1 en E2 y E3, y Piso = 1 en E3.
+   - **Por qué:** cada coeficiente es el efecto de un solo cambio, a igual clima y horario. β1 = E2 − E1 y β2 = E3 − E2.
+   - **Resultado:** β1 = −0.07 °C (p = 0.81); β2 = **+3.30 °C** (IC 95 %: 2.79 a 3.81). R² ajustado = 0.863.
+8. **Probar interacciones (suma de cuadrados extra)**
+   - **Qué:** Piso × T_ext, Piso × horario y Aislante × horario.
+   - **Por qué:** el modelo supone efectos iguales con cualquier clima y a cualquier hora. Eso hay que comprobarlo.
+   - **Resultado:**
+     - Piso × T_ext: p = 0.44, así que las rectas son paralelas.
+     - Piso × horario: p = 0.036. El piso suma +3.1 °C en la mañana, +2.9 °C en la tarde y +3.9 °C en la noche.
+     - Aislante × horario: p = 0.053. Hay una tendencia: algo más de calor en la mañana y algo menos en la tarde.
+9. **Ordenar qué influye más**
+   - **Qué:** β estandarizado, η² parcial (ANOVA tipo II) y cuánto baja R² al quitar cada variable.
+   - **Por qué:** los coeficientes B tienen unidades distintas y no se comparan entre sí.
+   - **Resultado:**
+
+     | Variable | β estandarizado | η² parcial |
+     |---|---|---|
+     | Piso radiante | 0.50 | 0.44 |
+     | T_ext | 0.44 | 0.20 |
+     | Horario | 0.42 (tarde) / 0.24 (noche) | 0.19 |
+     | Aislante | −0.01 | 0.00 |
+
+     **Lo que más influye es el piso radiante.**
+10. **Verificar los supuestos**
+    - **Qué:** Shapiro-Wilk, Breusch-Pagan, VIF, distancia de Cook y Durbin-Watson.
+    - **Por qué:** si un supuesto falla, los valores p y los IC pueden estar mal.
+    - **Resultado:**
+      - Normalidad: W = 0.983 (p = 0.012), una desviación leve que con n = 216 se tolera.
+      - Varianza no constante: Breusch-Pagan p < 0.001.
+      - VIF máximo de 7.2 y distancia de Cook máxima de 0.06.
+      - Durbin-Watson = 1.37.
+      
+      Por eso se reporta el IC de Newey-West, robusto a la heterocedasticidad y a la autocorrelación: piso de 2.81 a 3.80 °C. La conclusión no cambia.
+11. **Explicar el mecanismo (solo E3)**
+    - **Qué:** ajustar `T_op ~ T_piso_A + T_ext` y `T_piso_A ~ T_tub_ing + T_ext`, y comparar con el piso B como control.
+    - **Por qué:** mostrar cómo actúa el sistema, del agua al piso y del piso al ambiente.
+    - **Resultado:** R² = 0.94 y R² = 0.83. El piso A sube +9.15 °C, y el B (afuera) solo +0.85 °C.
+12. **Evaluar el confort y predecir**
+    - **Qué:** porcentaje de lecturas con T_op ≥ 18 °C (mínimo recomendado por la OMS), y predicción para una madrugada a 0 °C.
+    - **Por qué:** que el efecto sea significativo no significa que alcance para el confort.
+    - **Resultado:**
+
+      | Indicador | E1 | E2 | E3 |
+      |---|---|---|---|
+      | Lecturas con T_op ≥ 18 °C | 1.7 % | 1.8 % | 24.0 % |
+
+      Con piso y aislante, a 0 °C en la mañana se esperan 12.2 °C (intervalo de predicción: 9.8 a 14.6 °C).
+13. **Redactar**
+    - **Qué:** para cada objetivo, poner la tabla, luego el gráfico y luego la interpretación en °C, con su IC.
+    - **Por qué:** no basta con "se rechaza H₀". Hay que decir cuánto cambia y con qué incertidumbre.
+
+## 8. Reproducir
 
 ```python
 import pandas as pd, statsmodels.formula.api as smf

@@ -8,6 +8,7 @@ import analisis_datos
 import solucionario_cap10
 import anova_cap3
 import esquemas_svg
+import analisis_complementario  # capítulo de lo que el estudio agrega
 from estilo import DATOS
 
 if __name__ == "__main__":

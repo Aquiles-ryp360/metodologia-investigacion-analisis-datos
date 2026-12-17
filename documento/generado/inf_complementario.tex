@@ -1,0 +1,378 @@
+% =====================================================================
+% CAPÍTULO: ANÁLISIS COMPLEMENTARIO (observaciones del ingeniero)
+% Plantilla: los @@...@@ los llena python/analisis_complementario.py
+% =====================================================================
+\chapter{Análisis complementario: lo que este estudio agrega}
+\label{cap:complementario}
+
+\begin{resultado}
+Además del promedio por etapa, este estudio explica \textbf{cómo} y
+\textbf{cuándo} calienta el piso: actúa sobre todo por radiación
+($T_r$ sube 3.84~°C y el aire 2.76~°C); el sol no explica el efecto
+(con un índice de sol en el modelo el piso sigue en 3.31~°C); durante la
+noche el piso apagado pierde \ensuremath{-}8.90~°C y por eso la madrugada queda fría;
+para llegar a 18~°C a las 5:00 haría falta precalentar unas 3.5 a
+4.1~h y, aun así, mejorar la envolvente y la puerta.
+\end{resultado}
+
+Este capítulo responde a las observaciones del ingeniero sobre el primer
+planteamiento: no repetir el análisis de quien levantó los datos, decir de
+dónde sale cada número y cómo se interpreta, usar la radiación y la
+temperatura que ya se midieron, justificar las recomendaciones con datos y
+considerar la puerta. Cada afirmación lleva su grado de certeza:
+\emph{comprobado} (sale de los datos con un intervalo o una prueba),
+\emph{deducido} (sale de los datos con un cálculo y un supuesto declarado) o
+\emph{supuesto} (no se puede comprobar con estos datos).
+
+% ---------------------------------------------------------------------
+\section{Qué agrega frente a comparar promedios}
+\label{sec:aporte}
+
+\begin{idea}[Conclusión de la sección]
+Comparar promedios por etapa da un número parecido, pero no dice si se debe
+al piso o al clima. El modelo separa los dos efectos y además mide cómo,
+cuándo y cuánto calienta.
+\end{idea}
+
+Un análisis descriptivo compara la temperatura media de cada etapa
+(\emph{por confirmar} con quien trajo los datos si su análisis fue ese u
+otro). Con los 216 bloques:
+
+\begin{table}[H]
+\centering\small
+\caption{Promedios simples por etapa. De aquí salen las diferencias ``en bruto''.}
+\label{tab:comp_promedios}
+\begin{tabular}{lccc}
+\toprule
+ & E1 (sin nada) & E2 (aislante) & E3 (aislante + piso)\\
+\midrule
+$T_{op}$ interior media (°C) & 12.27 & 12.00 & 15.57\\
+$T_{ext}$ media (°C) & 6.12 & 5.42 & 6.34\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La diferencia en bruto E3~$-$~E2 es 3.57~°C; la del modelo, a igual
+$T_{ext}$ y horario, es 3.30~°C (IC~95\,\%: [2.79;\ 3.81]). La diferencia
+entre los dos números es la parte que se debía a que en E3 hizo un poco más de
+calor afuera (comprobado). Del mismo modo, E2~$-$~E1 en bruto da
+\ensuremath{-}0.27~°C y el modelo \ensuremath{-}0.07~°C con $P=0.8120$: para el aislante solo
+no se detectó efecto.
+
+Lo que este estudio agrega, y que no sale de un promedio, es:
+\begin{enumerate}
+\item el efecto aislado del clima y del horario, con intervalo de confianza;
+\item el \textbf{mecanismo}: cuánto sube la temperatura radiante, cuánto el
+  aire y cuánto cambia la humedad (sección~\ref{sec:radiacion});
+\item la prueba de que el sol no explica el resultado (sección~\ref{sec:sol});
+\item por qué la madrugada sigue fría, medido sobre el piso
+  (sección~\ref{sec:noche});
+\item cuánto haría falta para llegar a 18~°C (sección~\ref{sec:18});
+\item la puerta y las infiltraciones (sección~\ref{sec:puerta}).
+\end{enumerate}
+
+% ---------------------------------------------------------------------
+\section{Cómo calienta: radiación, aire y humedad}
+\label{sec:radiacion}
+
+\begin{idea}[Conclusión de la sección]
+El piso radiante calienta sobre todo por radiación: sube la temperatura
+radiante más que la del aire. Por eso la persona lo siente más de lo que
+marca un termómetro de aire.
+\end{idea}
+
+Se ajustó el mismo modelo del capítulo~\ref{cap:interpretacion}
+($y \sim$ aislante + piso + $T_{ext}$ + horario) cambiando la variable
+respuesta. La irradiancia interior se calculó como $I=\sigma\,(T_r+273.15)^4$:
+es la energía que emiten las superficies del cuarto hacia la persona, \textbf{no}
+es radiación solar (deducido de $T_r$).
+
+\begin{table}[H]
+\centering\small
+\caption{Efecto del piso radiante (E3 $-$ E2) en cada variable, a igual $T_{ext}$ y horario.}
+\label{tab:comp_mecanismo}
+\begin{tabular}{lccc}
+\toprule
+Variable respuesta & Efecto del piso & IC 95\,\% & Valor $P$\\
+\midrule
+Temperatura radiante media $T_r$ (°C) & 3.84 & [3.19;\ 4.50] & <0.0001\\
+Temperatura del aire $T_{aire}$ (°C) & 2.76 & [2.34;\ 3.18] & <0.0001\\
+Irradiancia interior $\sigma T_r^4$ (W/m$^2$) & 21.26 & [17.53;\ 24.99] & <0.0001\\
+Humedad relativa interior (puntos) & \ensuremath{-}3.07 & [\ensuremath{-}5.94;\ \ensuremath{-}0.20] & 0.0362\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Cómo se interpreta.} $T_r$ sube más que el aire (comprobado: los
+intervalos casi no se cruzan), que es lo esperable en un emisor de suelo, que
+entrega gran parte de su calor por radiación. La irradiancia media que recibe
+una persona pasa de 388.6~W/m$^2$ en E2 a 411.4~W/m$^2$ en E3 (E1:
+389.8). Como la temperatura operativa promedia aire y radiación, el piso
+mejora el confort más de lo que diría solo un termómetro de aire. La humedad
+relativa baja unos \ensuremath{-}3.07 puntos porque el aire está más caliente; con el
+intervalo tan ancho, este efecto es pequeño e incierto.
+
+% ---------------------------------------------------------------------
+\section{¿Y la radiación solar?}
+\label{sec:sol}
+
+\begin{idea}[Conclusión de la sección]
+No se midió la radiación solar, pero sí el globo exterior. Usado como índice
+de sol, no se detectó que el sol cambie el resultado: el efecto del piso queda
+en 3.31~°C.
+\end{idea}
+
+El ensayo no tiene piranómetro (comprobado: no hay esa columna en los datos).
+Lo que sí hay es el termómetro de globo exterior. La diferencia
+$\Delta G = T_{glob,ext}-T_{aire,ext}$ crece cuando el globo recibe sol, así
+que sirve como \emph{índice} de radiación solar (supuesto razonable; no da
+W/m$^2$).
+
+\begin{table}[H]
+\centering\small
+\caption{Modelo principal con y sin el índice de sol $\Delta G$.}
+\label{tab:comp_sol}
+\begin{tabular}{lcc}
+\toprule
+ & Sin $\Delta G$ & Con $\Delta G$\\
+\midrule
+Efecto del piso (°C) & 3.30 [2.79;\ 3.81] & 3.31 [2.80;\ 3.82]\\
+Coeficiente de $\Delta G$ (°C por °C) & -- & 0.115 [\ensuremath{-}0.170;\ 0.401], $P=0.4270$\\
+Efecto de la tarde frente a la mañana (°C) & 2.87 & 2.66\\
+$R^2$ ajustado & 0.863 & 0.862\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Cómo se interpreta.} No se detectó un efecto propio del sol
+($P=0.4270$), y el efecto del piso no cambia: el resultado principal no se
+debe a que en E3 hubo más sol (comprobado). Que no se detecte no significa que
+el sol no influya: $\Delta G$ va muy junto con $T_{ext}$ (correlación
+0.87), de modo que buena parte del sol ya entra en el modelo a través de
+$T_{ext}$ y del horario de la tarde, que baja de 2.87 a 2.66~°C al
+añadir $\Delta G$. Tampoco se detectó que el sol de la tarde guarde calor para
+la noche: +0.28~°C de $T_{op}$ nocturna por cada °C de $\Delta G$ en la tarde,
+$P=0.1634$, con 24 días (comprobado). Para separar bien el sol haría falta
+un piranómetro (recomendación~\ref{rec:piranometro}).
+
+% ---------------------------------------------------------------------
+\section{Por qué la madrugada sigue fría: el piso durante la noche}
+\label{sec:noche}
+
+\begin{idea}[Conclusión de la sección]
+El piso se apaga al terminar la sesión de la noche y en unas siete horas
+pierde \ensuremath{-}8.90~°C; amanece casi al nivel de un piso sin calefacción. No guarda
+calor hasta la mañana.
+\end{idea}
+
+Se comparó la última lectura de cada noche (hacia las 22:00) con la primera de
+la mañana siguiente (05:00), con el sensor fijo del piso~A:
+
+\begin{table}[H]
+\centering\small
+\caption{Enfriamiento nocturno, de la última lectura de la noche a la primera de la mañana.}
+\label{tab:comp_noche}
+\begin{tabular}{lccc}
+\toprule
+ & E1 & E2 & E3\\
+\midrule
+Noches con ambas lecturas & 6 & 2 & 13\\
+Horas entre lecturas & 7.0 & 7.0 & 6.8\\
+Piso A: noche $\to$ mañana (°C) & 5.82 $\to$ 7.05 & 4.70 $\to$ 6.90 & 18.99 $\to$ 10.09\\
+Cambio del piso A (°C) & 1.23 & 2.20 & \ensuremath{-}8.90\\
+$T_{op}$: noche $\to$ mañana (°C) & 11.76 $\to$ 8.82 & 10.95 $\to$ 9.57 & 15.57 $\to$ 11.14\\
+Cambio de $T_{op}$ (°C) & \ensuremath{-}2.94 & \ensuremath{-}1.38 & \ensuremath{-}4.44\\
+$T_{ext}$ a las 5:00 (°C) & 3.48 & 6.20 & 5.18\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figuras/comp_noche_piso.png}
+\caption{Piso A en cada noche de E3 (gris: de la última lectura de la noche a
+la primera de la mañana), curva media de enfriamiento y rampa de
+precalentado necesaria para volver a 19.0~°C a las 5:00.}
+\label{fig:comp_noche}
+\end{figure}
+
+\paragraph{Cómo se interpreta.} En E3 el piso baja de 18.99 a
+10.09~°C y amanece apenas por encima de los 7.05~°C de E1, cuando no
+había calefacción (comprobado). Si el piso se enfría hacia ese nivel de forma
+exponencial, su constante de tiempo es de unas \textbf{5.8~h} (mediana de
+12 noches; rango 1.5 a 8.8~h; deducido con ese
+supuesto). Es decir, la losa sí tiene inercia, pero siete horas apagada bastan
+para perder casi todo el calor. Por eso la $T_{op}$ cae \ensuremath{-}4.44~°C en la
+noche de E3, más que en E1, que partía más fría. Precaución: la $T_{op}$ de la
+noche y la de la mañana se miden en zonas distintas de la ruta; el piso~A es
+el dato limpio.
+
+Dentro de cada sesión de E3 el piso~A sube a un ritmo parecido:
+
+\begin{table}[H]
+\centering\small
+\caption{Calentamiento del piso A dentro de cada sesión de E3 (promedios).}
+\label{tab:comp_sesion}
+\begin{tabular}{lccccc}
+\toprule
+Sesión & Piso A inicio $\to$ fin (°C) & Ritmo (°C/h) & Agua que entra (°C) & Caldero (°C)\\
+\midrule
+Mañana & 10.0 $\to$ 15.6 & 2.6 & 26.5 & 40.7\\
+Tarde  & 15.8 $\to$ 20.7 & 2.2 & 31.7 & 47.4\\
+Noche  & 14.3 $\to$ 19.2 & 2.2 & 30.8 & 47.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Para tener a las 5:00 el piso al nivel con que se apagó la noche anterior
+(19.0~°C) partiendo de 10.09~°C, al ritmo de la mañana
+(2.6~°C/h) se necesitan unas \textbf{3.5~h}, y al ritmo mediano de
+todas las sesiones (2.2~°C/h) unas 4.1~h. El caldero tendría que
+encenderse entre las \textbf{00:55 y las 01:30} (deducido; supone que
+el ritmo se mantiene igual de noche).
+
+% ---------------------------------------------------------------------
+\section{Qué haría falta para llegar a 18~°C en la madrugada}
+\label{sec:18}
+
+\begin{idea}[Conclusión de la sección]
+Solo con el piso habría que subirlo a unos 26.4~°C, cerca del límite de
+confort para pisos. Lo razonable es combinar precalentado con menos pérdidas
+(puerta, muros, ventanas).
+\end{idea}
+
+Con los datos de E3 se ajustaron dos relaciones (comprobado su ajuste; su uso
+fuera del rango medido es deducido):
+\begin{align*}
+T_{piso,A} &= 2.51 + 0.364\,T_{agua,entra} + 0.387\,T_{ext}
+  \qquad (R^2=0.831)\\
+T_{op} &= 6.91 + 0.420\,T_{piso,A} + 0.265\,T_{ext} + \text{horario}
+  \qquad (R^2=0.940)
+\end{align*}
+El agua que entra al piso varió entre 11.9 y 48.1~°C (media
+29.6~°C).
+
+Con el piso como se operó (piso~A en la mañana: 12.6~°C) y 0~°C afuera,
+la segunda relación da una $T_{op}$ de 12.2~°C a primera hora. Faltan
+5.8~°C. Como cada grado de piso sube la $T_{op}$ en 0.420~°C, el
+piso~A tendría que subir 13.8~°C, hasta unos \textbf{26.4~°C}; según
+la primera relación, eso pide el agua unos 38~°C más caliente. Estos
+valores salen muy fuera de lo medido y solo indican el orden de magnitud
+(deducido). La norma EN~1264 limita la superficie de un piso habitado a unos
+29~°C; quedarse cerca de ese límite toda la noche es caro y poco cómodo. La
+conclusión práctica es que el piso ayuda, pero la madrugada de 18~°C pide
+también reducir pérdidas.
+
+% ---------------------------------------------------------------------
+\section{La puerta y las infiltraciones de aire}
+\label{sec:puerta}
+
+\begin{idea}[Conclusión de la sección]
+El ensayo no registró cuándo se abrió la puerta. En los datos aparecen
+8 caídas bruscas del aire interior que podrían ser aperturas; son pocas
+y quitarlas no cambia el efecto del piso.
+\end{idea}
+
+La puerta es la mayor entrada de aire frío en una vivienda altoandina, y el
+ensayo no la consideró: no hay registro de aperturas ni de presencia de
+personas (comprobado). Se buscó su posible huella: una caída de al menos 1~°C
+del aire interior entre dos lecturas seguidas de la misma zona y sesión (las
+lecturas están cada 5~min).
+
+\begin{table}[H]
+\centering\small
+\caption{Caídas de 1~°C o más del aire interior en 5~min (posibles aperturas de puerta).}
+\label{tab:comp_puerta}
+\begin{tabular}{lcccc}
+\toprule
+Etapa & Fecha y hora & Zona & Aire (°C) & Caída (°C)\\
+\midrule
+E2 & 24/08 12:40 & P1 & 13.5 $\to$ 12.1 & \ensuremath{-}1.4\\
+E2 & 26/08 12:40 & P1 & 16.5 $\to$ 14.4 & \ensuremath{-}2.1\\
+E2 & 26/08 12:50 & P1 & 13.7 $\to$ 11.9 & \ensuremath{-}1.8\\
+E2 & 26/08 13:05 & P1 & 12.2 $\to$ 11.1 & \ensuremath{-}1.1\\
+E3 & 17/09 06:50 & P3 & 12.2 $\to$ 11.0 & \ensuremath{-}1.2\\
+E3 & 19/09 06:50 & P3 & 12.9 $\to$ 11.7 & \ensuremath{-}1.2\\
+E3 & 24/09 14:25 & P3 & 21.7 $\to$ 20.4 & \ensuremath{-}1.3\\
+E3 & 24/09 14:30 & P3 & 20.4 $\to$ 17.8 & \ensuremath{-}2.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Cómo se interpreta.} Las caídas de 0.5~°C o más son pocas: el
+1.95\,\% de las lecturas en E1, el 4.55\,\% en E2 y el 2.78\,\% en E3
+(46 en total). Si se quitan los 5 bloques que contienen una caída de
+1~°C, el efecto del piso queda en 3.37~°C (IC [2.86;\ 3.87]): la conclusión no
+depende de ellas (comprobado). Que fueran aperturas de puerta es una
+\emph{hipótesis}; hay que confirmarlo con quien levantó los datos.
+
+Otra pista es la humedad absoluta: el aire de adentro lleva entre 1.2 y
+2.2~g/m$^3$ más vapor que el de afuera (E1 1.43, E2 1.57,
+E3 1.96~g/m$^3$). Eso indica que hay fuentes de vapor (personas, cocina o el
+propio suelo) y que el aire se renueva poco (deducido). Una vivienda poco
+ventilada pierde menos calor por infiltración, pero cada apertura de la puerta
+la enfría de golpe y deja salir el aire calentado.
+
+\paragraph{Qué pasaría con la puerta.} Con la puerta abierta el aire caliente
+se va y entra aire a la temperatura de afuera; el piso, que actúa por
+radiación, recupera la sensación térmica más rápido que una estufa de aire,
+pero el calor del aire se pierde. Por eso conviene burletes, cortina térmica o
+un pequeño vestíbulo, y anotar cada apertura en una próxima medición.
+
+% ---------------------------------------------------------------------
+\section{Otras formas de usar el sistema y mejoras}
+\label{sec:comp_recomendaciones}
+
+Cada recomendación indica de qué resultado sale.
+
+\begin{enumerate}
+\item \textbf{Precalentar antes del amanecer.} Encender el caldero hacia las
+  00:55--01:30 para tener el piso en unos 19.0~°C a las 5:00
+  (sección~\ref{sec:noche}). Es el cambio más barato: usa el mismo equipo.
+\item \textbf{Operar de forma continua a baja temperatura.} Con una constante de
+  tiempo de unas 5.8~h, mantener el agua tibia toda la noche evita que la
+  losa se enfríe y suele gastar menos que recalentarla desde
+  10.09~°C (deducido; hay que medir el consumo para confirmarlo).
+\item \textbf{Controlar con termostato.} Encender y apagar según la temperatura
+  del piso o del ambiente, no por horario fijo, y no pasar de unos 29~°C en la
+  superficie (sección~\ref{sec:18}).
+\item \textbf{Subir algo la temperatura del agua.} El agua entró en promedio a
+  29.6~°C; cada grado de agua sube el piso unos 0.364~°C
+  (sección~\ref{sec:18}), dentro del límite anterior.
+\item \textbf{Aprovechar el sol para el agua.} Un colector solar térmico puede
+  precalentar el agua de día y reducir el combustible; con estos datos no se
+  puede cuantificar porque no se midió la radiación solar.
+\item \textbf{Reducir pérdidas: puerta, muros y ventanas.} Burletes, cortina
+  térmica o vestíbulo en la puerta, y aislar muros y ventanas, porque el
+  aislante del techo solo no mostró efecto detectable y el piso solo no basta
+  para 18~°C en la madrugada (secciones~\ref{sec:aporte}, \ref{sec:18} y
+  \ref{sec:puerta}).
+\item \label{rec:piranometro}\textbf{Medir mejor la próxima vez.} Un piranómetro
+  para la radiación solar; un registro de aperturas de puerta y de personas;
+  la hora de encendido y apagado del caldero, el caudal y el combustible; y
+  un registrador de temperatura que siga midiendo durante la noche.
+\end{enumerate}
+
+% ---------------------------------------------------------------------
+\section{Preguntas para quien levantó los datos}
+\label{sec:preguntas}
+
+Estas preguntas no se pueden responder con los datos y cambian la lectura de
+los resultados:
+\begin{enumerate}
+\item ¿Qué análisis hizo usted con estos datos y a qué conclusión llegó? Así
+  este informe puede decir con precisión qué agrega.
+\item ¿Se midió la radiación solar en algún momento (piranómetro u otra
+  estación cercana)?
+\item ¿Se abría la puerta durante las mediciones? ¿Hubo personas dentro,
+  cocina u otra fuente de calor o vapor? ¿Se pueden ubicar las caídas de la
+  tabla~\ref{tab:comp_puerta}?
+\item ¿A qué hora se encendía y se apagaba el caldero cada día? ¿Quedaba
+  apagado entre la noche y la mañana?
+\item ¿Cuál era el caudal de agua y qué combustible y cuánto se gastó?
+\item Los puntos del anexo~\ref{sec:ojo} que siguen abiertos: ubicación y
+  altitud, el sensor AB, la caída de 2~°C del piso~B, los equipos usados, si
+  hubo uno o dos TM-288, la emisividad y la velocidad del aire, las
+  condiciones de lectura manual, si la unidad exterior estuvo a la sombra, el
+  pico de 20.1~°C en la tubería en E2 y el piso~A del 10 de agosto.
+\end{enumerate}
